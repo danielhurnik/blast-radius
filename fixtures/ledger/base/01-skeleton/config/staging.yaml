@@ -1,0 +1,4 @@
+# Staging runs on a copy of the marketplace's test shop. Nobody is paid from here.
+
+database:
+  path: /srv/larkspur/ledger.db

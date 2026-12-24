@@ -1,0 +1,36 @@
+:root {
+  --color-bg: #f5f4f8;
+  --color-surface: #ffffff;
+  --color-text: #24212e;
+  --color-muted: #6c677b;
+  --color-accent: #5546a8;
+  --color-danger: #b3261e;
+  --color-warn: #8a5a00;
+  --color-ok: #1f7044;
+  --color-border: #dcd9e4;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --space-5: 32px;
+
+  --radius: 6px;
+
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-figures: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #17151d;
+    --color-surface: #211e2a;
+    --color-text: #ece9f3;
+    --color-muted: #a39db4;
+    --color-accent: #a99bf0;
+    --color-danger: #f0887f;
+    --color-warn: #e0b050;
+    --color-ok: #74c997;
+    --color-border: #393446;
+  }
+}

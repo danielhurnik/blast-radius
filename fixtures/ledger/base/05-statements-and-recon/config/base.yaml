@@ -1,0 +1,43 @@
+# Defaults for every environment. The other files in this folder hold only what differs.
+
+database:
+  path: var/larkspur.db
+
+server:
+  host: 127.0.0.1
+  port: 8040
+  session_hours: 12
+  page_size: 50
+  max_page_size: 200
+
+ledger:
+  base_currency: EUR
+  currencies:
+    - EUR
+    - CZK
+    - GBP
+    - USD
+    - JPY
+
+fees:
+  default_plan: standard
+  payout_plan: payout
+
+holds:
+  default_days: 7
+  max_days: 30
+
+payouts:
+  # minor units of the seller's account currency
+  minimum: 1000
+  approval_limit: 500000
+  fx_markup_bps: 50  # 100 = 1 %
+
+statements:
+  csv_delimiter: ";"
+
+reconciliation:
+  window_days: 5
+
+logging:
+  level: info

@@ -1,0 +1,8 @@
+server:
+  session_hours: 72
+
+payouts:
+  minimum: 100
+
+logging:
+  level: debug

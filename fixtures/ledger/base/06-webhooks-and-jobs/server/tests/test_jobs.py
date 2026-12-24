@@ -1,0 +1,105 @@
+import contextlib
+import io
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import helpers
+
+from larkspur import cli, db
+from larkspur.errors import ConfigError, NotFound
+from larkspur.jobs import registry
+from larkspur.store import users as user_store
+
+
+class RegistryTest(unittest.TestCase):
+    def setUp(self):
+        self.conn = helpers.make_conn()
+        self.config = helpers.make_config()
+
+    def test_names_and_schedules_agree(self):
+        schedule = self.config.get("jobs.schedule")
+        self.assertEqual(set(schedule), set(registry.JOBS))
+        for text in schedule.values():
+            registry.parse_schedule(text)
+
+    def test_parse_schedule(self):
+        self.assertEqual(registry.parse_schedule("02:30"), ("daily", 150))
+        self.assertEqual(registry.parse_schedule("every 10m"), ("every", 10))
+        for bad in ("24:00", "every 0m", "hourly", ""):
+            with self.subTest(bad), self.assertRaises(ConfigError):
+                registry.parse_schedule(bad)
+
+    def test_due(self):
+        def due(now):
+            return registry.due(self.conn, self.config, now)
+
+        self.assertEqual(due("2025-03-31T00:10:00Z"), ["push-webhooks", "send-mail"])
+        for job in ("expire-holds", "push-webhooks"):
+            db.insert(self.conn, "job_runs", {"job": job, "started_at": "2025-03-31T01:00:01Z"})
+        self.assertEqual(due("2025-03-31T01:04:00Z"), ["send-mail"])
+        self.assertEqual(due("2025-03-31T01:05:00Z"), ["push-webhooks", "send-mail"])
+        self.assertIn("expire-holds", due("2025-04-01T01:00:00Z"))
+
+    def test_run_keeps_the_note(self):
+        row = registry.run("close-statements", self.conn, self.config, "2025-03-31")
+        self.assertEqual((row["status"], row["note"]), ("ok", "not the first of the month"))
+        self.assertIsNotNone(row["finished_at"])
+        with self.assertRaises(NotFound):
+            registry.run("make-coffee", self.conn, self.config)
+
+    def test_failed_job_is_rolled_back_and_recorded(self):
+        def broken(conn, config, day):
+            db.insert(conn, "fx_rates", {"day": day, "quote": "USD", "rate": "1"})
+            raise RuntimeError("bank is closed")
+
+        with mock.patch.dict(registry.JOBS, {"send-mail": broken}):
+            with self.assertLogs("larkspur.jobs.registry", "ERROR"):
+                row = registry.run("send-mail", self.conn, self.config)
+        self.assertEqual((row["status"], row["note"]), ("failed", "bank is closed"))
+        self.assertEqual(db.many(self.conn, "SELECT * FROM fx_rates"), [])
+
+
+class CommandLineTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = str(Path(folder.name) / "ledger.db")
+        env = mock.patch.dict(os.environ, {"LARKSPUR_DB": self.path, "LARKSPUR_ENV": "development"})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def run_cli(self, *argv, stdin=""):
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch("sys.stdin", io.StringIO(stdin)):
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = cli.main(list(argv))
+        return code, out.getvalue(), err.getvalue()
+
+    def test_migrate(self):
+        self.assertIn("003_payouts.sql", self.run_cli("migrate")[1])
+        self.assertEqual(self.run_cli("migrate")[:2], (0, "up to date\n"))
+
+    def test_create_user(self):
+        argv = ("create-user", "imogen@example.com", "Imogen Tarrow", "approver",
+                "--password-stdin")
+        self.assertEqual(self.run_cli(*argv, stdin="kettle-and-toast\n")[0], 0)
+        code, _, err = self.run_cli(*argv, stdin="kettle-and-toast\n")
+        self.assertEqual((code, err), (2, "imogen@example.com already has an account\n"))
+        with contextlib.closing(db.connect(self.path)) as conn:
+            self.assertEqual(user_store.by_email(conn, "imogen@example.com")["role"], "approver")
+
+    def test_run_job(self):
+        code, out, _ = self.run_cli("run-job", "build-payout-batches", "--day", "2025-03-31")
+        self.assertEqual((code, out), (0, "build-payout-batches: ok, nothing to pay out\n"))
+        self.assertEqual(self.run_cli("run-job", "make-coffee")[0], 2)
+        broken = mock.Mock(side_effect=RuntimeError("no luck"))
+        with mock.patch.dict(registry.JOBS, {"prune-sessions": broken}):
+            with self.assertLogs("larkspur.jobs.registry", "ERROR"):
+                self.assertEqual(self.run_cli("run-job", "prune-sessions")[0], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

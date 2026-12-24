@@ -1,0 +1,5 @@
+server:
+  session_hours: 72
+
+logging:
+  level: debug

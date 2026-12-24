@@ -1,0 +1,8 @@
+# Staging runs on a copy of the marketplace's test shop. Nobody is paid from here.
+
+database:
+  path: /srv/larkspur/ledger.db
+
+payouts:
+  # low, so that the second pair of eyes is needed for ordinary test payouts too
+  approval_limit: 10000

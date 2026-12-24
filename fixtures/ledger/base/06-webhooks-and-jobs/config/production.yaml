@@ -1,0 +1,18 @@
+database:
+  path: /srv/larkspur/ledger.db
+
+server:
+  host: 0.0.0.0
+  session_hours: 8
+
+payouts:
+  batch_currencies:
+    - EUR
+    - CZK
+    - GBP
+
+notifications:
+  mail_enabled: true
+  smtp_host: mail.internal
+  smtp_port: 587
+  smtp_user: ledger  # the password comes from LARKSPUR_SMTP_PASSWORD

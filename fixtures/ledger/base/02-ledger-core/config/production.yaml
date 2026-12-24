@@ -1,0 +1,6 @@
+database:
+  path: /srv/larkspur/ledger.db
+
+server:
+  host: 0.0.0.0
+  session_hours: 8

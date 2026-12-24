@@ -1,0 +1,11 @@
+server:
+  session_hours: 72
+
+payouts:
+  minimum: 100
+
+webhooks:
+  max_attempts: 2
+
+logging:
+  level: debug

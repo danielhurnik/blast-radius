@@ -1,0 +1,111 @@
+{
+  "branch": "main",
+  "authors": {
+    "piet": {
+      "name": "Piet Hoogendam",
+      "email": "piet@example.com"
+    },
+    "ngozi": {
+      "name": "Ngozi Fairweather",
+      "email": "ngozi@example.com"
+    },
+    "callum": {
+      "name": "Callum Wrenfield",
+      "email": "callum@example.com"
+    },
+    "vendula": {
+      "name": "Vendula Škrobánková",
+      "email": "vendula@example.com"
+    }
+  },
+  "commits": [
+    {
+      "id": "c001",
+      "slug": "skeleton",
+      "kind": "base",
+      "ticket": null,
+      "author": "piet",
+      "date": "2026-01-08T16:42:00+01:00",
+      "message": "Move the ledger out of the marketplace repo: skeleton and schema\n\nConfig, database, money, router and a migrate command. The schema comes\nover whole. The services follow one area at a time, with their tests.",
+      "overlay": "base/01-skeleton",
+      "delete": []
+    },
+    {
+      "id": "c002",
+      "slug": "ledger-core",
+      "kind": "base",
+      "ticket": null,
+      "author": "piet",
+      "date": "2026-01-16T11:05:00+01:00",
+      "message": "Accounts, journal, users\n\nPlus the app itself, sessions and create-user / serve. No holds yet, so\nan account only has a ledger balance.",
+      "overlay": "base/02-ledger-core",
+      "delete": []
+    },
+    {
+      "id": "c003",
+      "slug": "fees-and-transfers",
+      "kind": "base",
+      "ticket": null,
+      "author": "ngozi",
+      "date": "2026-01-27T14:18:00+01:00",
+      "message": "Add transfers, holds and fee plans\n\nA transfer takes its fee in the same journal entry, so reversing the\nentry gives the fee back as well. Accounts now report what is held and\nwhat is available, and an account with active holds cannot be closed.\n\nThe activity log can be read through the API too, approvers only.",
+      "overlay": "base/03-fees-and-transfers",
+      "delete": []
+    },
+    {
+      "id": "c004",
+      "slug": "payouts-and-conversion",
+      "kind": "base",
+      "ticket": null,
+      "author": "callum",
+      "date": "2026-02-06T09:51:00+00:00",
+      "message": "Add payouts, payout batches and currency conversion\n\n- Rates are stored against EUR; everything else goes through EUR.\n- A quote is fixed when the payout is requested. Approving it books the\n  stored figures and does not quote again.\n- Payouts above payouts.approval_limit need a second person.\n- Notifications for approvers and clerks, in English and Czech.\n\nRates can be loaded from a file with import-rates, export-batch writes\nthe file for the bank.",
+      "overlay": "base/04-payouts-and-conversion",
+      "delete": []
+    },
+    {
+      "id": "c005",
+      "slug": "statements-and-recon",
+      "kind": "base",
+      "ticket": null,
+      "author": "piet",
+      "date": "2026-02-18T17:27:00+01:00",
+      "message": "Statements and bank file reconciliation\n\nStatements are always computed from the postings, closing a month only\nstores the totals. Batch export now uses the CSV amounts from there.",
+      "overlay": "base/05-statements-and-recon",
+      "delete": []
+    },
+    {
+      "id": "c006",
+      "slug": "webhooks-and-jobs",
+      "kind": "base",
+      "ticket": null,
+      "author": "callum",
+      "date": "2026-03-03T10:33:00+00:00",
+      "message": "Add webhooks, scheduled jobs and mail\n\nServices only queue webhook events; the push-webhooks job sends them and\nbacks off when an endpoint does not answer. Cron needs one line, run-due\nworks out what to start from jobs.schedule.\n\nAlso the tests for sign-in and roles that were still missing, and a\nfirst version of the API and architecture docs.",
+      "overlay": "base/06-webhooks-and-jobs",
+      "delete": []
+    },
+    {
+      "id": "c007",
+      "slug": "console-shell",
+      "kind": "base",
+      "ticket": null,
+      "author": "vendula",
+      "date": "2026-03-13T13:09:00+01:00",
+      "message": "Console: shell, accounts, journal and transfers\n\nSign-in, navigation, English and Czech, the shared table, form and\ndialog components, and the first pages on top of them. The other pages\ncome next, until then their links are left out of the menu.",
+      "overlay": "base/07-console-shell",
+      "delete": []
+    },
+    {
+      "id": "c008",
+      "slug": "console-pages",
+      "kind": "base",
+      "ticket": null,
+      "author": "vendula",
+      "date": "2026-03-26T15:46:00+01:00",
+      "message": "Console: the remaining pages\n\nPayouts, batches, statements, reconciliation, fees and rates, webhooks,\nusers and activity.\n\nTomáš asked for the payout runbook and the month-end checklist in one\nplace, so both are in docs/ now. Účetní závěrka is in Czech on purpose.",
+      "overlay": "base/08-console-pages",
+      "delete": []
+    }
+  ]
+}
