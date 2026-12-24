@@ -1,0 +1,253 @@
+import json
+import unittest
+
+import helpers
+
+from larkspur import db
+from larkspur.errors import Conflict, Forbidden, Invalid
+from larkspur.services import accounts, batches, fx, payouts, webhooks
+from larkspur.store import accounts as account_store
+from larkspur.store import payouts as payout_store
+from larkspur.store import webhooks as webhook_store
+
+CLERK = "clerk@example.com"
+
+
+class ConversionTest(unittest.TestCase):
+    def setUp(self):
+        self.conn = helpers.make_conn()
+
+    def test_converts_between_currencies(self):
+        self.assertEqual(fx.convert(3975, 1.0842, "EUR", "USD"), 4310)
+        self.assertEqual(fx.convert(19975, 25.215, "EUR", "CZK"), 503670)
+        self.assertEqual(fx.convert(9975, 161.35, "EUR", "JPY"), 16095)
+
+    def test_exact_halves_go_up(self):
+        self.assertEqual(fx.convert(13000, 1.0825, "EUR", "USD"), 14073)
+        self.assertEqual(fx.convert(-13000, 1.0825, "EUR", "USD"), -14073)
+        # as floats, 100 * 1.005 is 100.49999999999999
+        self.assertEqual(fx.convert(100, 1.005, "EUR", "USD"), 101)
+
+    def test_cross_and_inverse_rates_go_through_eur(self):
+        helpers.set_rates(self.conn, USD="1.0842", CZK="25.215")
+        self.assertEqual(fx.get_rate(self.conn, "EUR", "USD", "2025-01-02"), 1.0842)
+        self.assertAlmostEqual(fx.get_rate(self.conn, "CZK", "EUR", "2025-01-02"), 0.0396589, 6)
+        self.assertAlmostEqual(fx.get_rate(self.conn, "USD", "CZK", "2025-01-02"), 23.2568, 4)
+        self.assertEqual(fx.get_rate(self.conn, "CZK", "CZK", "2025-01-02"), 1.0)
+
+    def test_uses_the_last_rate_before_the_day(self):
+        helpers.set_rates(self.conn, day="2025-01-02", USD="1.0842")
+        helpers.set_rates(self.conn, day="2025-01-09", USD="1.0911")
+        self.assertEqual(fx.get_rate(self.conn, "EUR", "USD", "2025-01-08"), 1.0842)
+        with self.assertRaises(Conflict) as caught:
+            fx.get_rate(self.conn, "EUR", "USD", "2025-01-01")
+        self.assertEqual(caught.exception.code, "rate_missing")
+
+    def test_import_replaces_the_day(self):
+        helpers.set_rates(self.conn, USD="1.0842")
+        text = "day;currency;rate\n2025-01-02;usd;1.0850\n2025-01-02;CZK;25.215\n"
+        self.assertEqual(fx.import_csv(self.conn, text, "cli"), 2)
+        self.assertEqual([r["rate"] for r in fx.latest(self.conn)], ["25.215", "1.0850"])
+        for bad in ("2025-01-02;USD", "2 January;USD;1.08", "2025-01-02;USD;-1"):
+            with self.subTest(bad), self.assertRaises(Invalid):
+                fx.import_csv(self.conn, bad, "cli")
+
+    def test_correcting_one_rate_keeps_the_others(self):
+        helpers.set_rates(self.conn, day="2025-01-01", USD="1.0800", CZK="25.100")
+        helpers.set_rates(self.conn, day="2025-01-02", USD="10.842", CZK="25.215")
+        saved = fx.save_rates(self.conn, "2025-01-02", {"USD": "1.0842"}, CLERK)
+        self.assertEqual({r["quote"]: r["rate"] for r in saved}, {"USD": "1.0842", "CZK": "25.215"})
+        self.assertEqual(fx.get_rate(self.conn, "EUR", "CZK", "2025-01-02"), 25.215)
+        fx.import_csv(self.conn, "2025-01-02;CZK;25.220", "cli")
+        self.assertEqual([r["rate"] for r in fx.latest(self.conn)], ["25.220", "1.0842"])
+        self.assertEqual(fx.get_rate(self.conn, "EUR", "USD", "2025-01-01"), 1.08)
+
+
+class PayoutTest(unittest.TestCase):
+    def setUp(self):
+        self.conn = helpers.make_conn()
+        self.config = helpers.make_config(payouts__minimum=1000)
+        self.imogen = helpers.make_user(self.conn, "approver", "imogen@example.com")
+        self.seller = helpers.make_account(self.conn)
+        helpers.fund(self.conn, self.seller["id"], 1_000_000)
+        helpers.set_rates(self.conn, USD="1.0842", CZK="25.215")
+
+    def request(self, amount=4000, **extra):
+        data = {
+            "account_id": self.seller["id"],
+            "amount": amount,
+            "beneficiary": "Žofie Křemenová",
+            "bank_account": "CZ00 0000 0000 0000 0000 1234",
+            **extra,
+        }
+        return payouts.request(self.conn, self.config, data, CLERK)
+
+    def approved(self, **kwargs):
+        payout = self.request(**kwargs)
+        return payouts.approve(self.conn, self.config, payout["id"], self.imogen)
+
+    def balance(self, account):
+        return accounts.balances(self.conn, account)["ledger"]
+
+    def system(self, kind, currency="EUR"):
+        return self.balance(account_store.system(self.conn, kind, currency))
+
+    def test_quote(self):
+        same = payouts.quote(self.conn, self.config, self.seller, 4000, "EUR")
+        self.assertEqual((same["fee"], same["payout_amount"], same["rate"]), (25, 3975, None))
+        usd = payouts.quote(self.conn, self.config, self.seller, 4000, "USD")
+        self.assertEqual((usd["margin"], usd["payout_amount"], usd["rate"]), (22, 4288, "1.0842"))
+        czk = payouts.quote(self.conn, self.config, self.seller, 20000, "CZK")
+        self.assertEqual((czk["margin"], czk["payout_amount"]), (2518, 501152))
+
+    def test_half_a_cent_is_not_lost(self):
+        helpers.set_rates(self.conn, day="2025-01-03", USD="1.0825", GBP="0.8")
+        cases = [(13025, "USD", 70, 14003), (25025, "USD", 135, 26928), (15025, "USD", 81, 16157),
+                 (5150, "GBP", 21, 4079)]
+        for amount, target, margin, payout_amount in cases:
+            with self.subTest(amount=amount):
+                figures = payouts.quote(self.conn, self.config, self.seller, amount, target)
+                self.assertEqual(figures["margin"], margin)
+                self.assertEqual(figures["payout_amount"], payout_amount)
+
+    def test_request_checks(self):
+        with self.assertRaises(Invalid) as caught:
+            self.request(amount=999)
+        self.assertEqual(caught.exception.code, "below_minimum")
+        with self.assertRaises(Conflict) as caught:
+            self.request(amount=1_000_001)
+        self.assertEqual(caught.exception.code, "insufficient_funds")
+        buyer = helpers.make_account(self.conn, kind="buyer", name="Tomáš Vlnovský")
+        with self.assertRaises(Invalid):
+            self.request(account_id=buyer["id"])
+
+    def test_converted_payout_from_request_to_paid(self):
+        payout = self.request(target_currency="USD")
+        self.assertRegex(payout["reference"], r"^LK\d{8}$")
+        self.assertEqual(self.balance(self.seller), 1_000_000)
+        payouts.approve(self.conn, self.config, payout["id"], self.imogen)
+        self.assertEqual(self.balance(self.seller), 996_000)
+        self.assertEqual(self.system("clearing", "USD"), 4288)
+        self.assertEqual(self.system("fees", "USD"), 22)
+        self.assertEqual(self.system("fx", "EUR"), 3975)
+
+        batch = batches.build(self.conn, "USD", "2025-01-03", CLERK)
+        batches.send(self.conn, batch["id"], CLERK)
+        payouts.mark_paid(self.conn, payout["id"], CLERK)
+        batches.settle_if_done(self.conn, batch["id"], CLERK)
+        self.assertEqual(self.system("clearing", "USD"), 0)
+        self.assertEqual(self.system("cash", "USD"), -4288)
+        self.assertEqual(payout_store.get(self.conn, payout["id"])["status"], "paid")
+        self.assertEqual(payout_store.get_batch(self.conn, batch["id"])["status"], "settled")
+
+    def test_large_payout_needs_a_second_person(self):
+        payout = self.request(amount=500_000)
+        with self.assertRaises(Forbidden) as caught:
+            payouts.approve(self.conn, self.config, payout["id"], {"email": CLERK})
+        self.assertEqual(caught.exception.code, "self_approval")
+        payouts.approve(self.conn, self.config, payout["id"], self.imogen)
+        small = self.request()
+        payouts.approve(self.conn, self.config, small["id"], {"email": CLERK})
+
+    def test_failure_returns_the_money(self):
+        payout = self.approved()
+        failed = payouts.mark_failed(self.conn, payout["id"], "account closed", CLERK)
+        self.assertEqual((failed["status"], failed["failure_reason"]), ("failed", "account closed"))
+        self.assertEqual(self.balance(self.seller), 1_000_000)
+        with self.assertRaises(Conflict):
+            payouts.cancel(self.conn, payout["id"], CLERK)
+
+    def test_cancelling_is_announced_to_those_who_asked(self):
+        def subscribe(*events):
+            data = {"url": "https://shop.example.com/hooks", "events": list(events)}
+            return webhooks.subscribe(self.conn, data, CLERK)["id"]
+
+        shop, old = subscribe("payout.cancelled"), subscribe("payout.approved", "payout.failed")
+        payout = self.request()
+        self.assertEqual(payouts.cancel(self.conn, payout["id"], CLERK)["status"], "cancelled")
+        self.assertEqual(webhook_store.deliveries(self.conn, old), ([], 0))
+        [delivery], _ = webhook_store.deliveries(self.conn, shop)
+        message = json.loads(delivery["payload"])
+        self.assertEqual(message["event"], "payout.cancelled")
+        self.assertEqual(message["data"], {
+            "account_id": self.seller["id"], "payout_id": payout["id"],
+            "reference": payout["reference"], "status": "cancelled", "amount": 4000, "fee": 25,
+            "currency": "EUR", "payout_amount": 3975, "target_currency": "EUR",
+        })
+
+    def test_batch_leaves_out_what_failed_before_sending(self):
+        self.assertIsNone(batches.build(self.conn, "EUR", "2025-01-03", CLERK))
+        kept, dropped = self.approved(), self.approved(amount=8000)
+        batch = batches.build(self.conn, "EUR", "2025-01-03", CLERK)
+        self.assertEqual((batch["payout_count"], batch["total"]), (2, 3975 + 7975))
+        payouts.mark_failed(self.conn, dropped["id"], "wrong account", CLERK)
+        text = batches.export_csv(self.conn, batch["id"])
+        self.assertEqual(text.splitlines(), [
+            "reference;beneficiary;bank_account;amount;currency",
+            f"{kept['reference']};Zofie Kremenova;CZ00 0000 0000 0000 0000 1234;39.75;EUR",
+        ])
+        sent = batches.send(self.conn, batch["id"], CLERK)
+        self.assertEqual((sent["status"], sent["total"]), ("sent", 3975))
+        with self.assertRaises(Conflict):
+            batches.send(self.conn, batch["id"], CLERK)
+
+    def test_bank_file_is_plain_ascii(self):
+        for beneficiary in ("Łucja Strauß", "Sørensen Keramik"):
+            self.approved(beneficiary=beneficiary)
+        batch = batches.build(self.conn, "EUR", "2025-01-03", CLERK)
+        text = batches.export_csv(self.conn, batch["id"])
+        self.assertIn(";Lucja Strauss;", text)
+        self.assertIn(";Sorensen Keramik;", text)
+        self.assertTrue(text.isascii())
+
+    def test_every_entry_balances(self):
+        self.approved(target_currency="CZK", amount=20000)
+        sql = "SELECT SUM(amount) AS total FROM postings GROUP BY entry_id, currency"
+        self.assertEqual({row["total"] for row in db.many(self.conn, sql)}, {0})
+
+
+class PayoutRoutesTest(unittest.TestCase):
+    def test_failing_the_last_payout_settles_the_batch(self):
+        admin = helpers.Client()
+        clerk = admin.as_role("clerk")
+        seller = helpers.make_account(admin.conn)
+        helpers.fund(admin.conn, seller["id"], 50_000)
+        body = {"account_id": seller["id"], "amount": 4000, "beneficiary": "Kiln & Thistle",
+                "bank_account": "GB00 TEST 0000 0000 0056 78"}
+        status, payout = clerk.post("/api/payouts", body)
+        self.assertEqual((status, payout["target_currency"]), (201, "EUR"))
+        path = f"/api/payouts/{payout['id']}"
+        self.assertEqual(clerk.post(f"{path}/approve")[0], 403)
+        self.assertEqual(admin.post(f"{path}/approve")[1]["status"], "approved")
+        _, batch = admin.post("/api/payout-batches", {"currency": "EUR"})
+        self.assertEqual(admin.post("/api/payout-batches", {"currency": "EUR"})[0], 409)
+        admin.post(f"/api/payout-batches/{batch['id']}/send")
+        admin.post(f"{path}/fail", {"reason": "account closed"})
+        _, batch = admin.get(f"/api/payout-batches/{batch['id']}")
+        self.assertEqual((batch["status"], len(batch["payouts"])), ("settled", 1))
+
+    def test_payouts_carry_the_name_of_the_seller(self):
+        client = helpers.Client()
+        names = ["Pebblewick Prints", "Kiln & Thistle"]
+        for name in names:
+            seller = helpers.make_account(client.conn, name=name)
+            helpers.fund(client.conn, seller["id"], 50_000)
+            body = {"account_id": seller["id"], "amount": 4000, "beneficiary": "Somebody Else",
+                    "bank_account": "GB00 TEST 0000 0000 0056 78"}
+            _, payout = client.post("/api/payouts", body)
+            path = f"/api/payouts/{payout['id']}"
+            _, approved = client.post(f"{path}/approve")
+            for answer in (payout, approved, client.get(path)[1]):
+                self.assertEqual(answer["account_name"], name)
+
+        _, listed = client.get("/api/payouts", status="approved")
+        self.assertEqual([p["account_name"] for p in listed["items"]], names[::-1])
+        _, listed = client.get("/api/payouts", account_id=seller["id"])
+        self.assertEqual([p["account_name"] for p in listed["items"]], names[1:])
+        _, batch = client.post("/api/payout-batches", {"currency": "EUR"})
+        _, batch = client.get(f"/api/payout-batches/{batch['id']}")
+        self.assertEqual([p["account_name"] for p in batch["payouts"]], names)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -6,6 +6,5 @@
 *.webp binary
 *.woff2 binary
 
-# Synthetic demo repository and generated code: keep them out of the language stats.
+# The synthetic demo repository: keep it out of the language statistics.
 fixtures/** linguist-vendored
-libs/api-client/src/generated/** linguist-generated

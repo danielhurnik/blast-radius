@@ -1,0 +1,14 @@
+# Staging runs on a copy of the marketplace's test shop. Nobody is paid from here.
+
+database:
+  path: /srv/larkspur/ledger.db
+
+payouts:
+  # low, so that the second pair of eyes is needed for ordinary test payouts too; a currency that is
+  # missing here would have the limit from base.yaml
+  approval_limit:
+    EUR: 10000
+    CZK: 250000
+    GBP: 9000
+    USD: 11000
+    JPY: 17000

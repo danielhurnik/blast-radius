@@ -1,0 +1,123 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.table .table-num {
+  text-align: right;
+  font-family: var(--font-figures);
+}
+
+.table-link {
+  cursor: pointer;
+}
+
+.table-link:hover {
+  background: var(--color-bg);
+}
+
+.table-empty {
+  color: var(--color-muted);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.postings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-4);
+}
+
+.figures > div {
+  display: contents;
+}
+
+.figures dt {
+  color: var(--color-muted);
+}
+
+.figures dd {
+  margin: 0;
+}
+
+.figures-stale {
+  opacity: 0.5;
+}
+
+.amount {
+  font-family: var(--font-figures);
+  white-space: nowrap;
+}
+
+.amount-neg {
+  color: var(--color-danger);
+}
+
+.badge {
+  padding: 1px var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.badge-open,
+.badge-active,
+.badge-posted,
+.badge-paid,
+.badge-settled,
+.badge-matched,
+.badge-delivered {
+  color: var(--color-ok);
+}
+
+.badge-approved,
+.badge-sent {
+  color: var(--color-accent);
+}
+
+.badge-requested,
+.badge-pending,
+.badge-suggested,
+.badge-unmatched,
+.badge-frozen {
+  color: var(--color-warn);
+}
+
+.badge-failed,
+.badge-mismatch {
+  color: var(--color-danger);
+}
+
+.badge-overdue {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-surface);
+}

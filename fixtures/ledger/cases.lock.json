@@ -1,0 +1,537 @@
+{
+  "fixture_version": 1,
+  "branch": "main",
+  "head": "5d9a44726632d1578f9da3204df9b4110138c715",
+  "tickets_sha256": {
+    "tickets/T01-yen-batch-total.md": "309a6925d438f8eed1813a82be1b3521408970d391553652ca8185344e842d4a",
+    "tickets/T02-extend-hold.md": "58a8ba551ec803ec89907e0458dbae0d6cc5c5c6810277c67ecfac1481e8376e",
+    "tickets/T03-payout-cent-short.md": "db4088a36318f9026cae12cb4a6e8b6de43da45c8e3890a2d4930135c78464e5",
+    "tickets/T04-activity-search-enter.md": "a4056373c55613ea06ec5328d0f872766c774ed7456bc8a1dc0a6190e6580fc9",
+    "tickets/T05-bank-refuses-letters.md": "cb797fabffa038524fdb9d85791d39049c51f541e87b57f634089869448fafc9",
+    "tickets/T06-rate-correction-loses-others.md": "a52de41a1e0c58de66e7b481ac44452f462ab8dff60dc5afb26b5c53fb8c2280",
+    "tickets/T07-payout-list-seller-name.md": "769d052cb013fcd049dfee6c0d6909458f944f301e19824e516d67f7c93f9951",
+    "tickets/T08-search-without-accents.md": "41f3dd8659c9c7ed9a70eb0b4582a2053a00611451a9428b533f669f55b53aa6",
+    "tickets/T09-same-bank-file-twice.md": "306f6e2e9bd36d5015e908ac7e9794b974e6c037a5735e58c6a42382a20d2d03",
+    "tickets/T10-cancelled-payout-webhook.md": "b70b88495c77cf7e1909ca613b1634b478ffc02defbb64c3f1409018c55f8bfc",
+    "tickets/T11-old-failure-reason.md": "0b36c7a10e824cf6f2dd2d5266849a8ceb433247e89c93b67edee4f61ee7d9de",
+    "tickets/T12-match-by-reference.md": "4eead69808468103eaf29b9d56fda9e7ad4c159f3b8c6858c9c314f102601f36",
+    "tickets/T13-webhook-address-with-accent.md": "a252660fbec837a8465586ddd6246c988ed8fad8abccf881e4ead464c30429e1",
+    "tickets/T14-find-payout-by-reference.md": "0a34169b5f2a8c71d1a8f2807a6db9285a8f3ee03ed6e80065acb2ed39f105c3",
+    "tickets/T15-print-statement.md": "4b2da88cd294e6e44bf02be9d7fe3ab9c163362ba51bf446ff958b5c446fe68c",
+    "tickets/T16-which-holds-expired.md": "8eb125d4c663aa5131e0f7d0a9b909c5de0d9ae5759de1fdd51608ccb6d539d6",
+    "tickets/T17-frozen-seller-paid-out.md": "ef3c89da95deda8ed8cedd9cffaca9fa7fa1b8191380695b37a7e4eafef9657c",
+    "tickets/T18-failed-job-is-silent.md": "499c24559386453daa289db6f8aa579b27d82fd2cad234d0f52d7086d2f0bd2a",
+    "tickets/T19-decimal-comma-in-statement-csv.md": "4c807f5e2bd681e92828afa592d67293f052bcb1ddf23c8180faab5eabed8bb1",
+    "tickets/T20-approval-limit-per-currency.md": "9964a7b2bd80ba1ab58a2999adb42d73188e2d505deb18a6f089f6d677e7d6e6",
+    "tickets/T21-undo-ignored-line.md": "22d6973b77f5b2a36be1eb9a3c18ea19f45b91d2a26ffa32180046161ef78712",
+    "tickets/T22-czech-amounts-in-notifications.md": "d3c98217cae676af05a5d96a33dd331306634cdcad8ec0b0f5b2af06038cd989",
+    "tickets/T23-last-sign-in.md": "40f3bf022ddbe59bf54a629d519caef6a349eb837e469143832aae3747ba7c39",
+    "tickets/T24-same-mail-every-ten-minutes.md": "2031f6e61f20ff4867cb5bc49d109d391244927ab377751c5396c3b682c19acd",
+    "tickets/T25-no-batches-on-weekends.md": "6e460c52edb968cc0737386690ff552718ddf3eedf711af966eca90227b3bfad",
+    "tickets/T26-already-reversed-entries.md": "d1244247c759d90d8f16b70236f72c4d5887622274c5b922fe3ef76110f78c6b",
+    "tickets/T27-payouts-stuck-at-bank.md": "d557ae55075347d12f6b6147f97237f277f650d55d23745240dfc95e7f053944",
+    "tickets/T28-filter-accounts-by-status.md": "6a4676dd27bc939b6009952408cb62b2eab931d7caad85e4ad2fff02664f6163"
+  },
+  "cases_sha256": "a6f988245cd1b1e09b3298309f562983054f1aa3abfa310f1ce0b54e5d958c03",
+  "cases": [
+    {
+      "ticket": "T01",
+      "ticket_file": "tickets/T01-yen-batch-total.md",
+      "kind_of_change": "one-file",
+      "split": "dev",
+      "commit_id": "c009",
+      "commit": "5e0f12c077a544bd808526aef7a9b7f516e6789b",
+      "parent": "02ef74f5e3a8b2c3176cd909d7486a4e1019ce38",
+      "expected_files": [
+        "console/src/pages/PayoutBatchesPage.tsx"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T02",
+      "ticket_file": "tickets/T02-extend-hold.md",
+      "kind_of_change": "cross-cutting",
+      "split": "dev",
+      "commit_id": "c010",
+      "commit": "fbf29e649ff5d7c767ae38248b31e693d954b95c",
+      "parent": "5e0f12c077a544bd808526aef7a9b7f516e6789b",
+      "expected_files": [
+        "console/src/api/accounts.ts",
+        "console/src/i18n/cs.json",
+        "console/src/i18n/en.json",
+        "console/src/pages/AccountDetailPage.tsx",
+        "docs/api.md",
+        "server/larkspur/app.py",
+        "server/larkspur/handlers/transfers.py",
+        "server/larkspur/services/holds.py",
+        "server/larkspur/store/transfers.py",
+        "server/tests/test_transfers.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T03",
+      "ticket_file": "tickets/T03-payout-cent-short.md",
+      "kind_of_change": "contract",
+      "split": "dev",
+      "commit_id": "c012",
+      "commit": "327d654edff8acf46c6a476b3d800dfecc9bd44e",
+      "parent": "55fff3062d9f8ca13dffb26c86282f5313afef81",
+      "expected_files": [
+        "docs/architecture.md",
+        "server/larkspur/money.py",
+        "server/larkspur/services/fees.py",
+        "server/larkspur/services/fx.py",
+        "server/larkspur/services/payouts.py",
+        "server/larkspur/services/statements.py",
+        "server/tests/test_money.py",
+        "server/tests/test_payouts.py",
+        "server/tests/test_statements.py",
+        "server/tests/test_transfers.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T04",
+      "ticket_file": "tickets/T04-activity-search-enter.md",
+      "kind_of_change": "one-file",
+      "split": "held-out",
+      "commit_id": "c013",
+      "commit": "e1f631bc75cc490fd6dd246ddbbafa26fffafe1d",
+      "parent": "327d654edff8acf46c6a476b3d800dfecc9bd44e",
+      "expected_files": [
+        "console/src/pages/ActivityPage.tsx"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T05",
+      "ticket_file": "tickets/T05-bank-refuses-letters.md",
+      "kind_of_change": "indirect",
+      "split": "held-out",
+      "commit_id": "c014",
+      "commit": "8baefc5c223b81e9c515b81174ed6e57ff94675a",
+      "parent": "e1f631bc75cc490fd6dd246ddbbafa26fffafe1d",
+      "expected_files": [
+        "server/larkspur/util.py",
+        "server/tests/test_payouts.py"
+      ],
+      "added_files": [
+        "server/tests/test_util.py"
+      ],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T06",
+      "ticket_file": "tickets/T06-rate-correction-loses-others.md",
+      "kind_of_change": "one-file",
+      "split": "dev",
+      "commit_id": "c015",
+      "commit": "941aa5bc59b9f7cbab1e555601e9848120588f6e",
+      "parent": "8baefc5c223b81e9c515b81174ed6e57ff94675a",
+      "expected_files": [
+        "server/larkspur/services/fx.py",
+        "server/tests/test_payouts.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T07",
+      "ticket_file": "tickets/T07-payout-list-seller-name.md",
+      "kind_of_change": "contract",
+      "split": "held-out",
+      "commit_id": "c017",
+      "commit": "6a5ad7d08510851303034b57b0c7151408377405",
+      "parent": "54c427fd290200efc18e49652b176b9643ce78ae",
+      "expected_files": [
+        "console/src/api/types.ts",
+        "console/src/pages/PayoutsPage.tsx",
+        "server/larkspur/store/payouts.py",
+        "server/tests/test_payouts.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T08",
+      "ticket_file": "tickets/T08-search-without-accents.md",
+      "kind_of_change": "one-file",
+      "split": "held-out",
+      "commit_id": "c018",
+      "commit": "515e8877d39aab4470f5f86e4ad3763fe8c818dc",
+      "parent": "6a5ad7d08510851303034b57b0c7151408377405",
+      "expected_files": [
+        "server/larkspur/store/accounts.py",
+        "server/tests/test_ledger.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T09",
+      "ticket_file": "tickets/T09-same-bank-file-twice.md",
+      "kind_of_change": "cross-cutting",
+      "split": "held-out",
+      "commit_id": "c019",
+      "commit": "8e750a6436e8e48082361b12d89c668d43775d5e",
+      "parent": "515e8877d39aab4470f5f86e4ad3763fe8c818dc",
+      "expected_files": [
+        "console/src/i18n/cs.json",
+        "console/src/i18n/en.json",
+        "docs/api.md",
+        "server/larkspur/services/recon.py",
+        "server/tests/test_statements.py"
+      ],
+      "added_files": [
+        "server/migrations/006_bank_file_hash.sql"
+      ],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T10",
+      "ticket_file": "tickets/T10-cancelled-payout-webhook.md",
+      "kind_of_change": "indirect",
+      "split": "dev",
+      "commit_id": "c020",
+      "commit": "ca2ca828489a23e790589f049d2702fde5cf462d",
+      "parent": "8e750a6436e8e48082361b12d89c668d43775d5e",
+      "expected_files": [
+        "console/src/pages/WebhooksPage.tsx",
+        "docs/api.md",
+        "server/larkspur/services/payouts.py",
+        "server/larkspur/services/webhooks.py",
+        "server/tests/test_payouts.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T11",
+      "ticket_file": "tickets/T11-old-failure-reason.md",
+      "kind_of_change": "one-file",
+      "split": "held-out",
+      "commit_id": "c022",
+      "commit": "7cf2e2b9abd7ce5def12ab4f9fa094e821f7da65",
+      "parent": "75f995eda82ff55b8516b3fa92b487a45009e19f",
+      "expected_files": [
+        "console/src/pages/PayoutsPage.tsx"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T12",
+      "ticket_file": "tickets/T12-match-by-reference.md",
+      "kind_of_change": "contract",
+      "split": "held-out",
+      "commit_id": "c023",
+      "commit": "c6e898ae9bc2d9c22b6ae5b34ed7ffb1f640de83",
+      "parent": "7cf2e2b9abd7ce5def12ab4f9fa094e821f7da65",
+      "expected_files": [
+        "console/src/api/reports.ts",
+        "console/src/api/types.ts",
+        "console/src/i18n/cs.json",
+        "console/src/i18n/en.json",
+        "console/src/pages/ReconciliationPage.tsx",
+        "docs/payout-runbook.md",
+        "server/larkspur/handlers/recon.py",
+        "server/larkspur/services/recon.py",
+        "server/tests/test_statements.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T13",
+      "ticket_file": "tickets/T13-webhook-address-with-accent.md",
+      "kind_of_change": "one-file",
+      "split": "dev",
+      "commit_id": "c024",
+      "commit": "f3e5770617d55099f977f83ae64cfea9992de7cb",
+      "parent": "c6e898ae9bc2d9c22b6ae5b34ed7ffb1f640de83",
+      "expected_files": [
+        "server/larkspur/services/webhooks.py",
+        "server/tests/test_webhooks.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T14",
+      "ticket_file": "tickets/T14-find-payout-by-reference.md",
+      "kind_of_change": "cross-cutting",
+      "split": "dev",
+      "commit_id": "c026",
+      "commit": "810d10e0ed829a421d9b4bc065c122179bfb7355",
+      "parent": "a9918c04bd06b17fc2ced024ee6a994e32339079",
+      "expected_files": [
+        "console/src/api/payouts.ts",
+        "console/src/i18n/cs.json",
+        "console/src/i18n/en.json",
+        "console/src/pages/PayoutsPage.tsx",
+        "docs/api.md",
+        "server/larkspur/handlers/payouts.py",
+        "server/larkspur/store/payouts.py",
+        "server/tests/test_payouts.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T15",
+      "ticket_file": "tickets/T15-print-statement.md",
+      "kind_of_change": "one-file",
+      "split": "held-out",
+      "commit_id": "c027",
+      "commit": "594cab090183359253d8dd60f96924c59532b6d1",
+      "parent": "810d10e0ed829a421d9b4bc065c122179bfb7355",
+      "expected_files": [
+        "console/src/styles/base.css"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T16",
+      "ticket_file": "tickets/T16-which-holds-expired.md",
+      "kind_of_change": "contract",
+      "split": "dev",
+      "commit_id": "c028",
+      "commit": "f16879957cb3048504099ffb0cdf698c4c4e7986",
+      "parent": "594cab090183359253d8dd60f96924c59532b6d1",
+      "expected_files": [
+        "server/larkspur/jobs/nightly.py",
+        "server/larkspur/services/holds.py",
+        "server/larkspur/services/notify.py",
+        "server/larkspur/store/transfers.py",
+        "server/tests/test_jobs.py",
+        "server/tests/test_transfers.py",
+        "server/tests/test_webhooks.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T17",
+      "ticket_file": "tickets/T17-frozen-seller-paid-out.md",
+      "kind_of_change": "one-file",
+      "split": "held-out",
+      "commit_id": "c029",
+      "commit": "ed31d760609de1334e9fe76b46d50b534305ad59",
+      "parent": "f16879957cb3048504099ffb0cdf698c4c4e7986",
+      "expected_files": [
+        "server/larkspur/store/payouts.py",
+        "server/tests/test_payouts.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T18",
+      "ticket_file": "tickets/T18-failed-job-is-silent.md",
+      "kind_of_change": "indirect",
+      "split": "held-out",
+      "commit_id": "c031",
+      "commit": "1db2d0f060ce27febbb1e52d18b710ba89f7baa4",
+      "parent": "e59a3eb2afd597766a057ba41f00bbce4e7157e5",
+      "expected_files": [
+        "docs/architecture.md",
+        "server/larkspur/jobs/registry.py",
+        "server/larkspur/services/notify.py",
+        "server/tests/test_jobs.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T19",
+      "ticket_file": "tickets/T19-decimal-comma-in-statement-csv.md",
+      "kind_of_change": "contract",
+      "split": "held-out",
+      "commit_id": "c032",
+      "commit": "938fd904ca4d8c5546750a7f3deacddb446ecde1",
+      "parent": "1db2d0f060ce27febbb1e52d18b710ba89f7baa4",
+      "expected_files": [
+        "config/base.yaml",
+        "docs/účetní-závěrka.md",
+        "server/larkspur/handlers/statements.py",
+        "server/larkspur/services/batches.py",
+        "server/larkspur/services/statements.py",
+        "server/tests/test_statements.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T20",
+      "ticket_file": "tickets/T20-approval-limit-per-currency.md",
+      "kind_of_change": "cross-cutting",
+      "split": "held-out",
+      "commit_id": "c033",
+      "commit": "cf6fa996635fa02860442e80a679a234f3982058",
+      "parent": "938fd904ca4d8c5546750a7f3deacddb446ecde1",
+      "expected_files": [
+        "config/base.yaml",
+        "config/staging.yaml",
+        "docs/payout-runbook.md",
+        "server/larkspur/services/payouts.py",
+        "server/tests/test_payouts.py",
+        "server/tests/test_web.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T21",
+      "ticket_file": "tickets/T21-undo-ignored-line.md",
+      "kind_of_change": "one-file",
+      "split": "held-out",
+      "commit_id": "c034",
+      "commit": "708765bf4214e19dc4390830125b1ee14ab07aa4",
+      "parent": "cf6fa996635fa02860442e80a679a234f3982058",
+      "expected_files": [
+        "console/src/pages/ReconciliationPage.tsx"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T22",
+      "ticket_file": "tickets/T22-czech-amounts-in-notifications.md",
+      "kind_of_change": "contract",
+      "split": "held-out",
+      "commit_id": "c035",
+      "commit": "82fa50b90592360d85c41bdf01b174f44a4e066f",
+      "parent": "708765bf4214e19dc4390830125b1ee14ab07aa4",
+      "expected_files": [
+        "server/larkspur/jobs/nightly.py",
+        "server/larkspur/money.py",
+        "server/larkspur/services/batches.py",
+        "server/larkspur/services/notify.py",
+        "server/larkspur/services/payouts.py",
+        "server/tests/test_jobs.py",
+        "server/tests/test_money.py",
+        "server/tests/test_payouts.py",
+        "server/tests/test_webhooks.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T23",
+      "ticket_file": "tickets/T23-last-sign-in.md",
+      "kind_of_change": "cross-cutting",
+      "split": "held-out",
+      "commit_id": "c037",
+      "commit": "d11c11375daf0e8c7925cb3abb640b20fcb37a5f",
+      "parent": "4bbb7dd247b821f3dae931992a1646a3358dfe2f",
+      "expected_files": [
+        "console/src/api/types.ts",
+        "console/src/i18n/cs.json",
+        "console/src/i18n/en.json",
+        "console/src/pages/UsersPage.tsx",
+        "server/larkspur/handlers/users.py",
+        "server/tests/test_webhooks.py"
+      ],
+      "added_files": [
+        "server/migrations/007_last_sign_in.sql"
+      ],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T24",
+      "ticket_file": "tickets/T24-same-mail-every-ten-minutes.md",
+      "kind_of_change": "one-file",
+      "split": "held-out",
+      "commit_id": "c038",
+      "commit": "772a6f9a16ea50afd5aa79a7b2aa5d05f5e7236d",
+      "parent": "d11c11375daf0e8c7925cb3abb640b20fcb37a5f",
+      "expected_files": [
+        "server/larkspur/jobs/delivery.py",
+        "server/tests/test_jobs.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T25",
+      "ticket_file": "tickets/T25-no-batches-on-weekends.md",
+      "kind_of_change": "indirect",
+      "split": "held-out",
+      "commit_id": "c039",
+      "commit": "7a3e7679cf819fdbabc30dc7adf6abc3bb55acea",
+      "parent": "772a6f9a16ea50afd5aa79a7b2aa5d05f5e7236d",
+      "expected_files": [
+        "config/base.yaml",
+        "docs/architecture.md",
+        "docs/payout-runbook.md",
+        "server/larkspur/jobs/nightly.py",
+        "server/larkspur/util.py",
+        "server/tests/test_payouts.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T26",
+      "ticket_file": "tickets/T26-already-reversed-entries.md",
+      "kind_of_change": "contract",
+      "split": "held-out",
+      "commit_id": "c040",
+      "commit": "25c8ed2354559755cb026e7a390156e12aa98bc5",
+      "parent": "7a3e7679cf819fdbabc30dc7adf6abc3bb55acea",
+      "expected_files": [
+        "console/src/api/types.ts",
+        "console/src/i18n/cs.json",
+        "console/src/i18n/en.json",
+        "console/src/pages/JournalPage.tsx",
+        "server/larkspur/store/journal.py",
+        "server/tests/test_ledger.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T27",
+      "ticket_file": "tickets/T27-payouts-stuck-at-bank.md",
+      "kind_of_change": "cross-cutting",
+      "split": "held-out",
+      "commit_id": "c041",
+      "commit": "960797241fa76d551e6c090483f2cb4c77444f92",
+      "parent": "25c8ed2354559755cb026e7a390156e12aa98bc5",
+      "expected_files": [
+        "config/base.yaml",
+        "console/src/api/types.ts",
+        "console/src/i18n/cs.json",
+        "console/src/i18n/en.json",
+        "console/src/pages/PayoutsPage.tsx",
+        "console/src/styles/tables.css",
+        "docs/payout-runbook.md",
+        "server/larkspur/handlers/payouts.py",
+        "server/larkspur/services/payouts.py",
+        "server/tests/test_payouts.py"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    },
+    {
+      "ticket": "T28",
+      "ticket_file": "tickets/T28-filter-accounts-by-status.md",
+      "kind_of_change": "one-file",
+      "split": "held-out",
+      "commit_id": "c043",
+      "commit": "5d9a44726632d1578f9da3204df9b4110138c715",
+      "parent": "ff89cea408879a03b17598ab9031bad0ab8665ae",
+      "expected_files": [
+        "console/src/pages/AccountsPage.tsx"
+      ],
+      "added_files": [],
+      "deleted_files": []
+    }
+  ]
+}

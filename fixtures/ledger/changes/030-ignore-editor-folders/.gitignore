@@ -1,0 +1,13 @@
+var/
+__pycache__/
+*.pyc
+.venv/
+
+node_modules/
+dist/
+
+.env
+
+.idea/
+.vscode/
+.DS_Store
