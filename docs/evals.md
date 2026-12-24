@@ -1,0 +1,113 @@
+# How retrieval is evaluated
+
+This protocol was written and committed on 24 December 2026, before any retrieval code existed. The git
+history shows the order: this file, then the demo repository and its tickets, then the retriever.
+Anything changed later is listed under [Changes to the protocol](#changes-to-the-protocol).
+
+## The question
+
+Blast Radius gets a ticket and a repository and ranks the files the change is likely to touch. The eval asks:
+
+> Does following the code graph (who calls, imports or references what) improve that ranking over text search alone?
+
+It measures retrieval only. No LLM is involved in these numbers.
+
+## Ground truth, and what it cannot tell you
+
+For every case there is a real commit. The **expected set** is every file that commit edited and that already
+existed in the parent commit. The retriever sees the parent snapshot and the ticket text, never the commit.
+
+This is a proxy. "Files the change edited" is not the same as "files the change affects": a dependent that needed
+no edit counts as a miss when the retriever returns it, even if a reviewer would have wanted to look at it.
+That works against the graph rankers, which exist to surface dependents. Read the results with that in mind.
+
+One universe is used on both sides: every indexed file, including config, SQL, styles and docs. A second cut
+restricted to code files is reported separately, with every ranker's list filtered before the cut-off.
+
+## Datasets
+
+| Set | Who wrote the code | Who wrote the tickets | Use |
+|---|---|---|---|
+| Larkspur Ledger (`fixtures/ledger`) | this project | this project, before the change was implemented | offline regression set and demo; **not** evidence of quality |
+| Independent sets | strangers | strangers | the only basis for a comparative claim |
+
+Larkspur Ledger was written from the product brief in [`fixtures/ledger/BRIEF.md`](../fixtures/ledger/BRIEF.md).
+Its authors were not shown the retrieval design. Its cases are split:
+
+- **dev** (8 cases): the only cases that demos, tests and debugging may look at;
+- **held-out** (20 cases): scored by the eval command only.
+
+The declared mix, fixed before the cases were written:
+
+| Kind of change | Share | dev | held-out |
+|---|---|---|---|
+| One file | 40% | 3 | 8 |
+| A changed contract whose callers must follow | 25% | 2 | 5 |
+| Cross-cutting, including config or styles | 20% | 2 | 4 |
+| Linked by strings or indirection, or a shared helper whose callers need no edit | 15% | 1 | 3 |
+
+Independent sets are never downloaded by the demo, the tests or a normal setup. Fetching them is a separate,
+explicit command, and only a manifest (repository, commit ids, expected files, hashes) is stored in this repository.
+
+### Choosing cases from a commit history
+
+The rule is code, not judgement. Starting from a pinned commit and walking back, a commit becomes a case when it:
+
+- has exactly one parent;
+- edited between 1 and 20 files that existed in the parent, at least one of them code;
+- is not a revert, a version bump or a release commit;
+- has a message with at least 5 content words left after stripping.
+
+Stripping works by pattern and never looks at the answer: path-like tokens, words ending in a known file
+extension, dotted module paths, the scope in `type(scope):`, trailers and issue numbers. Every exclusion is counted
+by reason. Commit messages are written after the fact by the person who made the change, so these cases are labelled
+"commit message (post hoc)" wherever they appear.
+
+A case is tagged **localized** when the remaining text still contains the stem of an expected file or the name of
+a symbol defined in one. Results are reported for all cases and for the non-localized ones.
+
+## Rankers
+
+| Ranker | Seeds | Graph expansion |
+|---|---|---|
+| `vector` | embedding similarity | off |
+| `vector+graph` | embedding similarity | on |
+| `lexical` | BM25 over code, symbols and paths | off |
+| `lexical+graph` | BM25 over code, symbols and paths | on |
+| `hybrid` | both, fused | off |
+| `hybrid+graph` | both, fused | on (this is what the product uses) |
+
+There is no graph-only ranker: a ticket is text, so something has to turn it into a starting point in the graph.
+Two floors are printed beside them: a random ranking, computed analytically, and a churn ranking that orders files
+by how often they changed before the parent commit.
+
+## Metrics
+
+- **Primary metric:** recall at 10, with the denominator capped at 10.
+- **Primary comparison:** `hybrid+graph` minus `hybrid`, paired by case.
+- Secondary comparisons: `vector+graph` minus `vector`, and `lexical+graph` minus `lexical`.
+- Also reported: recall at 5, hit at 1, MRR, nDCG at 10.
+
+Each comparison is reported as the mean paired difference with a paired bootstrap 95% interval (10,000 resamples,
+fixed seed), a sign-flip permutation p-value and win / tie / loss counts. When the interval includes zero the report
+says "no detectable difference". Results are never pooled across repositories.
+
+Two diagnostics separate the causes of a miss:
+
+- **seed recall**: was any expected file among the starting points at all;
+- **oracle seeds**: starting from the one edited file with the largest diff, how many of the other edited files does
+  each direction of the graph reach, compared with embedding neighbours and with files in the same directory.
+
+## Keeping it honest
+
+- Every retrieval parameter lives in one file, `retrieval/defaults.toml`, chosen before the first held-out run and not
+  tuned on held-out cases.
+- Every eval run appends a line to `evals/results/runlog.jsonl`: time, code commit, parameter hash, dataset hash and
+  split. The report prints how many held-out runs there have been and whether the parameters changed after the first.
+- Every table is generated from the results file and printed with its number of cases, corpus size, mean expected-set
+  size, the share of call sites the parser could resolve, and the embedding model's digest.
+- The table is published whichever ranker comes out ahead.
+
+## Changes to the protocol
+
+None so far.
