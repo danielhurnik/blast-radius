@@ -1,0 +1,475 @@
+{
+ "repository": "https://github.com/psf/requests.git",
+ "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+ "tickets": "GitHub issues, collected by SWE-bench",
+ "sha256": "5243d3233a4bdba5691a39ff90e19be674bb04eefa0acff065ca7e36c1ad8eb3",
+ "excluded": {},
+ "cases": [
+  {
+   "id": "requests-774",
+   "parent": "27b55a74d7b9bd2f8c60fd0ee342bcbbf40e0a66",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "ticket_sha256": "63afb25904cf3d94db7272e86b1e0c05536de554790a45b8b77332e4b317bce4"
+  },
+  {
+   "id": "requests-863",
+   "parent": "a0df2cbb10419037d11d04352b3175405ab52941",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "ticket_sha256": "d1517326a73157f10f7baad2b292c0e826124f5383d9793813ba76fc8f0a7fba"
+  },
+  {
+   "id": "requests-1142",
+   "parent": "22623bd8c265b78b161542663ee980738441c307",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "0192533ff2ef0c53a600b3ef02cb9dc20bf0998d56eeaee80ca1a76c46758eec"
+  },
+  {
+   "id": "requests-1327",
+   "parent": "e7786ec14fdf20e8c373eddc9ac0f67d211cb1b9",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "f06c7355636b1928fbb6dc6e38ec253e6570dac15f71ddcc9cfe2408a491d443"
+  },
+  {
+   "id": "requests-1339",
+   "parent": "ab36f3cc6f91f1e4903a3f4b31501cb7fefe4555",
+   "commit": null,
+   "edited": [
+    "requests/structures.py",
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "9b36c92e4e29eb71f6c6fa92cf192683327ccf10042b247090d9653308d0e4ab"
+  },
+  {
+   "id": "requests-1376",
+   "parent": "2aabb71dc8db434122c2e00c9d1313c6f368ce1c",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "678ecaf49916ca9cd45676b318e295ddb594585a6367eb5e09e13c3a91f86b83"
+  },
+  {
+   "id": "requests-1537",
+   "parent": "d8268fb7b44da7b8aa225eb1ca6fbdb4f9dc2457",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "679f2e797185b7272cb18153a99ccaad1794071fa833f12e79ba9b96fd1ac966"
+  },
+  {
+   "id": "requests-1635",
+   "parent": "9968a10fcfad7268b552808c4f8946eecafc956a",
+   "commit": null,
+   "edited": [
+    "requests/cookies.py",
+    "requests/models.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "16e00f8193ec372d6048929cf6dbb1e135f049355698022a69a7a469ce20d89e"
+  },
+  {
+   "id": "requests-1657",
+   "parent": "43477edc91a8f49de1e9d96117f9cc6d087e71d9",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "f75128a07d5e2f334c12a0de3ba9db4d1bd85ca82ecab7de1974d3c51b72b536"
+  },
+  {
+   "id": "requests-1689",
+   "parent": "e91ee0e2461cc9b6822e7c3cc422038604ace08d",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "405fb74272811aacc803a821410123a9748c379bcb24e0e71c3b2325945b9b14"
+  },
+  {
+   "id": "requests-1713",
+   "parent": "340b2459031feb421d678c3c75865c3b11c07938",
+   "commit": null,
+   "edited": [
+    "requests/cookies.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "c2e14666422e0f4ba306984ea2f9787b83a044e90a45727e637fb1b1baecae96"
+  },
+  {
+   "id": "requests-1724",
+   "parent": "1ba83c47ce7b177efe90d5f51f7760680f72eda0",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "eacde5d201658474274cce4558b5d2b8ae74d9fcc2ad6ddc76aaf003b2160b8a"
+  },
+  {
+   "id": "requests-1733",
+   "parent": "a123f8351dc9f7ddfb06c5fafb25fedf6d119ff1",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "bb8f136052f5553ec452cdf1729a8be153da574114fa6d96fbbd0f9d5f112835"
+  },
+  {
+   "id": "requests-1766",
+   "parent": "847735553aeda6e6633f2b32e14ba14ba86887a4",
+   "commit": null,
+   "edited": [
+    "requests/auth.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "90d541e87a05a5135b7ee242c82702e5cad1e2cae9e5571fcbc032d7d6d80682"
+  },
+  {
+   "id": "requests-1768",
+   "parent": "847735553aeda6e6633f2b32e14ba14ba86887a4",
+   "commit": null,
+   "edited": [
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "e64dd29ed14aaa1a6ab96f41ede79d919fc959bb35970926f639a1e94a003824"
+  },
+  {
+   "id": "requests-1776",
+   "parent": "4bceb312f1b99d36a25f2985b5606e98b6f0d8cd",
+   "commit": null,
+   "edited": [
+    "requests/auth.py",
+    "requests/models.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "95a51b33b39bdd645444c807202d86290fc64cf587a825a8b841826b41211154"
+  },
+  {
+   "id": "requests-1888",
+   "parent": "19756d57f73c2062240dd477dd8f8d8a7c0c512a",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "b064b65f09f6a93bd47078e59df75f4f3a41c0ec220771809ff88139a5f5938f"
+  },
+  {
+   "id": "requests-1921",
+   "parent": "3c88e520da24ae6f736929a750876e7654accc3d",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "3f7bdcd805645db3f6bbfa3476d3207f878afdfa4a91f8c8d56705d9aaf48e8d"
+  },
+  {
+   "id": "requests-1944",
+   "parent": "5893cfcd90249a16d70bb829c23a78b690033c74",
+   "commit": null,
+   "edited": [
+    "requests/adapters.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "0a6124d574cf5ae377364d80938d56b2f6f53de5fdfdc5189eb39beb53997955"
+  },
+  {
+   "id": "requests-1962",
+   "parent": "110048f9837f8441ea536804115e80b69f400277",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "28973f63ab095a234b094fec39f6e6ea81df454e5c9d6d6b0daa927c5cc1a343"
+  },
+  {
+   "id": "requests-1963",
+   "parent": "110048f9837f8441ea536804115e80b69f400277",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "ab31a283ce6fd03aff660d11dda4d5773faa92984ecdd44e97d65c1f8774098c"
+  },
+  {
+   "id": "requests-2148",
+   "parent": "fe693c492242ae532211e0c173324f09ca8cf227",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "68364fcb5e168c51619a74fe0026d874a7f62dda4c796e61c9f9a9c808c56a6d"
+  },
+  {
+   "id": "requests-2153",
+   "parent": "3eb69be879063de4803f7f0152b83738a1c95ca4",
+   "commit": null,
+   "edited": [
+    "requests/compat.py",
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "493a2da683b09bf8bb588bdd19d014d1c38484bb03b9d01099344f183df26a8f"
+  },
+  {
+   "id": "requests-2193",
+   "parent": "95161ed313db11296c3bd473336340dbb19bb347",
+   "commit": null,
+   "edited": [
+    "requests/adapters.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "b889cf8f2d1828b551a02b693e9d9f3c8bc2803715f3f6ee199dbb02642bab81"
+  },
+  {
+   "id": "requests-2317",
+   "parent": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "9fdbda259c2e75551a5282e979edf4ca93ba378bee22df393fe02998991cfd1a"
+  },
+  {
+   "id": "requests-2393",
+   "parent": "d2d576b6b1101e2871c82f63adf2c2b534c2dabc",
+   "commit": null,
+   "edited": [
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "e6af07a77e59358fe55d4c679085d6f890597b32b421d3efcb364bf6bf5d585d"
+  },
+  {
+   "id": "requests-2413",
+   "parent": "d2d576b6b1101e2871c82f63adf2c2b534c2dabc",
+   "commit": null,
+   "edited": [
+    "requests/compat.py",
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "b1207fd90b094813e3f1082bf574a0c3f9a89af203e0596e306645d9c2609ff9"
+  },
+  {
+   "id": "requests-2466",
+   "parent": "461b740db6ae3d3ab1c5d975b657307f5c630fcb",
+   "commit": null,
+   "edited": [
+    "requests/packages/__init__.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "2cb08f28dea49226656cdac555d587c64100ca398a8d5b5139563b523a57ea87"
+  },
+  {
+   "id": "requests-2617",
+   "parent": "636b946af5eac8ba4cffa63a727523cd8c2c01ab",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "5ecbad0b0bb80400fb90ed06c9b8300ea223735df1816185179a3161b981ae21"
+  },
+  {
+   "id": "requests-2674",
+   "parent": "0be38a0c37c59c4b66ce908731da15b401655113",
+   "commit": null,
+   "edited": [
+    "requests/adapters.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "37b3690328acc2c93db22c582335e6bc6332a1a08b329670676102073ee110f9"
+  },
+  {
+   "id": "requests-2678",
+   "parent": "276202f51ee9967969eafc1880c4785c80d63d3b",
+   "commit": null,
+   "edited": [
+    "requests/adapters.py",
+    "requests/auth.py",
+    "requests/packages/__init__.py",
+    "requests/packages/urllib3/__init__.py",
+    "requests/packages/urllib3/connection.py",
+    "requests/packages/urllib3/connectionpool.py",
+    "requests/packages/urllib3/contrib/pyopenssl.py",
+    "requests/packages/urllib3/exceptions.py",
+    "requests/packages/urllib3/poolmanager.py",
+    "requests/packages/urllib3/request.py",
+    "requests/packages/urllib3/response.py",
+    "requests/packages/urllib3/util/connection.py",
+    "requests/packages/urllib3/util/response.py",
+    "requests/packages/urllib3/util/retry.py",
+    "requests/packages/urllib3/util/ssl_.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "37b3690328acc2c93db22c582335e6bc6332a1a08b329670676102073ee110f9"
+  },
+  {
+   "id": "requests-2754",
+   "parent": "0acbf2b91d9a196a58535e926531f810d44c4d3f",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "5ec80deed53bd98c1e0b0158cafc6949dcd4338792cbe41eadf9eac23e437e84"
+  },
+  {
+   "id": "requests-2821",
+   "parent": "978a89d5a32f6e91acf0812f7f2b29c9f97d6a0c",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "8edb8f04fa77ac2c7a8ca358f23cc9c1965b2bd47f7fa1bffff4ca66b38540d4"
+  },
+  {
+   "id": "requests-2873",
+   "parent": "4e89ba707714e3b58a46c2ed9e220cff8b7f1e6a",
+   "commit": null,
+   "edited": [
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "04ce877e8a9107f6602b2c2949e580274e2fd771bf03cb7387df44280ab1b0ad"
+  },
+  {
+   "id": "requests-2931",
+   "parent": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "ticket_sha256": "c36c337f6c5d918e8d193684510213e2eaed8633e575b819757674cca0d980fd"
+  },
+  {
+   "id": "requests-3362",
+   "parent": "36453b95b13079296776d11b09cab2567ea3e703",
+   "commit": null,
+   "edited": [
+    "requests/utils.py",
+    "tests/test_requests.py"
+   ],
+   "ticket_sha256": "c892f19e423f708b6b873b60423fee993d206cb4813a408e3031c8ea494e51d6"
+  },
+  {
+   "id": "requests-3718",
+   "parent": "ccabcf1fca906bfa6b65a3189c1c41061e6c1042",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "ticket_sha256": "3720821ea79dd3de469fd96eefe31645a44747370889ef85e7adc0b2dbfa278d"
+  },
+  {
+   "id": "requests-3738",
+   "parent": "ca15d4808734c86801c8f3d80c9152c35a163dc3",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "ticket_sha256": "b4363e5925b500c25b049b46c37fad819fce0055581cecde343590901863725e"
+  },
+  {
+   "id": "requests-4106",
+   "parent": "2d763c90ae6ccee1a3c64bf70add776a2ba395ef",
+   "commit": null,
+   "edited": [
+    "requests/packages.py"
+   ],
+   "ticket_sha256": "1e8d18f239dab8b7cba14074411c3c641a28e156e441b586b090b3a5105b3343"
+  },
+  {
+   "id": "requests-4356",
+   "parent": "234f80af88ff2aab39bbd65a3131ae93e1917c25",
+   "commit": null,
+   "edited": [
+    "requests/adapters.py",
+    "requests/exceptions.py",
+    "tests/test_requests.py"
+   ],
+   "ticket_sha256": "7424f55de7dbb3e4b483eda72b09a43d4e7ea6df58b3141453297cd01c523ca7"
+  },
+  {
+   "id": "requests-4718",
+   "parent": "dd754d13de250a6af8a68a6a83a8b4419fd429c6",
+   "commit": null,
+   "edited": [
+    "requests/sessions.py",
+    "tests/test_requests.py"
+   ],
+   "ticket_sha256": "07aed0433ab905abedece5dad391456992cb4a465893ecd14b8fdd500d4049df"
+  },
+  {
+   "id": "requests-5087",
+   "parent": "a4c18cd733f97b5659a29589432d8a39e7a0de87",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "tests/test_lowlevel.py"
+   ],
+   "ticket_sha256": "caf12f1666f9ff0e93af6b75d7a2a9fdfcc098a21e4869d8bdca795a5a078559"
+  },
+  {
+   "id": "requests-5414",
+   "parent": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+   "commit": null,
+   "edited": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "ticket_sha256": "08faa0ea47836476b5f4b3709c06a00569996ccc654011299f9c8587cd7007ba"
+  },
+  {
+   "id": "requests-6028",
+   "parent": "0192aac24123735b3eaf9b08df46429bb770c283",
+   "commit": null,
+   "edited": [
+    "requests/utils.py",
+    "tests/test_utils.py"
+   ],
+   "ticket_sha256": "1d82b6998adb429d6d13a59c0c321de5ea24889a19843d4de7ea4dff06739cc0"
+  }
+ ]
+}

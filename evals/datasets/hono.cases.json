@@ -1,0 +1,664 @@
+{
+ "repository": "https://github.com/honojs/hono.git",
+ "commit": "4e045df87f25992af6ec0be559f1e372ca10a382",
+ "tickets": "commit messages, written after the change",
+ "sha256": "898e9654cca520e8976dc2f528941aaa3d701c338e6dedd9013255b356d78af3",
+ "excluded": {
+  "a release or version bump": 23,
+  "fewer than 5 words that say something": 18,
+  "no existing code file edited": 5,
+  "not exactly one parent": 4,
+  "a revert": 1
+ },
+ "cases": [
+  {
+   "id": "ac84656ccb",
+   "parent": "caa9271f1c0ac06aa02517bb7ddc7bfc51e57a52",
+   "commit": "ac84656ccbf603b2adf73c1ac708dea9e715541a",
+   "edited": [
+    "src/helper/handler/define-handler.test.ts",
+    "src/helper/handler/define-handler.ts"
+   ],
+   "ticket_sha256": "578ba92a0c85a2391298b1c78aa0b9be953ce73da8fffc3bb608135c3a9a2a6c"
+  },
+  {
+   "id": "caa9271f1c",
+   "parent": "03dd799ff67bda62d6339c1733a00af562ca0bb6",
+   "commit": "caa9271f1c0ac06aa02517bb7ddc7bfc51e57a52",
+   "edited": [
+    "src/helper/proxy/index.test.ts",
+    "src/helper/proxy/index.ts"
+   ],
+   "ticket_sha256": "3e9fa4961ce2b6a40fc12823789ae62317daa590f9ff6dc83c91f327c86b4e3e"
+  },
+  {
+   "id": "03dd799ff6",
+   "parent": "7ae0ef752f46884059803bdb0bd013158f37668c",
+   "commit": "03dd799ff67bda62d6339c1733a00af562ca0bb6",
+   "edited": [
+    "src/jsx/dom/index.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "ticket_sha256": "d1e286e96d149c70a78cb2d3925135546f26975aa56c1eb1bd3dbc26f3222f21"
+  },
+  {
+   "id": "7ae0ef752f",
+   "parent": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+   "commit": "7ae0ef752f46884059803bdb0bd013158f37668c",
+   "edited": [
+    "src/jsx/components.test.tsx",
+    "src/jsx/components.ts",
+    "src/jsx/streaming.test.tsx"
+   ],
+   "ticket_sha256": "79d65c8894bb3452465f7f65547103a814bf85e643451de383618c2e9c4f4bd6"
+  },
+  {
+   "id": "c025533af0",
+   "parent": "602ee7762c7fe2e1152a64ab963fdd38f190c0a7",
+   "commit": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+   "edited": [
+    "src/client/fetch-result-please.ts",
+    "src/client/utils.test.ts"
+   ],
+   "ticket_sha256": "83089b446c09cae434d97dd614e30798ddf8d326117e1ea9c1e64a842c95816f"
+  },
+  {
+   "id": "aeb5e626ed",
+   "parent": "81909bed19701b06a14bd631433ad7ef7d392944",
+   "commit": "aeb5e626edf458862f2eb9f18d6154406e5c5ca6",
+   "edited": [
+    "src/jsx/components.test.tsx",
+    "src/jsx/components.ts",
+    "src/jsx/streaming.test.tsx",
+    "src/jsx/streaming.ts"
+   ],
+   "ticket_sha256": "c8b2f10e5368c8dff926993b5e03a0a9fd5fc6eb8985feda8f4d7874925eb5bf"
+  },
+  {
+   "id": "81909bed19",
+   "parent": "7b23ea055eae567d6bbf1069c0e367c67aff86fa",
+   "commit": "81909bed19701b06a14bd631433ad7ef7d392944",
+   "edited": [
+    "adapters/ant/src/ssg.ts",
+    "adapters/bun/src/ssg.ts",
+    "adapters/deno/src/deno.d.ts",
+    "adapters/deno/src/ssg.ts",
+    "src/helper/ssg/ssg.test.tsx",
+    "src/helper/ssg/ssg.ts"
+   ],
+   "ticket_sha256": "40d0649605af712258b2d5555b7e64d3a1d8e17de9c19eec0ee9c27f52bf8ab0"
+  },
+  {
+   "id": "7b23ea055e",
+   "parent": "990fd654bdb09d7b5928a9102bf67f7facebdbe8",
+   "commit": "7b23ea055eae567d6bbf1069c0e367c67aff86fa",
+   "edited": [
+    "src/middleware/method-override/index.test.ts",
+    "src/middleware/method-override/index.ts"
+   ],
+   "ticket_sha256": "34b7499e9719ea9910ad4a567b5b1518e1ddd1fc0b16ed6211e406243d7ee977"
+  },
+  {
+   "id": "990fd654bd",
+   "parent": "f740898a125172f74040fcbd6d75f3f5d1ea624e",
+   "commit": "990fd654bdb09d7b5928a9102bf67f7facebdbe8",
+   "edited": [
+    "src/utils/cookie.test.ts",
+    "src/utils/cookie.ts"
+   ],
+   "ticket_sha256": "cffed53c47542f1388a25e161eacebb61be64edf13b44c0eb88cccd2c39c0ae5"
+  },
+  {
+   "id": "41f41e45da",
+   "parent": "05f8894e83777af6346356f73aa6c06d9c2e8859",
+   "commit": "41f41e45da70d4557a3f1097f1b31f2c2ee17ec8",
+   "edited": [
+    "src/jsx/dom/render.ts"
+   ],
+   "ticket_sha256": "866defca666fd1a76c253133268f1b3814fbec01fa827ddcd626cdbcb60967d9"
+  },
+  {
+   "id": "05f8894e83",
+   "parent": "d21b2d8711dc2f88e45d86bf0fdbc0d910288965",
+   "commit": "05f8894e83777af6346356f73aa6c06d9c2e8859",
+   "edited": [
+    "src/jsx/components.test.tsx"
+   ],
+   "ticket_sha256": "db4f9fecd4f814d318ee7282ecb4eaa4b368b59997301cac833614ca3c639edc"
+  },
+  {
+   "id": "ba95de9782",
+   "parent": "c52252a2c96cda4c356b3efb3c53f777cf1dbe1b",
+   "commit": "ba95de9782082d682ae88a52ab1b911ff2d8a7e8",
+   "edited": [
+    "src/helper/proxy/index.test.ts",
+    "src/helper/proxy/index.ts"
+   ],
+   "ticket_sha256": "d1c2e29aae0b2843bab547b981484b26be6f96666234de4a0122f95c7253b3a8"
+  },
+  {
+   "id": "c52252a2c9",
+   "parent": "2b07503c885c7741014fce6a5f7de91edae417ca",
+   "commit": "c52252a2c96cda4c356b3efb3c53f777cf1dbe1b",
+   "edited": [
+    "build/declaration-emit.test.ts",
+    "build/dts-plugins.ts",
+    "src/middleware/jwk/index.ts",
+    "src/middleware/jwt/index.ts",
+    "src/middleware/language/index.ts",
+    "src/middleware/request-id/index.ts",
+    "src/middleware/secure-headers/index.ts",
+    "src/middleware/timing/index.ts"
+   ],
+   "ticket_sha256": "3337f12b4eeddc0d9a7de0716e7b7339916910baf0c2fa3cca3c9dfa6d1c4f95"
+  },
+  {
+   "id": "2b07503c88",
+   "parent": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6",
+   "commit": "2b07503c885c7741014fce6a5f7de91edae417ca",
+   "edited": [
+    "src/jsx/dom/index.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "ticket_sha256": "cb68ac950d6060eeca08423822a8cdf9984089d9cb1cf61081bf79cbaabf1d07"
+  },
+  {
+   "id": "1ed37d254f",
+   "parent": "0c906aa1e4c7de9a72f77181f7b7ddbe66ed8fe9",
+   "commit": "1ed37d254f61f8023ff49efd54b6a53cd2db615b",
+   "edited": [
+    "adapters/deno/src/ssg.ts"
+   ],
+   "ticket_sha256": "eba5bf889e3b867b06f2beb5ae83f2adce33a54c54c68690619b723b8cc9a658"
+  },
+  {
+   "id": "958f00c0e3",
+   "parent": "e15d4f63d2335a62be249f9e5c315047ff5ac5dc",
+   "commit": "958f00c0e328142117b438905275e9d4e23b0892",
+   "edited": [
+    "adapters/ant/src/ssg.ts",
+    "adapters/bun/src/ssg.ts",
+    "adapters/deno/src/deno.d.ts",
+    "adapters/deno/src/ssg.ts",
+    "src/helper/ssg/ssg.test.tsx",
+    "src/helper/ssg/ssg.ts"
+   ],
+   "ticket_sha256": "1e130d2b3558e57392c087379963295c6f960f4409f889c79768fd4fdfb9d8cc"
+  },
+  {
+   "id": "e15d4f63d2",
+   "parent": "f6e5ce1473781ffa1fa245c78c4767a78988515c",
+   "commit": "e15d4f63d2335a62be249f9e5c315047ff5ac5dc",
+   "edited": [
+    "src/middleware/serve-static/index.test.ts",
+    "src/middleware/serve-static/index.ts"
+   ],
+   "ticket_sha256": "2c63f6cfe7260d865c0fcfd0f4dcd1e45d180bf01f87b4551f96bef63ab1a937"
+  },
+  {
+   "id": "60b63c794e",
+   "parent": "499d795013ff1c10fdd033d1a1c09a0b13796686",
+   "commit": "60b63c794efef0f87824e4d8d00480df3010b01d",
+   "edited": [
+    "adapters/aws-lambda/src/handler.ts",
+    "adapters/aws-lambda/test/stream-backpressure.test.ts"
+   ],
+   "ticket_sha256": "0b449c2b84bfbc4be98d54420358946dca85ccd4a287906608b900a087eb6251"
+  },
+  {
+   "id": "499d795013",
+   "parent": "292f7462a2e2e4469110469f2428227413eaafa5",
+   "commit": "499d795013ff1c10fdd033d1a1c09a0b13796686",
+   "edited": [
+    "adapters/aws-lambda/src/handler.test.ts",
+    "adapters/aws-lambda/src/handler.ts",
+    "adapters/lambda-edge/src/handler.test.ts",
+    "adapters/lambda-edge/src/handler.ts"
+   ],
+   "ticket_sha256": "7d3420a9dd5af5ec2c0957b1258a7b6b8d65005f6776f01b63ba819ff4c9760e"
+  },
+  {
+   "id": "9ead0de624",
+   "parent": "03358245b7398ee121e9262d4df60465358ff85c",
+   "commit": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+   "edited": [
+    "src/hono.test.ts",
+    "src/router/common.case.test.ts",
+    "src/router/linear-router/router.ts",
+    "src/router/pattern-router/router.ts",
+    "src/router/reg-exp-router/prepared-router.test.ts",
+    "src/router/reg-exp-router/router.ts",
+    "src/router/smart-router/router.test.ts",
+    "src/router/trie-router/router.ts",
+    "src/router/utils.ts"
+   ],
+   "ticket_sha256": "635fd31721f2b18ffe7306c125145d1149eac8afbb84577ffffd09c3bf21b912"
+  },
+  {
+   "id": "03358245b7",
+   "parent": "4768f6665e5f5d3ed9c6dfe6ed80760669305fcc",
+   "commit": "03358245b7398ee121e9262d4df60465358ff85c",
+   "edited": [
+    "src/hono.test.ts",
+    "src/router/pattern-router/router.test.ts",
+    "src/router/pattern-router/router.ts",
+    "src/router/reg-exp-router/node.ts",
+    "src/router/reg-exp-router/router.test.ts"
+   ],
+   "ticket_sha256": "7ca3236f4d5131a569a20a4dae9f2cdac979e58b73d682c6362d069cb4b419fe"
+  },
+  {
+   "id": "ee08979434",
+   "parent": "528c479b63adac93f403633915be864ea9a80626",
+   "commit": "ee089794347e66f4925db1419c1ee0844ffe33e0",
+   "edited": [
+    "src/middleware/method-override/index.test.ts",
+    "src/middleware/method-override/index.ts"
+   ],
+   "ticket_sha256": "6e64a5034128e79792a9c2870ffa2f90bba07a79005582d573b32375f6603079"
+  },
+  {
+   "id": "528c479b63",
+   "parent": "3df015d5a915268135baa95f744fa07c8a0ac2d7",
+   "commit": "528c479b63adac93f403633915be864ea9a80626",
+   "edited": [
+    "src/client/utils.test.ts",
+    "src/client/utils.ts"
+   ],
+   "ticket_sha256": "d7768d28b4e819f9270d9d8f22ae0a901c81486886826ce7aec7706a4a5e492b"
+  },
+  {
+   "id": "3df015d5a9",
+   "parent": "408dd6b24538c3d4c58b25d8a1ce4347de6bc675",
+   "commit": "3df015d5a915268135baa95f744fa07c8a0ac2d7",
+   "edited": [
+    "src/hono.test.ts",
+    "src/router/pattern-router/router.test.ts",
+    "src/router/pattern-router/router.ts",
+    "src/router/reg-exp-router/node.ts",
+    "src/router/reg-exp-router/router.test.ts"
+   ],
+   "ticket_sha256": "0c14e6f3b696c554333c828d4fa6771ff9f5c1a734464f4a88a66f5722d09e38"
+  },
+  {
+   "id": "408dd6b245",
+   "parent": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+   "commit": "408dd6b24538c3d4c58b25d8a1ce4347de6bc675",
+   "edited": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts",
+    "src/router/pattern-router/router.test.ts",
+    "src/router/pattern-router/router.ts"
+   ],
+   "ticket_sha256": "341a9576c1680fcfe3bb05891841dedf4f8c239e91cbb56a5b65c70b0e7836dd"
+  },
+  {
+   "id": "e04b4f2fd7",
+   "parent": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+   "commit": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+   "edited": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts"
+   ],
+   "ticket_sha256": "9dffea4d6b4136668cf47cb87d62d3d17b0e3a676eea0898bfbcd3adb1bcab6c"
+  },
+  {
+   "id": "397574c1a3",
+   "parent": "26084dbd0522fbd3dcaba550b8f345254e504e74",
+   "commit": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+   "edited": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts"
+   ],
+   "ticket_sha256": "68b81126da10f15ecaa006c93effb7c6be6d35fbeebb0e382fdb7eef419d7636"
+  },
+  {
+   "id": "26084dbd05",
+   "parent": "79bd2775db214be949e258783caed80ac1e11d06",
+   "commit": "26084dbd0522fbd3dcaba550b8f345254e504e74",
+   "edited": [
+    "build/declaration-emit.test.ts",
+    "build/dts-plugins.ts",
+    "vite.config.ts"
+   ],
+   "ticket_sha256": "452cc00416e28e9861989aaea29f3fca68d3a6a6092eaba531be2a7e1b7168e9"
+  },
+  {
+   "id": "79bd2775db",
+   "parent": "1821a1c1624d177dd2fc1e371dec00af0e2ded48",
+   "commit": "79bd2775db214be949e258783caed80ac1e11d06",
+   "edited": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts"
+   ],
+   "ticket_sha256": "097cf7fd7484d416d8f20b0e9ee03ee53515777d8f65f422351486a7a69f5ed8"
+  },
+  {
+   "id": "1821a1c162",
+   "parent": "ef4f663760e353fe3695bda08199e05bea5947c2",
+   "commit": "1821a1c1624d177dd2fc1e371dec00af0e2ded48",
+   "edited": [
+    "src/jsx/dom/index.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "ticket_sha256": "3a921fbe0ac73122eab98d66dd966a72dda5304696f9e12b5461003eda0764a1"
+  },
+  {
+   "id": "ef4f663760",
+   "parent": "f2d18687692ee6300620f80f392f9eaea2c1ab29",
+   "commit": "ef4f663760e353fe3695bda08199e05bea5947c2",
+   "edited": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts"
+   ],
+   "ticket_sha256": "776c08059453f0a4ee637443d1533c775f1f7e8d6800e88bb7e72064bda3f9cb"
+  },
+  {
+   "id": "78e7667fc4",
+   "parent": "717dc17cb80bff270ddc557614fe3c3e1b916a1f",
+   "commit": "78e7667fc4d10599b5bdcb513a9f8039fdb80be9",
+   "edited": [
+    "src/utils/types.test.ts",
+    "src/utils/types.ts"
+   ],
+   "ticket_sha256": "af3c1cfc64c47665f8071235620dd396ada4a2f43d2566b208c0ba3b2ed27b55"
+  },
+  {
+   "id": "346281e8e8",
+   "parent": "dfcb727ab4a212a1a712e53dc50fb75cef18d4de",
+   "commit": "346281e8e8bb7bd8b91e39f43d3a3fc17ff045a1",
+   "edited": [
+    "runtime-tests/bun/index.test.tsx",
+    "src/jsx/base.ts",
+    "src/jsx/signal/index.test.tsx",
+    "src/jsx/signal/index.ts"
+   ],
+   "ticket_sha256": "e245197d34e154e3ac9b3bd5f46604b97839b90894f252a93857e728f5248e66"
+  },
+  {
+   "id": "d867b9deb6",
+   "parent": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+   "commit": "d867b9deb6a75907e57651fe8d615a8789355ce5",
+   "edited": [
+    "src/helper/streaming/sse.test.tsx",
+    "src/helper/streaming/sse.ts",
+    "src/helper/streaming/stream.test.ts",
+    "src/helper/streaming/stream.ts",
+    "src/helper/streaming/text.ts"
+   ],
+   "ticket_sha256": "fbb23f92dbe1bc9d55b723589f4eb65f26f7adb35ffdec0b900fb3d53a8f951b"
+  },
+  {
+   "id": "79f23af608",
+   "parent": "a4b4e9344f54afec23e9b653807485d4418e0731",
+   "commit": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+   "edited": [
+    "src/helper/streaming/sse.test.tsx",
+    "src/helper/streaming/sse.ts"
+   ],
+   "ticket_sha256": "5750a203e09786b55e011010f9ce0460c9199ac29352470a2175c05574ea124d"
+  },
+  {
+   "id": "a4b4e9344f",
+   "parent": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+   "commit": "a4b4e9344f54afec23e9b653807485d4418e0731",
+   "edited": [
+    "src/jsx/base.ts",
+    "src/jsx/index.test.tsx"
+   ],
+   "ticket_sha256": "b138fa58ec27f155268f42877783b2f138e1f5b5ca8958b6a8bac31d6d56ceda"
+  },
+  {
+   "id": "979ebdfd7a",
+   "parent": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+   "commit": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+   "edited": [
+    "src/utils/mime.test.ts",
+    "src/utils/mime.ts"
+   ],
+   "ticket_sha256": "b55ec57ef894e78ede72986446f0b4ae3a1ce183b56920adb2e15dffbdde8580"
+  },
+  {
+   "id": "dd30c11ee0",
+   "parent": "5704c751370ebbdbb7d34587db0696277982274e",
+   "commit": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+   "edited": [
+    "src/middleware/basic-auth/index.test.ts",
+    "src/middleware/basic-auth/index.ts"
+   ],
+   "ticket_sha256": "ff49882d3f05844878c0070bba67172403f03bc73a154737aca4d3c08b94cd97"
+  },
+  {
+   "id": "5704c75137",
+   "parent": "9075031ea46533ae3b6e5b6c11f8333d67a7d6c2",
+   "commit": "5704c751370ebbdbb7d34587db0696277982274e",
+   "edited": [
+    "src/utils/mount.ts"
+   ],
+   "ticket_sha256": "d94bc94f40776fc36aadb185a7cd91469a2a31b52761d25a575e5c6680d7f978"
+  },
+  {
+   "id": "c59d3ddad4",
+   "parent": "7d3fc31045e95ed01b4aa02bd0514175436f5d02",
+   "commit": "c59d3ddad4dc07ac16e3fb796d511ee29be0c98b",
+   "edited": [
+    "src/utils/jwt/jwt.test.ts",
+    "src/utils/jwt/jwt.ts"
+   ],
+   "ticket_sha256": "5985a0417debddce7a490ebe7691f8fc1786d012a85323953e65fa419d95f374"
+  },
+  {
+   "id": "7d3fc31045",
+   "parent": "2bd851c8489d80f6f03412217793cbcfd9450c86",
+   "commit": "7d3fc31045e95ed01b4aa02bd0514175436f5d02",
+   "edited": [
+    "src/client/utils.test.ts",
+    "src/client/utils.ts"
+   ],
+   "ticket_sha256": "9fa80b16ef859a238577f4c63bbb673947905e11518a8959305c9355f00c75df"
+  },
+  {
+   "id": "accfec97bc",
+   "parent": "cd50668335738d170ecd03e783f2f2d5317b95d6",
+   "commit": "accfec97bc7e5c62be27a6907ab7cc4b663d5572",
+   "edited": [
+    "src/client/utils.test.ts",
+    "src/client/utils.ts"
+   ],
+   "ticket_sha256": "144529dfa3b5c153577bec0908a22b6a9fdc122e309ca911f7b4f37d5d1b6aae"
+  },
+  {
+   "id": "64d4cd2234",
+   "parent": "01b43fbb1b61147f9965fa14f32e2c2326610166",
+   "commit": "64d4cd2234af8d6fffec31f94d67720017ce386b",
+   "edited": [
+    "adapters/aws-lambda/src/handler.test.ts",
+    "adapters/aws-lambda/src/handler.ts",
+    "adapters/lambda-edge/src/handler.test.ts",
+    "adapters/lambda-edge/src/handler.ts",
+    "src/adapter/aws-lambda/handler.test.ts",
+    "src/adapter/aws-lambda/handler.ts",
+    "src/adapter/lambda-edge/handler.test.ts",
+    "src/adapter/lambda-edge/handler.ts"
+   ],
+   "ticket_sha256": "2fea3d9aa4affabd87553b9acd1d33b5487459fb1f1a3a7ba4d379e4157a6b27"
+  },
+  {
+   "id": "24f5adac3a",
+   "parent": "e86bdaf4c98035b6a0fa8b76e84061e518813ce1",
+   "commit": "24f5adac3a4713e8898839f68b0ac88e3d450f3e",
+   "edited": [
+    "src/jsx/context.ts",
+    "src/jsx/index.test.tsx"
+   ],
+   "ticket_sha256": "a782e4c9c5a5ce9205e46e8553446cc0ed7267f2ae3b8446d8fed60fc40f007f"
+  },
+  {
+   "id": "e86bdaf4c9",
+   "parent": "75ff8e3ea18485589816881c6278bc9783e56602",
+   "commit": "e86bdaf4c98035b6a0fa8b76e84061e518813ce1",
+   "edited": [
+    "src/jsx/dom/hooks/index.test.tsx",
+    "src/jsx/dom/hooks/index.ts"
+   ],
+   "ticket_sha256": "d33b0be59cb3c7f4dbd72fc604fd51e134bec0566dc1ab4c5d613c29befcff4a"
+  },
+  {
+   "id": "75ff8e3ea1",
+   "parent": "a8ae5b1d6e8502ce61cd9e7b853d8107e377fc7b",
+   "commit": "75ff8e3ea18485589816881c6278bc9783e56602",
+   "edited": [
+    "src/utils/types.test.ts",
+    "src/utils/types.ts"
+   ],
+   "ticket_sha256": "f8a8ffbe766e8e118a078c15a331c9955091806f09cbf638f585ab11f074ce87"
+  },
+  {
+   "id": "fd7a3305af",
+   "parent": "95431d13f868cfd40ad49475d8c1999ca132ff84",
+   "commit": "fd7a3305afcc26cc180c4e0417e1bcf4df3125b0",
+   "edited": [
+    "src/utils/cookie.test.ts",
+    "src/utils/cookie.ts"
+   ],
+   "ticket_sha256": "23d93b5aa0e8b89a8b126eb60ff4cff793f3a74d91e9e1f79dd3bac480aee551"
+  },
+  {
+   "id": "95431d13f8",
+   "parent": "a46d6025e4f59218ced85331029ba3be9ad487f0",
+   "commit": "95431d13f868cfd40ad49475d8c1999ca132ff84",
+   "edited": [
+    "src/middleware/compress/index.test.ts",
+    "src/middleware/compress/index.ts"
+   ],
+   "ticket_sha256": "e9154034568d74828aeb598b63feed704daf2702a98ae1d784fac637bc4fb7f9"
+  },
+  {
+   "id": "a46d6025e4",
+   "parent": "676c8f80fcafc49e6e74c847a8f0d9c44cc7faee",
+   "commit": "a46d6025e4f59218ced85331029ba3be9ad487f0",
+   "edited": [
+    "src/client/client.test.ts",
+    "src/client/utils.test.ts",
+    "src/client/utils.ts"
+   ],
+   "ticket_sha256": "fb4207c903bfdc10f2ec2ab8fc7c8415bed2d85781f9606205b07177e6ba7913"
+  },
+  {
+   "id": "9995a384d9",
+   "parent": "0e24cf650659915629e8b3c401a4799dc89604b3",
+   "commit": "9995a384d90bc5aa42b70d7a761469e278ee5076",
+   "edited": [
+    "src/middleware/jwt/index.test.ts",
+    "src/utils/jwt/jwt.test.ts",
+    "src/utils/jwt/jwt.ts"
+   ],
+   "ticket_sha256": "83450befbb02bf9a07e06f69cf2c42169cf72ce13ec5a7ba0dd62a6ae45c3878"
+  },
+  {
+   "id": "ab74a8dd94",
+   "parent": "399e7c92071b4f717f532087ff67cd2843ffd01b",
+   "commit": "ab74a8dd94e35784a2a456a47f35e8bbd61f9ab9",
+   "edited": [
+    "src/utils/types.test.ts",
+    "src/utils/types.ts"
+   ],
+   "ticket_sha256": "f12cd23ddb62445d88e762088b7ab61977c36fc1ea2b989343251a52f7a21e2c"
+  },
+  {
+   "id": "2198388011",
+   "parent": "265f36be629379967d90ccd6f6d5f121a3c6901c",
+   "commit": "2198388011e5ea75bebba2843b4cb81ea060b7ac",
+   "edited": [
+    "src/helper/accepts/accepts.ts",
+    "src/middleware/basic-auth/index.ts",
+    "src/middleware/request-id/request-id.ts",
+    "src/utils/body.ts"
+   ],
+   "ticket_sha256": "83c7956df9773a60774b1eff241919aff031d9714ac7db2da0aaea314f07b01f"
+  },
+  {
+   "id": "265f36be62",
+   "parent": "6dc11ed09e253f8b38374f21b60837803d66c756",
+   "commit": "265f36be629379967d90ccd6f6d5f121a3c6901c",
+   "edited": [
+    "src/middleware/combine/index.test.ts",
+    "src/middleware/combine/index.ts"
+   ],
+   "ticket_sha256": "1577496980e8b28b602872d3ac0eaf962a06bfecbf40efbb0c9fa9e665b8f6fa"
+  },
+  {
+   "id": "6dc11ed09e",
+   "parent": "64a1d5a9e53bf244ab13caff7b7d64dcbfb803de",
+   "commit": "6dc11ed09e253f8b38374f21b60837803d66c756",
+   "edited": [
+    "src/jsx/dom/components.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "ticket_sha256": "80de504b17ff62edab8f6cc0e520c4315093d58b7aad7d592142d01ef8d2cfc2"
+  },
+  {
+   "id": "64a1d5a9e5",
+   "parent": "69b898ebb717f2e40cf69edbca1ea266f1238c03",
+   "commit": "64a1d5a9e53bf244ab13caff7b7d64dcbfb803de",
+   "edited": [
+    "src/middleware/method-override/index.test.ts",
+    "src/middleware/method-override/index.ts"
+   ],
+   "ticket_sha256": "727451f4faf5c9efaa59f22cf1169d5b1c423efc49ac8199d03ceea9e7798af9"
+  },
+  {
+   "id": "69b898ebb7",
+   "parent": "fb48e2b295dd434a67a050c453f4d5d815b2972c",
+   "commit": "69b898ebb717f2e40cf69edbca1ea266f1238c03",
+   "edited": [
+    "src/helper/proxy/index.test.ts",
+    "src/helper/proxy/index.ts"
+   ],
+   "ticket_sha256": "b069505537369683ecc9e8f4b59fedeaa316e5e2c44dfff7f98663f3f3b3c39e"
+  },
+  {
+   "id": "fb48e2b295",
+   "parent": "bfdc9723c347d938be1e5ccdcf80e68388acd1b8",
+   "commit": "fb48e2b295dd434a67a050c453f4d5d815b2972c",
+   "edited": [
+    "adapters/bun/src/websocket.test.ts",
+    "adapters/bun/src/websocket.ts",
+    "src/adapter/bun/websocket.test.ts",
+    "src/adapter/bun/websocket.ts"
+   ],
+   "ticket_sha256": "806ee5b7f266279df13b86a659b9afe5be3b7cb08b9f25a60be3e035aaa55a82"
+  },
+  {
+   "id": "bfdc9723c3",
+   "parent": "c49a32dd97bd6e297036190541e38d902cf81225",
+   "commit": "bfdc9723c347d938be1e5ccdcf80e68388acd1b8",
+   "edited": [
+    "src/jsx/dom/index.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "ticket_sha256": "66a03cefd42e56a6a2ed8bd33009fb73e29331cfc226d46a132f08afb2206fe6"
+  },
+  {
+   "id": "c49a32dd97",
+   "parent": "354836132e32d87637b30e8c3a60fd2d997ba2a8",
+   "commit": "c49a32dd97bd6e297036190541e38d902cf81225",
+   "edited": [
+    "src/jsx/dom/components.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "ticket_sha256": "5a2d16ac1a58a5a4c0bdb17f57e306029236aeb51aaeeac7ec6a57764cafde46"
+  },
+  {
+   "id": "354836132e",
+   "parent": "0d43a7472ae406b0e8e6a0d9d4095c7476d9b406",
+   "commit": "354836132e32d87637b30e8c3a60fd2d997ba2a8",
+   "edited": [
+    "src/jsx/dom/hooks/index.test.tsx",
+    "src/jsx/dom/hooks/index.ts",
+    "src/jsx/dom/intrinsic-element/components.ts"
+   ],
+   "ticket_sha256": "2cfc0af7eaa0c06c6f416e0a8475550ba35fef30c0c57b58315e9cd417d24c5a"
+  }
+ ]
+}

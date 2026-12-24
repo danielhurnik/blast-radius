@@ -1,0 +1,127 @@
+{
+ "repository": "https://github.com/pallets/flask.git",
+ "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+ "tickets": "GitHub issues, collected by SWE-bench",
+ "sha256": "0c596f8f14348c6d271aefa6ecdace5f07f087a65c7cf78c0ed41d2f7f7bc5d6",
+ "excluded": {},
+ "cases": [
+  {
+   "id": "flask-4045",
+   "parent": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+   "commit": null,
+   "edited": [
+    "src/flask/blueprints.py",
+    "tests/test_basic.py",
+    "tests/test_blueprints.py"
+   ],
+   "ticket_sha256": "8a196755a30b6e9575830574d9ea5b392bbe7685ffd7fb91acba6d604f198fb0"
+  },
+  {
+   "id": "flask-4074",
+   "parent": "a541c2ac8b05c2b23e11bd8540088fce1abc2373",
+   "commit": null,
+   "edited": [
+    "src/flask/app.py",
+    "src/flask/blueprints.py",
+    "src/flask/helpers.py",
+    "src/flask/wrappers.py",
+    "tests/test_blueprints.py"
+   ],
+   "ticket_sha256": "a723b59483a15226c004aece6e151b2463d01c5f3f4e8e506bc48438ee4913fe"
+  },
+  {
+   "id": "flask-4160",
+   "parent": "06cf349bb8b69d9946c3a6a64d32eb552cc7c28b",
+   "commit": null,
+   "edited": [
+    "src/flask/json/__init__.py",
+    "tests/test_json.py"
+   ],
+   "ticket_sha256": "b3797936d0f0102961c5b82b82a1b7980687c2766f2100446922bf206fd12c22"
+  },
+  {
+   "id": "flask-4169",
+   "parent": "66d9d4fa8d07dd50e4cb3036a9ae5f92c4693b84",
+   "commit": null,
+   "edited": [
+    "src/flask/cli.py",
+    "tests/test_cli.py"
+   ],
+   "ticket_sha256": "7955f11a5064cecc6cf862afb282ca92c5730be72f9f129dc70ec9061de57418"
+  },
+  {
+   "id": "flask-4544",
+   "parent": "dba2be9311d2abfd1b973c6bb578f416ee771fda",
+   "commit": null,
+   "edited": [
+    "src/flask/cli.py",
+    "tests/test_cli.py"
+   ],
+   "ticket_sha256": "ad677d93781ee2452a6621b8264671407e7c6cbd9becc62e9b4dbcf0fe2f3687"
+  },
+  {
+   "id": "flask-4575",
+   "parent": "bd56d19b167822a9a23e2e9e2a07ccccc36baa8d",
+   "commit": null,
+   "edited": [
+    "src/flask/__init__.py",
+    "src/flask/app.py",
+    "src/flask/helpers.py",
+    "tests/test_helpers.py"
+   ],
+   "ticket_sha256": "c860bc5c574d3e83b7584067913df3760c7ac4439750061039d75ff6ff6778d7"
+  },
+  {
+   "id": "flask-4642",
+   "parent": "97298e06fe19298c3ff9d2e0ed9ba70bb3fda2c8",
+   "commit": null,
+   "edited": [
+    "src/flask/app.py",
+    "src/flask/cli.py",
+    "src/flask/debughelpers.py",
+    "tests/test_cli.py"
+   ],
+   "ticket_sha256": "2d757339c88c799880498363fa709d991d7f80ed8fd94850fb9c5982b82a5bc6"
+  },
+  {
+   "id": "flask-4935",
+   "parent": "fa1ee7066807c21256e90089731c548b313394d2",
+   "commit": null,
+   "edited": [
+    "src/flask/blueprints.py",
+    "tests/test_blueprints.py"
+   ],
+   "ticket_sha256": "bf2ff7cbdfcd9c124071aae04e118cc436f7c4ff9317bea75232dddd87d6c7f6"
+  },
+  {
+   "id": "flask-4992",
+   "parent": "4c288bc97ea371817199908d0d9b12de9dae327e",
+   "commit": null,
+   "edited": [
+    "src/flask/config.py",
+    "tests/test_config.py"
+   ],
+   "ticket_sha256": "54baa9ef6e844bb0fc6f9c072305b9cdd4563c994910c2aea28b21b351c3c17c"
+  },
+  {
+   "id": "flask-5014",
+   "parent": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+   "commit": null,
+   "edited": [
+    "src/flask/blueprints.py",
+    "tests/test_blueprints.py"
+   ],
+   "ticket_sha256": "f77d8eab7dd608172aa78b3b50dfa7e0e9b3a6a1c52d14a1cb02417eb5a0ab00"
+  },
+  {
+   "id": "flask-5063",
+   "parent": "182ce3dd15dfa3537391c3efaf9c3ff407d134d4",
+   "commit": null,
+   "edited": [
+    "src/flask/cli.py",
+    "tests/test_cli.py"
+   ],
+   "ticket_sha256": "b834204dff890eda07bc76f2817e6338d490b1603ab5435143fb71335a790b85"
+  }
+ ]
+}

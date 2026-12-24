@@ -110,4 +110,23 @@ Two diagnostics separate the causes of a miss:
 
 ## Changes to the protocol
 
-None so far.
+Everything in this list was decided on 25 December 2026, before anything had been scored.
+
+1. **The independent sets were chosen.** Flask and Requests, with the GitHub issues that
+   [SWE-bench](https://www.swebench.com) collected for them: all 11 and all 44 cases of its test split. Hono, with its
+   own commit messages: the 60 newest commits that pass the rules, counting back from the pinned commit. The lists are
+   in [`evals/datasets`](../evals/datasets), without any code or text.
+2. **What SWE-bench records is taken as it is.** Its patches leave out files such as Flask's changelog, although the
+   real change edited them.
+3. **The tickets of Larkspur Ledger come in two wordings**, one as somebody would report the problem and one as a
+   developer would write it down. Both are scored, as two sets with the same commits.
+4. **The expected set is made of files that were modified and are indexed.** Deleted and renamed files do not count.
+   Files that are not indexed, such as pictures, cannot be found by any ranker. Reports say how many there were.
+5. **Recall at 5 has its denominator capped at 5**, as recall at 10 has it capped at 10.
+6. **A commit counts as a release** when its subject is only a version number, starts with "bump", or has "release" or
+   "version" together with a number like 1.2. The first form of this rule would also have dropped commits such as
+   "release the lock". It was narrowed after reading 30 commit subjects of Hono.
+7. **Localized** ignores upper and lower case, and names of one or two letters.
+8. **The p-value is exact.** It goes through all ways to flip the signs, instead of drawing some of them.
+9. **In the oracle diagnostic, embedding neighbours get as many files as the graph reached** in the same case, so that
+   both are judged by the same number of files.
