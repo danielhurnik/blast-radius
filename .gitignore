@@ -1,0 +1,33 @@
+# Everything Blast Radius installs or writes at runtime lives in .local/:
+# the uv binary, the Python it manages, Neo4j and its data, SQLite files, caches.
+# Deleting .local/ resets the machine to "never set up".
+.local/
+.env
+.env.local
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node / Nx
+node_modules/
+.nx/
+*.tsbuildinfo
+coverage/
+dist/
+build/
+
+# Editors, assistants, OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
