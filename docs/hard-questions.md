@@ -34,7 +34,9 @@ kills the API while a brief is waiting, to show exactly that. The price is a dep
 version is pinned.
 
 **7. How good are the judgements of such a small model?**
-TODO(run)
+Not measured yet on enough cases. [The rule for it](evals.md#the-models-judgement) is written down, and the numbers will be
+added whatever they are. On the eight tickets that were used during development, the model put the right pieces first no
+more often than the search did by itself.
 
 **8. What does the check really check?**
 That every file and name in the plan exists, that everything marked "most likely to change" has a step, and that direct users of the

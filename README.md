@@ -7,10 +7,10 @@ code. Everything runs on your own computer, the language model included.
 **[Watch a recorded run in the browser](https://danielhurnik.github.io/blast-radius/)**. It is the real page, playing back
 what the real program said. To use it on your own tickets, [run it](#run-it).
 
-![A ticket is analysed: the search finds five files, the code graph adds what depends on them, a small model judges each piece, a check finds a wrong file name, and a person decides](docs/media/demo.png)
+![A ticket is analysed: the search finds files, the code graph adds what depends on them, a small model judges each piece, a check finds a wrong file name, and a person decides](docs/media/demo.png)
 
-*Recorded from a real run with `npm run demo:capture`: TODO(run). Waiting times are cut; the page shows the measured
-ones.*
+*Recorded with `npm run demo:capture` on 25 December 2026: a real run with gemma3:4b on a Radeon RX 6600 XT. Waiting
+times are cut; the page shows the measured ones.*
 
 ## Does the code graph help?
 
@@ -72,7 +72,7 @@ npm run demo
 ```
 
 `setup` downloads 270 MB, takes a minute or two on a fast connection, and puts everything into this folder. The demo opens a page
-and plays by itself for about TODO(run) minutes. Press any key on the page to take over. Afterwards `npm start` opens it for
+and plays by itself for about three minutes. Press any key on the page to take over. Afterwards `npm start` opens it for
 your own tickets and repositories, or double-click `Run-Demo.cmd` instead of typing anything.
 
 | | |
