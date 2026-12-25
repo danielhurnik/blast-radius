@@ -98,6 +98,34 @@ Two diagnostics separate the causes of a miss:
 - **oracle seeds**: starting from the one edited file with the largest diff, how many of the other edited files does
   each direction of the graph reach, compared with embedding neighbours and with files in the same directory.
 
+## The model's judgement
+
+This part was written on 25 December 2026, after the first run of the search and before the first run of the model.
+
+The numbers above are about the search. A second eval, `npm run eval -- --judgement`, asks:
+
+> Of the pieces of code that the search hands over, does the model put the right ones first more often than the search
+> did by itself?
+
+It uses the same cases. For each one the product searches, the model judges every piece and writes a plan, and the
+check sends that plan back where it has to, exactly as in a run until its first brief. A piece is right if the real
+commit edited its file.
+
+- **Primary metric:** the share of right pairs. Take one piece that is right and one that is not: which one stands
+  higher? A coin gets 50%. Cases where all pieces are right, or none, have no such pair and are left out; their number
+  is shown.
+- **Primary comparison:** the order that the product makes of search and model, minus the order of the search, paired by
+  case, with the same interval, p-value and words as above. Differences are counted in tenths of a percentage point.
+- Also reported: how often the first piece is right, the share of right ones among the three called "most likely to
+  change" and among those called "not affected", how many plans pass the check, and the median time.
+- An answer that cannot be used leaves the order of the search as it was, and counts as no plan.
+
+The way of asking was chosen on the dev tickets of the demo repository and on 30 commits of Hono that are older than its
+60 cases, as [decision 6](adr/006-one-piece-at-a-time.md) tells. So for Hono this is a test on new commits of a
+repository that had a part in the choice. Flask and Requests had none.
+
+Whether a plan is any good is not measured. That would need people.
+
 ## Keeping it honest
 
 - Every retrieval parameter lives in one file, `retrieval/defaults.toml`, chosen before the first held-out run and not

@@ -100,17 +100,17 @@ class Comparison:
         return "better" if self.mean_difference > 0 else "worse"
 
 
-def compare(baseline: Sequence[float], treatment: Sequence[float]) -> Comparison:
-    """For recall at 10 only: everything is counted in whole steps of its fractions.
+def compare(baseline: Sequence[float], treatment: Sequence[float], *, unit: int = _RECALL_UNIT) -> Comparison:
+    """Everything is counted in whole steps of ``1 / unit``, which is exact for recall at 10.
 
     Decimals leave a rest when they should cancel out, and an interval that ends at zero would then seem to miss it.
     """
-    steps = [round((after - before) * _RECALL_UNIT) for before, after in zip(baseline, treatment, strict=True)]
+    steps = [round((after - before) * unit) for before, after in zip(baseline, treatment, strict=True)]
     low, high = _bootstrap_interval(steps)
     return Comparison(
-        mean_difference=fmean(steps) / _RECALL_UNIT,
-        ci_low=low / _RECALL_UNIT,
-        ci_high=high / _RECALL_UNIT,
+        mean_difference=fmean(steps) / unit,
+        ci_low=low / unit,
+        ci_high=high / unit,
         p_value=_sign_flip_p(steps),
         wins=sum(step > 0 for step in steps),
         ties=steps.count(0),

@@ -157,10 +157,11 @@ def evaluate(
         typer.Argument(help="ledger, flask, requests, hono, or the folder of a git repository. Default: ledger."),
     ] = None,
     dev: Annotated[bool, typer.Option("--dev", help="The cases of the demo that development may look at.")] = False,
+    judgement: Annotated[bool, typer.Option("--judgement", help="Measure the language model instead.")] = False,
 ) -> None:
-    """Measure the search against real commits. The language model takes no part."""
+    """Measure the search against real commits, or, with --judgement, the language model."""
     from blast_radius.evals import command
-    from blast_radius.evals.tables import summary
+    from blast_radius.evals.tables import on_the_model, summary
     from blast_radius.runtime.instance import only_instance
 
     paths = project_paths()
@@ -168,6 +169,10 @@ def evaluate(
         if not alone:
             raise Unavailable("Blast Radius is running. End it with `npm run stop` first.")
         wanted = command.recognise(paths, cases or [])
+        if judgement:
+            judged = asyncio.run(command.run_judgement(load_settings(), paths, wanted, dev=dev, say=_say))
+            _say(f"\n{on_the_model(judged)}\n")
+            return
         reports = asyncio.run(command.run(load_settings(), paths, wanted, dev=dev, say=_say))
     _say(f"\n{summary(reports)}\n")
     for report in reports:

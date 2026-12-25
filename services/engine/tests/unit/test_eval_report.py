@@ -161,7 +161,7 @@ def test_an_interval_without_zero_is_not_sold_when_a_coin_could_have_done_it(fou
     )
     assert summary([few]).endswith("| no detectable difference |")
     counts = "0 / 7 / 4" if found else "4 / 7 / 0"
-    assert f"| 0.125 | {counts} | no detectable difference |" in results_page([few])
+    assert f"| 0.125 | {counts} | no detectable difference |" in results_page([few], [])
 
 
 def test_a_small_difference_does_not_vanish_in_rounding() -> None:
@@ -178,7 +178,7 @@ def test_a_small_difference_does_not_vanish_in_rounding() -> None:
 def test_a_p_value_is_never_printed_as_zero() -> None:
     many = report([outcome(n, without=None, with_graph=3) for n in range(20)])
     assert many.cuts[0].contrasts[0].p_value == 2 / 2**20
-    assert "| < 0.001 | 20 / 0 / 0 | better |" in results_page([many])
+    assert "| < 0.001 | 20 / 0 / 0 | better |" in results_page([many], [])
 
 
 def test_tickets_that_give_no_hint_are_reported_with_their_own_verdict() -> None:
@@ -196,7 +196,7 @@ def test_counts_of_one_are_not_plural() -> None:
         outcome(1, without=12, with_graph=9, expected=["f0.py"]),
         outcome(2, without=1, with_graph=1, localized=True),
     ]
-    for page in (results_page([report(one[:1])]), results_page([report(one)])):
+    for page in (results_page([report(one[:1])], []), results_page([report(one)], [])):
         assert not re.search(r"\b1 (?:\w+ )?(?:cases|files|tickets)\b", page.replace("1 of 1 cases", "")), page
 
 
@@ -217,7 +217,7 @@ def test_how_often_the_cases_were_used_is_said(split: Split, before: int, change
 def test_tables_and_readme() -> None:
     found = report(MIXED)
     assert "| Shop (issues) | 4 | 0.625 | 0.750 | +0.125" in summary([found]), "says who wrote the tickets"
-    page = results_page([found])
+    page = results_page([found], [])
     assert "### Only tickets that do not name an edited file or a symbol in one (3)" in page
     assert "| hybrid + graph | 0.750 |" in page
     document = "Before\n<!-- evals:start -->\nold\n<!-- evals:end -->\nafter\n"

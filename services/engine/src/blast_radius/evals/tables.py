@@ -6,8 +6,9 @@ import re
 from collections.abc import Sequence
 
 from blast_radius.errors import Invalid
+from blast_radius.evals.judgement import JudgementReport
 from blast_radius.evals.report import CONTRASTS, counted, signed
-from blast_radius.evals.reports import load_published
+from blast_radius.evals.reports import load_judgements, load_published
 from blast_radius.models.domain import EvalCut, EvalReport, Ranker
 from blast_radius.paths import Paths
 
@@ -43,9 +44,9 @@ _ORIGINS = {
 
 
 def write_tables(paths: Paths) -> None:
-    reports = load_published(paths)
+    reports, judgements = load_published(paths), load_judgements(paths)
     paths.published_evals.mkdir(parents=True, exist_ok=True)
-    (paths.published_evals / "README.md").write_text(results_page(reports), encoding="utf-8", newline="\n")
+    (paths.published_evals / "README.md").write_text(results_page(reports, judgements), encoding="utf-8", newline="\n")
     readme = paths.root / "README.md"
     readme.write_text(with_summary(readme.read_text(encoding="utf-8"), reports), encoding="utf-8", newline="\n")
 
@@ -77,7 +78,7 @@ def summary(reports: Sequence[EvalReport]) -> str:
     )
 
 
-def results_page(reports: Sequence[EvalReport]) -> str:
+def results_page(reports: Sequence[EvalReport], judgements: Sequence[JudgementReport]) -> str:
     parts = [
         "# Results",
         "Made by `npm run eval` from the `*.report.json` files in this folder. Do not edit it by hand.\n"
@@ -87,9 +88,58 @@ def results_page(reports: Sequence[EvalReport]) -> str:
         summary(reports),
         "This table is about the question that the evals were made for. The sections below go into detail, and they "
         "hold so many comparisons that chance alone would make a few of them look clear.",
+        *([on_the_model(judgements)] if judgements else []),
         *(_section(report) for report in reports),
     ]
     return "\n\n".join(parts) + "\n"
+
+
+def on_the_model(reports: Sequence[JudgementReport]) -> str:
+    """Whether the judgement of the model is worth its time. Everything above and below is without it."""
+    comparison, details = [], []
+    for report in reports:
+        (search, product), found = report.pairs, report.difference
+        comparison.append(
+            f"| {report.title} | {len(report.comparable)} of {len(report.cases)} | {search:.0%} | {product:.0%} | "
+            f"{_points(found.mean_difference)} ({_points(found.ci_low)} to {_points(found.ci_high)}) | "
+            f"{found.verdict} |"
+        )
+        (first, first_with), done = report.first_is_right, len(report.cases)
+        details.append(
+            f"| {report.title} | {first:.0%} | {first_with:.0%} | {report.marked_right:.0%} | "
+            f"{report.dismissed_right:.0%} | {report.plans('at once')} / {report.plans('after a correction')} / "
+            f"{report.plans('never') + report.plans('no plan')} of {done} | {report.seconds:.0f} s |"
+        )
+    newest = reports[0]
+    return "\n".join(
+        [
+            "## What the model adds",
+            "",
+            "The search hands over up to twelve pieces of code, and the model judges them. Of one piece whose file the "
+            "commit edited and one whose file it did not, which one stands higher? A coin gets 50%.",
+            "",
+            "| Cases from | Cases with such a pair | Search alone | With the model | Difference (95% interval) | "
+            "Verdict |",
+            "|---|--:|--:|--:|--:|---|",
+            *comparison,
+            "",
+            "| Cases from | First is right, search | First is right, with the model | Edited, of the three marked | "
+            "Edited, of those called not affected | Plan passes at once / after a correction / not | "
+            "Time per ticket |",
+            "|---|--:|--:|--:|--:|--:|--:|",
+            *details,
+            "",
+            f"{newest.model} `{(newest.model_digest or 'unknown')[:12]}`, prompts `{newest.prompt_version}`, "
+            f"code `{newest.code_commit[:12]}`{' with uncommitted changes' if newest.code_dirty else ''}, "
+            f"measured {newest.created_at:%d %B %Y}. A plan passes when every name in it exists and every piece marked "
+            "as an edit has a step. That does not make it a good plan.",
+        ]
+    )
+
+
+def _points(share: float) -> str:
+    """Percentage points, with a sign."""
+    return f"{'+' if share > 0 else '\u2212' if share < 0 else ''}{abs(100 * share):.1f}"
 
 
 def _section(report: EvalReport) -> str:

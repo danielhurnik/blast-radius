@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 from blast_radius.evals.datasets import Dataset
+from blast_radius.evals.judgement import JudgementReport
 from blast_radius.models.domain import EvalReport, Model, Split
 from blast_radius.paths import Paths
 
@@ -38,6 +39,23 @@ def save_report(paths: Paths, report: EvalReport) -> Path:
     return file
 
 
+def load_judgements(paths: Paths) -> list[JudgementReport]:
+    """Published ones only, in the order of the other reports."""
+    files = {file.name.partition(".")[0]: file for file in paths.published_evals.glob("*.judgement.json")}
+    order = [report.id for report in load_published(paths)]
+    return [
+        JudgementReport.model_validate_json(files[id].read_text(encoding="utf-8"))
+        for id in sorted(files, key=lambda id: (order.index(id) if id in order else len(order), id))
+    ]
+
+
+def save_judgement(paths: Paths, report: JudgementReport, *, publish: bool) -> None:
+    folder = paths.published_evals if publish else paths.local_evals
+    folder.mkdir(parents=True, exist_ok=True)
+    text = report.model_dump_json(indent=1) + "\n"
+    (folder / f"{report.id}.judgement.json").write_text(text, encoding="utf-8", newline="\n")
+
+
 class LogEntry(Model):
     at: datetime
     dataset: str
@@ -48,6 +66,8 @@ class LogEntry(Model):
     embedding_digest: str
     code_commit: str
     code_dirty: bool
+    judged_by: str | None = None
+    """Model and version of the prompts, if it was the model that was measured and not the search."""
 
 
 def _log(paths: Paths, dataset: Dataset) -> Path:
@@ -62,10 +82,14 @@ def append_to_log(paths: Paths, dataset: Dataset, entry: LogEntry) -> None:
         log.write(entry.model_dump_json() + "\n")
 
 
-def earlier_runs(paths: Paths, dataset: Dataset) -> list[LogEntry]:
-    """Every time these cases have been scored, oldest first."""
+def earlier_runs(paths: Paths, dataset: Dataset, *, judged: bool = False) -> list[LogEntry]:
+    """Every time these cases have been scored, oldest first: for the search, or for the model."""
     file = _log(paths, dataset)
     if not file.exists():
         return []
     entries = [LogEntry.model_validate_json(line) for line in file.read_text(encoding="utf-8").splitlines()]
-    return [entry for entry in entries if (entry.dataset, entry.split) == (dataset.name, dataset.split)]
+    return [
+        entry
+        for entry in entries
+        if (entry.dataset, entry.split, entry.judged_by is not None) == (dataset.name, dataset.split, judged)
+    ]

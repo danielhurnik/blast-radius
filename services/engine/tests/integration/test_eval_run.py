@@ -10,7 +10,9 @@ from typing import cast
 
 import pytest
 
+from blast_radius.errors import Unavailable
 from blast_radius.evals.datasets import Case, Dataset
+from blast_radius.evals.judgement import Judged, judge_all
 from blast_radius.evals.report import RANKERS, Outcome
 from blast_radius.evals.run import measure
 from blast_radius.graph.load import delete_snapshot
@@ -19,8 +21,9 @@ from blast_radius.models.api import all_channels
 from blast_radius.models.domain import Channel, SnapshotSummary
 from blast_radius.retrieval.config import default_config
 from blast_radius.retrieval.service import Retriever
-from blast_radius.scripted import HashingEmbedder
+from blast_radius.scripted import HashingEmbedder, ScriptedChat
 from blast_radius.services import Services
+from blast_radius.settings import Settings
 from tests.handmade import FILES, handmade, load_snapshot
 from tests.repositories import git, make_repository
 
@@ -36,6 +39,8 @@ class _Engine:
 
     def __init__(self, graph: GraphReader) -> None:
         self.graph = graph
+        self.settings = Settings()
+        self.chat = ScriptedChat()
         self.indexed: list[str] = []
 
     async def retriever(self) -> Retriever:
@@ -138,3 +143,27 @@ async def test_what_can_be_reached_from_the_file_with_the_most_changes(engine: _
     assert reported.reach["either"] == {"api.py", "cli.py", "test_service.py", "repo.py"}
     assert len(reported.reach["similar"] - {"service.py"}) == 4, "as many as the graph found"
     assert reported.reach["same_folder"] == set(FILES) - {"service.py"}
+
+
+async def _judge(engine: _Engine, history: Path) -> Judged:
+    edited = {"service.py": 9, "cli.py": 2}
+    case = Case("T1", "", REPORTED, git(history, "rev-parse", "main~4"), None, edited)
+    dataset = Dataset("shop", "shop", history, "own", "", "all", (case,))
+    [judged] = (await judge_all(cast(Services, engine), [dataset], lambda _: None))["shop"]
+    return judged
+
+
+async def test_the_model_is_measured_with_what_the_product_would_show_it(engine: _Engine, history: Path) -> None:
+    shown = (await (await engine.retriever()).retrieve(REPO, REPORTED, all_channels())).evidence
+    judged = await _judge(engine, history)
+    assert judged.search == [item.file in ("service.py", "cli.py") for item in shown]
+    assert sorted(judged.product) == sorted(judged.search)
+    assert judged.marked == [judged.search[0]], "the scripted model says yes to the first piece only"
+    assert (judged.plan, judged.error) == ("at once", None)
+
+
+async def test_an_answer_that_cannot_be_used_changes_nothing(engine: _Engine, history: Path) -> None:
+    engine.chat.answers = [Unavailable("Ollama has stopped answering.")]
+    judged = await _judge(engine, history)
+    assert judged.product == judged.search
+    assert (judged.marked, judged.plan, judged.error) == ([], "no plan", "Ollama has stopped answering.")

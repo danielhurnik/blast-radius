@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from blast_radius.evals.datasets import ledger
-from blast_radius.evals.reports import load_published
+from blast_radius.evals.reports import load_judgements, load_published
 from blast_radius.evals.tables import results_page, with_summary, write_tables
 from blast_radius.models.domain import Split
 from blast_radius.paths import Paths, find_root
@@ -44,8 +44,9 @@ def test_the_published_tables_are_made_from_the_reports(paths: Paths) -> None:
     reports = load_published(paths)
     readme = (paths.root / "README.md").read_text(encoding="utf-8")
     assert with_summary(readme, reports) == readme, "run `npm run eval`, or put the block back as it was"
+    judgements = load_judgements(paths)
     if reports:
-        assert (paths.published_evals / "README.md").read_text(encoding="utf-8") == results_page(reports)
+        assert (paths.published_evals / "README.md").read_text(encoding="utf-8") == results_page(reports, judgements)
 
 
 def test_tables_can_be_written_before_there_is_a_result(tmp_path: Path) -> None:

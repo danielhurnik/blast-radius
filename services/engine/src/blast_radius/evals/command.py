@@ -7,10 +7,12 @@ from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
+from blast_radius.agent.prompts import PROMPT_VERSION
 from blast_radius.errors import Invalid
 from blast_radius.evals.datasets import Dataset, ledger, own, public, sources
+from blast_radius.evals.judgement import JudgementReport, judge_all
 from blast_radius.evals.report import Outcome, Provenance, make_report
-from blast_radius.evals.reports import LogEntry, append_to_log, earlier_runs, save_report
+from blast_radius.evals.reports import LogEntry, append_to_log, earlier_runs, save_judgement, save_report
 from blast_radius.evals.run import measure
 from blast_radius.evals.tables import write_tables
 from blast_radius.ingest.gitsource import GitRepository
@@ -66,6 +68,53 @@ async def run(
         reports = [await _finish(services, paths, dataset, outcomes[dataset.name], code) for dataset in datasets]
     if publish:
         write_tables(paths)
+    return reports
+
+
+async def run_judgement(
+    settings: Settings, paths: Paths, wanted: Sequence[str | Path], *, dev: bool, say: Say
+) -> list[JudgementReport]:
+    """The same cases, but it is the model that is measured."""
+    datasets = await _load(paths, wanted, dev=dev)
+    commit, dirty = await _state_of_the_engine(paths.root)
+    async with without_the_page(settings, paths, say=say) as services:
+        judged = await judge_all(services, datasets, say)
+        config, embedder = (await services.retriever()).config, await services.embedder()
+        model, digest = services.chat.name, await services.chat.digest()
+    reports = []
+    for dataset in datasets:
+        now = datetime.now(UTC)
+        report = JudgementReport(
+            id=dataset.name,
+            title=dataset.title,
+            ticket_source=dataset.ticket_source,
+            created_at=now,
+            code_commit=commit,
+            code_dirty=dirty,
+            config_hash=config.hash,
+            model=model,
+            model_digest=digest,
+            prompt_version=PROMPT_VERSION,
+            scored_before=len(earlier_runs(paths, dataset, judged=True)),
+            cases=judged[dataset.name],
+        )
+        if dataset.split != "dev":
+            entry = LogEntry(
+                at=now,
+                dataset=dataset.name,
+                split=dataset.split,
+                cases=len(report.cases),
+                dataset_sha256=dataset.sha256,
+                config_hash=config.hash,
+                embedding_digest=embedder.digest,
+                code_commit=commit,
+                code_dirty=dirty,
+                judged_by=f"{model} {digest}, prompts {PROMPT_VERSION}",
+            )
+            append_to_log(paths, dataset, entry)
+        save_judgement(paths, report, publish=dataset.origin != "own" and dataset.split != "dev")
+        reports.append(report)
+    write_tables(paths)
     return reports
 
 
