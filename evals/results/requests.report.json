@@ -1,0 +1,4576 @@
+{
+ "id": "requests",
+ "created_at": "2026-12-25T22:33:36.583564Z",
+ "dataset": {
+  "name": "requests",
+  "title": "Requests",
+  "origin": "public",
+  "ticket_source": "GitHub issues, collected by SWE-bench",
+  "split": "all",
+  "cases": 44,
+  "corpus_files_mean": 118.75,
+  "expected_files_mean": 2.590909090909091,
+  "not_indexed": 0,
+  "localized_cases": 37,
+  "sites_resolved_share": 0.86835440935925,
+  "excluded": {},
+  "sha256": "5243d3233a4bdba5691a39ff90e19be674bb04eefa0acff065ca7e36c1ad8eb3"
+ },
+ "code_commit": "1e97780765a18aeb60d63ceae7f84d7e7efed0a5",
+ "code_dirty": false,
+ "config_hash": "065b1965c990",
+ "embedding_model": "nomic-embed-text",
+ "embedding_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+ "scored_before": 0,
+ "parameters_changed": false,
+ "cuts": [
+  {
+   "name": "all",
+   "cases": 44,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.8087121212121212,
+     "recall_at_5": 0.6511363636363636,
+     "hit_at_1": 0.5454545454545454,
+     "mrr": 0.6890610651974288,
+     "ndcg_at_10": 0.6248836493209159
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.7863636363636364,
+     "recall_at_5": 0.5950757575757576,
+     "hit_at_1": 0.5454545454545454,
+     "mrr": 0.6832792207792208,
+     "ndcg_at_10": 0.6122218967846764
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.6931818181818182,
+     "recall_at_5": 0.49166666666666664,
+     "hit_at_1": 0.2727272727272727,
+     "mrr": 0.47376524990161356,
+     "ndcg_at_10": 0.46634172211364877
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.7337121212121211,
+     "recall_at_5": 0.5200757575757575,
+     "hit_at_1": 0.2727272727272727,
+     "mrr": 0.4644119769119769,
+     "ndcg_at_10": 0.48815372255622536
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.8318181818181819,
+     "recall_at_5": 0.6113636363636363,
+     "hit_at_1": 0.5,
+     "mrr": 0.6668560606060606,
+     "ndcg_at_10": 0.6277573388712615
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.8795454545454546,
+     "recall_at_5": 0.6594696969696969,
+     "hit_at_1": 0.5,
+     "mrr": 0.6639790764790765,
+     "ndcg_at_10": 0.6610364660021042
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.8128787878787879,
+     "recall_at_5": 0.7810606060606061,
+     "hit_at_1": 0.4090909090909091,
+     "mrr": 0.6731060606060606,
+     "ndcg_at_10": 0.663945993473084
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.08756785986473664,
+     "recall_at_5": 0.04519337320227671,
+     "hit_at_1": 0.0220159299318431,
+     "mrr": 0.08299215111952753,
+     "ndcg_at_10": 0.05178260364560068
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": 0.04772727272727272,
+     "ci_low": -0.011363636363636364,
+     "ci_high": 0.10681818181818183,
+     "p_value": 0.15234375,
+     "wins": 8,
+     "ties": 34,
+     "losses": 2,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.02234848484848485,
+     "ci_low": -0.09090909090909091,
+     "ci_high": 0.04203598484848485,
+     "p_value": 0.543701171875,
+     "wins": 6,
+     "ties": 31,
+     "losses": 7,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.040530303030303035,
+     "ci_low": -0.026515151515151512,
+     "ci_high": 0.10795454545454546,
+     "p_value": 0.248046875,
+     "wins": 8,
+     "ties": 32,
+     "losses": 4,
+     "verdict": "no detectable difference"
+    }
+   ]
+  },
+  {
+   "name": "not_localized",
+   "cases": 7,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.6428571428571429,
+     "recall_at_5": 0.5,
+     "hit_at_1": 0.2857142857142857,
+     "mrr": 0.4074314574314574,
+     "ndcg_at_10": 0.41004917519396306
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.7142857142857143,
+     "recall_at_5": 0.5,
+     "hit_at_1": 0.2857142857142857,
+     "mrr": 0.4144557823129252,
+     "ndcg_at_10": 0.4603327282872566
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.7142857142857143,
+     "recall_at_5": 0.5,
+     "hit_at_1": 0.2857142857142857,
+     "mrr": 0.46564625850340136,
+     "ndcg_at_10": 0.48326964567348873
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.6428571428571429,
+     "recall_at_5": 0.5714285714285714,
+     "hit_at_1": 0.2857142857142857,
+     "mrr": 0.45476190476190476,
+     "ndcg_at_10": 0.4702360449844848
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.7857142857142857,
+     "recall_at_5": 0.5714285714285714,
+     "hit_at_1": 0.2857142857142857,
+     "mrr": 0.4988095238095238,
+     "ndcg_at_10": 0.5115602149904551
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.8571428571428571,
+     "recall_at_5": 0.5714285714285714,
+     "hit_at_1": 0.2857142857142857,
+     "mrr": 0.48412698412698413,
+     "ndcg_at_10": 0.5663963065307642
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.7142857142857143,
+     "recall_at_5": 0.7142857142857143,
+     "hit_at_1": 0.14285714285714285,
+     "mrr": 0.511904761904762,
+     "ndcg_at_10": 0.49182761128097624
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.08329623847327823,
+     "recall_at_5": 0.041648119236639115,
+     "hit_at_1": 0.016659247694655644,
+     "mrr": 0.06838091564336465,
+     "ndcg_at_10": 0.04641050925879931
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": 0.07142857142857142,
+     "ci_low": 0.0,
+     "ci_high": 0.21428571428571427,
+     "p_value": 1.0,
+     "wins": 1,
+     "ties": 6,
+     "losses": 0,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.07142857142857142,
+     "ci_low": 0.0,
+     "ci_high": 0.21428571428571427,
+     "p_value": 1.0,
+     "wins": 1,
+     "ties": 6,
+     "losses": 0,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.07142857142857142,
+     "ci_low": -0.21428571428571427,
+     "ci_high": 0.0,
+     "p_value": 1.0,
+     "wins": 0,
+     "ties": 6,
+     "losses": 1,
+     "verdict": "no detectable difference"
+    }
+   ]
+  },
+  {
+   "name": "code_only",
+   "cases": 44,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.9178030303030303,
+     "recall_at_5": 0.7276515151515152,
+     "hit_at_1": 0.6590909090909091,
+     "mrr": 0.7774621212121212,
+     "ndcg_at_10": 0.7315023044617587
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.8606060606060606,
+     "recall_at_5": 0.6329545454545454,
+     "hit_at_1": 0.6590909090909091,
+     "mrr": 0.7648538961038962,
+     "ndcg_at_10": 0.6889695211610062
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.8852272727272728,
+     "recall_at_5": 0.7037878787878787,
+     "hit_at_1": 0.4772727272727273,
+     "mrr": 0.6574404761904762,
+     "ndcg_at_10": 0.6650331134339043
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.8056818181818183,
+     "recall_at_5": 0.6715909090909091,
+     "hit_at_1": 0.4772727272727273,
+     "mrr": 0.6336566211566211,
+     "ndcg_at_10": 0.6191790474622972
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.915530303030303,
+     "recall_at_5": 0.8071969696969696,
+     "hit_at_1": 0.75,
+     "mrr": 0.8431818181818183,
+     "ndcg_at_10": 0.780098651542594
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.9079545454545456,
+     "recall_at_5": 0.756060606060606,
+     "hit_at_1": 0.75,
+     "mrr": 0.8266053391053391,
+     "ndcg_at_10": 0.7661497832151031
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.8837121212121212,
+     "recall_at_5": 0.7924242424242425,
+     "hit_at_1": 0.4090909090909091,
+     "mrr": 0.6807659932659932,
+     "ndcg_at_10": 0.7087712189584701
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.14581554388820805,
+     "recall_at_5": 0.07509835244793756,
+     "hit_at_1": 0.036089161717797025,
+     "mrr": 0.1238448231869532,
+     "ndcg_at_10": 0.08579399593385112
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": -0.007575757575757575,
+     "ci_low": -0.05681818181818182,
+     "ci_high": 0.041666666666666664,
+     "p_value": 0.8125,
+     "wins": 3,
+     "ties": 38,
+     "losses": 3,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.05719696969696969,
+     "ci_low": -0.11931818181818182,
+     "ci_high": 0.001515151515151515,
+     "p_value": 0.0703125,
+     "wins": 2,
+     "ties": 34,
+     "losses": 8,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.07954545454545454,
+     "ci_low": -0.15151515151515152,
+     "ci_high": -0.011363636363636364,
+     "p_value": 0.03662109375,
+     "wins": 3,
+     "ties": 31,
+     "losses": 10,
+     "verdict": "worse"
+    }
+   ]
+  }
+ ],
+ "diagnostics": {
+  "entry_points": {
+   "vector": 0.9545454545454546,
+   "lexical": 0.9545454545454546,
+   "hybrid": 1.0
+  },
+  "reach_cases": 43,
+  "reach": [
+   {
+    "way": "dependents",
+    "found": 0.16434108527131783,
+    "files": 1.5348837209302326
+   },
+   {
+    "way": "dependencies",
+    "found": 0.7945736434108527,
+    "files": 20.511627906976745
+   },
+   {
+    "way": "either",
+    "found": 0.9589147286821705,
+    "files": 21.72093023255814
+   },
+   {
+    "way": "similar",
+    "found": 0.9325581395348838,
+    "files": 21.72093023255814
+   },
+   {
+    "way": "same_folder",
+    "found": 0.05193798449612403,
+    "files": 10.744186046511627
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "requests-774",
+   "title": "requests-774",
+   "commit": null,
+   "parent": "27b55a74d7b9bd2f8c60fd0ee342bcbbf40e0a66",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/packages/oauthlib/oauth1/rfc5849/utils.py",
+     "requests/models.py",
+     "tests/test_requests_ext.py",
+     "requests/packages/oauthlib/common.py",
+     "tests/test_requests.py",
+     "requests/compat.py",
+     "requests/auth.py",
+     "requests/packages/oauthlib/oauth2/draft25/utils.py",
+     "requests/packages/oauthlib/oauth1/rfc5849/parameters.py",
+     "tests/test_requests_https.py"
+    ],
+    "vector+graph": [
+     "requests/packages/oauthlib/oauth1/rfc5849/utils.py",
+     "requests/models.py",
+     "requests/packages/oauthlib/oauth1/rfc5849/signature.py",
+     "requests/packages/oauthlib/oauth1/rfc5849/parameters.py",
+     "tests/test_requests_ext.py",
+     "tests/test_requests.py",
+     "requests/compat.py",
+     "requests/packages/oauthlib/common.py",
+     "requests/auth.py",
+     "requests/packages/oauthlib/oauth1/rfc5849/__init__.py"
+    ],
+    "lexical": [
+     "requests/safe_mode.py",
+     "HISTORY.rst",
+     "requests/models.py",
+     "tests/test_requests.py",
+     "requests/api.py",
+     "requests/auth.py",
+     "docs/user/quickstart.rst",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "docs/api.rst"
+    ],
+    "lexical+graph": [
+     "requests/safe_mode.py",
+     "requests/api.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "tests/test_requests.py",
+     "requests/utils.py",
+     "requests/exceptions.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/response.py",
+     "requests/auth.py"
+    ],
+    "hybrid": [
+     "requests/models.py",
+     "tests/test_requests.py",
+     "requests/auth.py",
+     "requests/packages/oauthlib/oauth1/rfc5849/utils.py",
+     "tests/test_requests_ext.py",
+     "requests/__init__.py",
+     "requests/packages/oauthlib/common.py",
+     "requests/api.py",
+     "docs/user/quickstart.rst",
+     "requests/utils.py"
+    ],
+    "hybrid+graph": [
+     "requests/models.py",
+     "tests/test_requests.py",
+     "requests/auth.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "requests/api.py",
+     "requests/exceptions.py",
+     "requests/sessions.py",
+     "requests/compat.py",
+     "requests/safe_mode.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-863",
+   "title": "requests-863",
+   "commit": null,
+   "parent": "a0df2cbb10419037d11d04352b3175405ab52941",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/models.py",
+     "requests/hooks.py",
+     "requests/__init__.py",
+     "tests/test_requests.py",
+     "requests/utils.py",
+     "requests/cookies.py",
+     "requests/packages/oauthlib/common.py",
+     "requests/api.py",
+     "requests/auth.py",
+     "requests/sessions.py"
+    ],
+    "vector+graph": [
+     "requests/models.py",
+     "requests/hooks.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "requests/auth.py",
+     "requests/cookies.py",
+     "tests/test_requests.py",
+     "requests/api.py",
+     "requests/defaults.py"
+    ],
+    "lexical": [
+     "requests/models.py",
+     "requests/sessions.py",
+     "docs/user/advanced.rst",
+     "requests/utils.py",
+     "HISTORY.rst",
+     "requests/hooks.py",
+     "requests/api.py",
+     "tests/test_cookies.py",
+     "requests/auth.py",
+     "requests/packages/oauthlib/common.py"
+    ],
+    "lexical+graph": [
+     "requests/models.py",
+     "requests/sessions.py",
+     "requests/utils.py",
+     "requests/hooks.py",
+     "tests/test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/cookies.py",
+     "requests/auth.py",
+     "requests/api.py",
+     "requests/defaults.py"
+    ],
+    "hybrid": [
+     "requests/models.py",
+     "requests/hooks.py",
+     "requests/utils.py",
+     "requests/sessions.py",
+     "requests/api.py",
+     "docs/user/advanced.rst",
+     "requests/packages/oauthlib/common.py",
+     "requests/auth.py",
+     "requests/cookies.py",
+     "tests/test_requests.py"
+    ],
+    "hybrid+graph": [
+     "requests/models.py",
+     "requests/hooks.py",
+     "requests/utils.py",
+     "requests/sessions.py",
+     "tests/test_requests.py",
+     "requests/auth.py",
+     "requests/cookies.py",
+     "requests/__init__.py",
+     "requests/api.py",
+     "requests/defaults.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1142",
+   "title": "requests-1142",
+   "commit": null,
+   "parent": "22623bd8c265b78b161542663ee980738441c307",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "docs/index.rst",
+     "README.rst",
+     "requests/api.py",
+     "docs/user/quickstart.rst",
+     "requests/cookies.py",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "requests/auth.py"
+    ],
+    "vector+graph": [
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "requests/utils.py",
+     "docs/index.rst",
+     "requests/api.py",
+     "README.rst",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "requests/cookies.py",
+     "docs/user/quickstart.rst"
+    ],
+    "lexical": [
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "docs/user/advanced.rst",
+     "requests/adapters.py",
+     "docs/index.rst",
+     "docs/community/support.rst",
+     "requests/models.py",
+     "requests/cookies.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/connectionpool.py"
+    ],
+    "lexical+graph": [
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "docs/user/advanced.rst",
+     "requests/adapters.py",
+     "requests/cookies.py",
+     "requests/models.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "docs/index.rst",
+     "docs/community/support.rst",
+     "requests/utils.py"
+    ],
+    "hybrid": [
+     "docs/user/advanced.rst",
+     "README.rst",
+     "docs/user/quickstart.rst",
+     "docs/index.rst",
+     "requests/models.py",
+     "requests/cookies.py",
+     "requests/api.py",
+     "docs/community/support.rst",
+     "requests/auth.py",
+     "requests/adapters.py"
+    ],
+    "hybrid+graph": [
+     "docs/user/advanced.rst",
+     "README.rst",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "requests/cookies.py",
+     "requests/utils.py",
+     "docs/index.rst",
+     "requests/auth.py",
+     "test_requests.py",
+     "requests/api.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1327",
+   "title": "requests-1327",
+   "commit": null,
+   "parent": "e7786ec14fdf20e8c373eddc9ac0f67d211cb1b9",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "requests/adapters.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "README.rst",
+     "docs/index.rst",
+     "docs/community/faq.rst",
+     "requests/__init__.py",
+     "test_requests.py"
+    ],
+    "vector+graph": [
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "requests/adapters.py",
+     "requests/exceptions.py",
+     "requests/utils.py",
+     "requests/api.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/compat.py",
+     "requests/packages/urllib3/packages/ordered_dict.py"
+    ],
+    "lexical": [
+     "docs/user/advanced.rst",
+     "README.rst",
+     "docs/user/install.rst",
+     "docs/dev/todo.rst",
+     "docs/api.rst",
+     "requests/adapters.py",
+     "requests/sessions.py",
+     "docs/_templates/sidebarintro.html",
+     "HISTORY.rst",
+     "docs/index.rst"
+    ],
+    "lexical+graph": [
+     "docs/user/advanced.rst",
+     "README.rst",
+     "docs/user/install.rst",
+     "docs/dev/todo.rst",
+     "docs/api.rst",
+     "requests/adapters.py",
+     "requests/sessions.py",
+     "requests/utils.py",
+     "docs/_templates/sidebarintro.html",
+     "requests/__init__.py"
+    ],
+    "hybrid": [
+     "docs/user/advanced.rst",
+     "README.rst",
+     "requests/sessions.py",
+     "requests/adapters.py",
+     "HISTORY.rst",
+     "docs/index.rst",
+     "docs/dev/todo.rst",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/__init__.py",
+     "docs/api.rst"
+    ],
+    "hybrid+graph": [
+     "docs/user/advanced.rst",
+     "README.rst",
+     "requests/sessions.py",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "requests/api.py",
+     "requests/exceptions.py",
+     "HISTORY.rst",
+     "docs/index.rst",
+     "requests/packages/urllib3/poolmanager.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "requests-1339",
+   "title": "requests-1339",
+   "commit": null,
+   "parent": "ab36f3cc6f91f1e4903a3f4b31501cb7fefe4555",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/structures.py",
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/structures.py",
+     "requests/cookies.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "requests/compat.py",
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/packages/urllib3/util.py"
+    ],
+    "vector+graph": [
+     "requests/structures.py",
+     "requests/cookies.py",
+     "requests/models.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/status_codes.py",
+     "requests/compat.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "docs/user/quickstart.rst",
+     "requests/sessions.py"
+    ],
+    "lexical": [
+     "requests/structures.py",
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "docs/user/advanced.rst",
+     "requests/cookies.py",
+     "HISTORY.rst",
+     "docs/dev/todo.rst",
+     "docs/api.rst",
+     "docs/community/support.rst",
+     "requests/packages/urllib3/response.py"
+    ],
+    "lexical+graph": [
+     "requests/structures.py",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "requests/status_codes.py",
+     "README.rst",
+     "docs/user/advanced.rst",
+     "requests/cookies.py",
+     "requests/adapters.py",
+     "HISTORY.rst",
+     "docs/dev/todo.rst"
+    ],
+    "hybrid": [
+     "requests/structures.py",
+     "docs/user/quickstart.rst",
+     "requests/cookies.py",
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "HISTORY.rst",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/packages/urllib3/response.py"
+    ],
+    "hybrid+graph": [
+     "requests/structures.py",
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/cookies.py",
+     "requests/status_codes.py",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "test_requests.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.6666666666666666,
+    "lexical": 0.3333333333333333,
+    "lexical+graph": 0.3333333333333333,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1376",
+   "title": "requests-1376",
+   "commit": null,
+   "parent": "2aabb71dc8db434122c2e00c9d1313c6f368ce1c",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "test_requests.py",
+     "requests/packages/urllib3/request.py",
+     "requests/models.py",
+     "requests/adapters.py",
+     "docs/user/quickstart.rst",
+     "requests/auth.py",
+     "requests/packages/urllib3/filepost.py",
+     "requests/exceptions.py",
+     "requests/packages/charade/universaldetector.py",
+     "requests/packages/urllib3/response.py"
+    ],
+    "vector+graph": [
+     "test_requests.py",
+     "requests/packages/urllib3/request.py",
+     "requests/models.py",
+     "requests/adapters.py",
+     "requests/auth.py",
+     "requests/packages/urllib3/filepost.py",
+     "requests/api.py",
+     "requests/utils.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/packages/six.py"
+    ],
+    "lexical": [
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/request.py",
+     "requests/models.py",
+     "requests/api.py",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/filepost.py",
+     "requests/sessions.py",
+     "requests/adapters.py"
+    ],
+    "lexical+graph": [
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "requests/api.py",
+     "requests/packages/urllib3/request.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/filepost.py",
+     "requests/cookies.py",
+     "requests/sessions.py",
+     "requests/__init__.py"
+    ],
+    "hybrid": [
+     "test_requests.py",
+     "requests/packages/urllib3/request.py",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/filepost.py",
+     "HISTORY.rst",
+     "requests/api.py",
+     "requests/packages/urllib3/response.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid+graph": [
+     "test_requests.py",
+     "requests/packages/urllib3/request.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "requests/packages/urllib3/filepost.py",
+     "docs/user/quickstart.rst",
+     "requests/api.py",
+     "requests/auth.py",
+     "requests/cookies.py",
+     "requests/packages/urllib3/packages/six.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1537",
+   "title": "requests-1537",
+   "commit": null,
+   "parent": "d8268fb7b44da7b8aa225eb1ca6fbdb4f9dc2457",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/packages/urllib3/filepost.py",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/request.py",
+     "HISTORY.rst",
+     "requests/compat.py",
+     "requests/api.py",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/__init__.py"
+    ],
+    "vector+graph": [
+     "requests/packages/urllib3/filepost.py",
+     "requests/packages/urllib3/request.py",
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/compat.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/__init__.py"
+    ],
+    "lexical": [
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/request.py",
+     "requests/packages/urllib3/filepost.py",
+     "README.rst",
+     "HISTORY.rst",
+     "docs/dev/todo.rst",
+     "docs/user/advanced.rst",
+     "docs/index.rst",
+     "requests/__init__.py"
+    ],
+    "lexical+graph": [
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/filepost.py",
+     "requests/packages/urllib3/request.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "README.rst",
+     "HISTORY.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/packages/six.py"
+    ],
+    "hybrid": [
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/filepost.py",
+     "requests/packages/urllib3/request.py",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "README.rst",
+     "requests/__init__.py",
+     "test_requests.py",
+     "requests/packages/urllib3/__init__.py"
+    ],
+    "hybrid+graph": [
+     "requests/models.py",
+     "requests/packages/urllib3/filepost.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/request.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "HISTORY.rst",
+     "requests/compat.py",
+     "requests/adapters.py",
+     "requests/sessions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 1.0,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "requests-1635",
+   "title": "requests-1635",
+   "commit": null,
+   "parent": "9968a10fcfad7268b552808c4f8946eecafc956a",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/cookies.py",
+    "requests/models.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "requests/cookies.py",
+     "HISTORY.rst",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "docs/api.rst",
+     "README.rst",
+     "requests/api.py"
+    ],
+    "vector+graph": [
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "requests/cookies.py",
+     "requests/adapters.py",
+     "requests/exceptions.py",
+     "requests/api.py",
+     "requests/__init__.py",
+     "requests/models.py",
+     "HISTORY.rst"
+    ],
+    "lexical": [
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "docs/api.rst",
+     "requests/sessions.py",
+     "requests/api.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "README.rst"
+    ],
+    "lexical+graph": [
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "test_requests.py",
+     "requests/api.py",
+     "requests/sessions.py",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "docs/api.rst"
+    ],
+    "hybrid": [
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "docs/user/quickstart.rst",
+     "docs/api.rst",
+     "requests/cookies.py",
+     "requests/api.py",
+     "requests/models.py",
+     "README.rst"
+    ],
+    "hybrid+graph": [
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "requests/sessions.py",
+     "requests/cookies.py",
+     "requests/api.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/utils.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/packages/ordered_dict.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.75,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1657",
+   "title": "requests-1657",
+   "commit": null,
+   "parent": "43477edc91a8f49de1e9d96117f9cc6d087e71d9",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/sessions.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/hooks.py",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/cookies.py",
+     "requests/api.py",
+     "docs/api.rst",
+     "docs/index.rst"
+    ],
+    "vector+graph": [
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/hooks.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/api.py",
+     "requests/exceptions.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "HISTORY.rst",
+     "requests/cookies.py"
+    ],
+    "lexical": [
+     "README.rst",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "docs/user/install.rst",
+     "test_requests.py",
+     "docs/community/updates.rst",
+     "tasks.py",
+     "docs/dev/todo.rst",
+     "HISTORY.rst",
+     "docs/_templates/sidebarintro.html"
+    ],
+    "lexical+graph": [
+     "README.rst",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "docs/user/install.rst",
+     "test_requests.py",
+     "requests/models.py",
+     "requests/api.py",
+     "docs/community/updates.rst",
+     "tasks.py",
+     "requests/utils.py"
+    ],
+    "hybrid": [
+     "requests/sessions.py",
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/models.py",
+     "docs/api.rst",
+     "requests/hooks.py",
+     "docs/dev/todo.rst",
+     "docs/index.rst",
+     "requests/cookies.py"
+    ],
+    "hybrid+graph": [
+     "requests/sessions.py",
+     "test_requests.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "requests/api.py",
+     "requests/exceptions.py",
+     "requests/hooks.py",
+     "requests/utils.py",
+     "requests/cookies.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1689",
+   "title": "requests-1689",
+   "commit": null,
+   "parent": "e91ee0e2461cc9b6822e7c3cc422038604ace08d",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/models.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/compat.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/fields.py",
+     "requests/exceptions.py",
+     "requests/auth.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/request.py"
+    ],
+    "vector+graph": [
+     "requests/models.py",
+     "requests/utils.py",
+     "requests/exceptions.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "requests/compat.py",
+     "requests/auth.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/fields.py",
+     "requests/packages/charade/__init__.py"
+    ],
+    "lexical": [
+     "requests/models.py",
+     "HISTORY.rst",
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "docs/api.rst",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "requests/adapters.py",
+     "requests/api.py",
+     "requests/packages/urllib3/response.py"
+    ],
+    "lexical+graph": [
+     "requests/models.py",
+     "HISTORY.rst",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/sessions.py",
+     "docs/user/quickstart.rst",
+     "requests/api.py",
+     "requests/__init__.py",
+     "requests/compat.py",
+     "requests/exceptions.py"
+    ],
+    "hybrid": [
+     "requests/models.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "requests/packages/urllib3/fields.py",
+     "requests/packages/urllib3/request.py",
+     "requests/api.py",
+     "docs/user/quickstart.rst",
+     "docs/api.rst",
+     "requests/sessions.py"
+    ],
+    "hybrid+graph": [
+     "requests/models.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "requests/exceptions.py",
+     "requests/compat.py",
+     "requests/packages/urllib3/fields.py",
+     "requests/api.py",
+     "requests/sessions.py",
+     "requests/__init__.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1713",
+   "title": "requests-1713",
+   "commit": null,
+   "parent": "340b2459031feb421d678c3c75865c3b11c07938",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/cookies.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/cookies.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/packages/urllib3/packages/six.py",
+     "docs/api.rst",
+     "requests/adapters.py",
+     "requests/__init__.py",
+     "docs/index.rst"
+    ],
+    "vector+graph": [
+     "requests/cookies.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/compat.py",
+     "requests/adapters.py",
+     "requests/__init__.py",
+     "requests/api.py",
+     "requests/packages/urllib3/packages/six.py"
+    ],
+    "lexical": [
+     "requests/cookies.py",
+     "README.rst",
+     "requests/utils.py",
+     "test_requests.py",
+     "docs/api.rst",
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "docs/user/quickstart.rst",
+     "requests/sessions.py",
+     "docs/index.rst"
+    ],
+    "lexical+graph": [
+     "requests/cookies.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "README.rst",
+     "requests/compat.py",
+     "requests/sessions.py",
+     "requests/models.py",
+     "docs/api.rst",
+     "requests/packages/charade/__init__.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid": [
+     "requests/cookies.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "docs/api.rst",
+     "requests/sessions.py",
+     "HISTORY.rst",
+     "docs/index.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/packages/six.py",
+     "README.rst"
+    ],
+    "hybrid+graph": [
+     "requests/cookies.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/sessions.py",
+     "requests/compat.py",
+     "requests/models.py",
+     "docs/api.rst",
+     "requests/__init__.py",
+     "requests/api.py",
+     "requests/adapters.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1724",
+   "title": "requests-1724",
+   "commit": null,
+   "parent": "1ba83c47ce7b177efe90d5f51f7760680f72eda0",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/compat.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/request.py",
+     "requests/packages/urllib3/fields.py",
+     "docs/api.rst"
+    ],
+    "vector+graph": [
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/compat.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "requests/auth.py",
+     "requests/__init__.py",
+     "requests/api.py",
+     "requests/exceptions.py",
+     "requests/packages/charade/__init__.py"
+    ],
+    "lexical": [
+     "docs/user/quickstart.rst",
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/api.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "docs/user/advanced.rst",
+     "docs/index.rst",
+     "requests/__init__.py",
+     "README.rst",
+     "docs/api.rst"
+    ],
+    "lexical+graph": [
+     "docs/user/quickstart.rst",
+     "test_requests.py",
+     "requests/api.py",
+     "HISTORY.rst",
+     "requests/__init__.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/sessions.py",
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "docs/index.rst"
+    ],
+    "hybrid": [
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "requests/__init__.py",
+     "HISTORY.rst",
+     "requests/api.py",
+     "docs/api.rst",
+     "requests/adapters.py",
+     "requests/packages/urllib3/request.py",
+     "requests/models.py",
+     "requests/utils.py"
+    ],
+    "hybrid+graph": [
+     "test_requests.py",
+     "requests/__init__.py",
+     "docs/user/quickstart.rst",
+     "requests/api.py",
+     "requests/utils.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "requests/auth.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1733",
+   "title": "requests-1733",
+   "commit": null,
+   "parent": "a123f8351dc9f7ddfb06c5fafb25fedf6d119ff1",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/dev/todo.rst",
+     "requests/compat.py",
+     "test_requests.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/__init__.py",
+     "setup.py",
+     "requests/packages/charade/codingstatemachine.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/models.py"
+    ],
+    "vector+graph": [
+     "docs/dev/todo.rst",
+     "requests/compat.py",
+     "test_requests.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "setup.py",
+     "requests/utils.py",
+     "requests/adapters.py",
+     "requests/packages/charade/__init__.py"
+    ],
+    "lexical": [
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/_collections.py",
+     "HISTORY.rst",
+     "test_requests.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/certs.py"
+    ],
+    "lexical+graph": [
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/packages/urllib3/_collections.py",
+     "requests/sessions.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/compat.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util.py"
+    ],
+    "hybrid": [
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "test_requests.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/_collections.py",
+     "requests/packages/urllib3/response.py",
+     "HISTORY.rst",
+     "requests/compat.py",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/exceptions.py"
+    ],
+    "hybrid+graph": [
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "test_requests.py",
+     "requests/sessions.py",
+     "requests/packages/urllib3/_collections.py",
+     "requests/compat.py",
+     "requests/__init__.py",
+     "requests/utils.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/response.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "requests-1766",
+   "title": "requests-1766",
+   "commit": null,
+   "parent": "847735553aeda6e6633f2b32e14ba14ba86887a4",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/auth.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/auth.py",
+     "test_requests.py",
+     "HISTORY.rst",
+     "docs/user/authentication.rst",
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/contrib/ntlmpool.py",
+     "requests/packages/charade/euctwfreq.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/util.py",
+     "requests/models.py"
+    ],
+    "vector+graph": [
+     "requests/auth.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "HISTORY.rst",
+     "docs/user/authentication.rst",
+     "requests/adapters.py",
+     "requests/models.py",
+     "docs/user/advanced.rst",
+     "requests/compat.py",
+     "requests/packages/urllib3/contrib/ntlmpool.py"
+    ],
+    "lexical": [
+     "requests/utils.py",
+     "requests/packages/urllib3/util.py",
+     "docs/user/authentication.rst",
+     "requests/packages/urllib3/packages/ssl_match_hostname/_implementation.py",
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "requests/packages/urllib3/fields.py",
+     "docs/index.rst",
+     "docs/user/quickstart.rst",
+     "requests/auth.py"
+    ],
+    "lexical+graph": [
+     "requests/utils.py",
+     "requests/packages/urllib3/util.py",
+     "docs/user/authentication.rst",
+     "requests/packages/urllib3/packages/ssl_match_hostname/_implementation.py",
+     "requests/sessions.py",
+     "requests/auth.py",
+     "requests/models.py",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/certs.py"
+    ],
+    "hybrid": [
+     "docs/user/authentication.rst",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "requests/auth.py",
+     "requests/packages/urllib3/util.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/fields.py",
+     "requests/packages/urllib3/contrib/ntlmpool.py"
+    ],
+    "hybrid+graph": [
+     "docs/user/authentication.rst",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "requests/auth.py",
+     "requests/utils.py",
+     "requests/packages/urllib3/util.py",
+     "test_requests.py",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/models.py",
+     "docs/user/quickstart.rst"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1768",
+   "title": "requests-1768",
+   "commit": null,
+   "parent": "847735553aeda6e6633f2b32e14ba14ba86887a4",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/user/advanced.rst",
+     "requests/auth.py",
+     "docs/user/authentication.rst",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/models.py",
+     "docs/api.rst",
+     "HISTORY.rst",
+     "requests/packages/urllib3/contrib/ntlmpool.py",
+     "README.rst"
+    ],
+    "vector+graph": [
+     "docs/user/advanced.rst",
+     "requests/auth.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "docs/user/authentication.rst",
+     "requests/models.py",
+     "requests/adapters.py",
+     "docs/api.rst",
+     "HISTORY.rst",
+     "requests/__init__.py"
+    ],
+    "lexical": [
+     "docs/user/authentication.rst",
+     "requests/utils.py",
+     "requests/models.py",
+     "test_requests.py",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "docs/index.rst",
+     "requests/auth.py",
+     "requests/packages/urllib3/util.py",
+     "requests/adapters.py"
+    ],
+    "lexical+graph": [
+     "docs/user/authentication.rst",
+     "requests/utils.py",
+     "requests/models.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "requests/auth.py",
+     "HISTORY.rst",
+     "requests/cookies.py",
+     "requests/sessions.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid": [
+     "docs/user/authentication.rst",
+     "requests/utils.py",
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "test_requests.py",
+     "requests/auth.py",
+     "HISTORY.rst",
+     "docs/index.rst",
+     "docs/api.rst",
+     "README.rst"
+    ],
+    "hybrid+graph": [
+     "docs/user/authentication.rst",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/models.py",
+     "docs/user/advanced.rst",
+     "requests/adapters.py",
+     "requests/auth.py",
+     "requests/cookies.py",
+     "requests/__init__.py",
+     "requests/exceptions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1776",
+   "title": "requests-1776",
+   "commit": null,
+   "parent": "4bceb312f1b99d36a25f2985b5606e98b6f0d8cd",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/auth.py",
+    "requests/models.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "docs/user/advanced.rst",
+     "requests/cookies.py",
+     "docs/dev/todo.rst",
+     "requests/status_codes.py",
+     "requests/models.py",
+     "docs/community/faq.rst",
+     "docs/api.rst"
+    ],
+    "vector+graph": [
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "requests/cookies.py",
+     "requests/exceptions.py",
+     "docs/user/advanced.rst",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "requests/api.py",
+     "requests/__init__.py"
+    ],
+    "lexical": [
+     "README.rst",
+     "HISTORY.rst",
+     "docs/_templates/sidebarintro.html",
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "docs/dev/todo.rst",
+     "requests/sessions.py",
+     "docs/user/install.rst",
+     "docs/community/support.rst",
+     "docs/community/updates.rst"
+    ],
+    "lexical+graph": [
+     "README.rst",
+     "HISTORY.rst",
+     "docs/_templates/sidebarintro.html",
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "requests/sessions.py",
+     "docs/dev/todo.rst",
+     "docs/user/install.rst",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/api.py"
+    ],
+    "hybrid": [
+     "HISTORY.rst",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "README.rst",
+     "docs/dev/todo.rst",
+     "docs/api.rst",
+     "docs/user/quickstart.rst",
+     "docs/community/support.rst",
+     "docs/index.rst"
+    ],
+    "hybrid+graph": [
+     "HISTORY.rst",
+     "test_requests.py",
+     "requests/sessions.py",
+     "docs/user/advanced.rst",
+     "README.rst",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/api.py",
+     "requests/adapters.py",
+     "docs/dev/todo.rst",
+     "requests/cookies.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.75,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "requests-1888",
+   "title": "requests-1888",
+   "commit": null,
+   "parent": "19756d57f73c2062240dd477dd8f8d8a7c0c512a",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "README.rst",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "docs/community/faq.rst",
+     "requests/adapters.py",
+     "requests/status_codes.py",
+     "test_requests.py",
+     "docs/user/advanced.rst"
+    ],
+    "vector+graph": [
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "README.rst",
+     "docs/user/quickstart.rst",
+     "requests/api.py",
+     "requests/__init__.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "requests/exceptions.py",
+     "requests/status_codes.py"
+    ],
+    "lexical": [
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "docs/user/quickstart.rst",
+     "docs/user/install.rst",
+     "README.rst",
+     "HISTORY.rst",
+     "docs/dev/todo.rst",
+     "test_requests.py",
+     "requests/sessions.py",
+     "docs/_templates/sidebarintro.html",
+     "requests/__init__.py"
+    ],
+    "lexical+graph": [
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "docs/user/quickstart.rst",
+     "docs/user/install.rst",
+     "requests/packages/urllib3/connection.py",
+     "requests/__init__.py",
+     "README.rst",
+     "HISTORY.rst",
+     "requests/packages/urllib3/util.py",
+     "test_requests.py",
+     "requests/sessions.py"
+    ],
+    "hybrid": [
+     "HISTORY.rst",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "requests/sessions.py",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/__init__.py",
+     "docs/api.rst",
+     "requests/adapters.py"
+    ],
+    "hybrid+graph": [
+     "HISTORY.rst",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "docs/user/quickstart.rst",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "README.rst",
+     "test_requests.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/utils.py",
+     "requests/models.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1921",
+   "title": "requests-1921",
+   "commit": null,
+   "parent": "3c88e520da24ae6f736929a750876e7654accc3d",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/util.py",
+     "requests/sessions.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "HISTORY.rst",
+     "docs/api.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/request.py"
+    ],
+    "vector+graph": [
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/util.py",
+     "requests/sessions.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/exceptions.py"
+    ],
+    "lexical": [
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "docs/community/support.rst",
+     "README.rst",
+     "docs/user/quickstart.rst",
+     "requests/api.py",
+     "requests/models.py",
+     "requests/adapters.py",
+     "requests/sessions.py",
+     "requests/packages/urllib3/contrib/ntlmpool.py"
+    ],
+    "lexical+graph": [
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "docs/community/support.rst",
+     "README.rst",
+     "requests/api.py",
+     "docs/user/quickstart.rst",
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/adapters.py",
+     "test_requests.py"
+    ],
+    "hybrid": [
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util.py",
+     "requests/utils.py",
+     "requests/models.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "docs/user/quickstart.rst"
+    ],
+    "hybrid+graph": [
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "requests/models.py",
+     "requests/api.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/exceptions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1944",
+   "title": "requests-1944",
+   "commit": null,
+   "parent": "5893cfcd90249a16d70bb829c23a78b690033c74",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/adapters.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/sessions.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/response.py",
+     "docs/user/advanced.rst",
+     "docs/community/faq.rst",
+     "HISTORY.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "test_requests.py",
+     "requests/packages/urllib3/connectionpool.py"
+    ],
+    "vector+graph": [
+     "requests/sessions.py",
+     "docs/user/quickstart.rst",
+     "requests/api.py",
+     "requests/packages/urllib3/response.py",
+     "requests/exceptions.py",
+     "requests/adapters.py",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/utils.py",
+     "requests/models.py"
+    ],
+    "lexical": [
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "HISTORY.rst",
+     "requests/packages/urllib3/response.py",
+     "requests/adapters.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/exceptions.py",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/sessions.py"
+    ],
+    "lexical+graph": [
+     "requests/models.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/exceptions.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/chardet/__init__.py",
+     "requests/adapters.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/response.py"
+    ],
+    "hybrid": [
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/response.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "requests/adapters.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/poolmanager.py"
+    ],
+    "hybrid+graph": [
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/response.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/sessions.py",
+     "requests/adapters.py",
+     "requests/exceptions.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/exceptions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.6666666666666666,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 0.6666666666666666,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1962",
+   "title": "requests-1962",
+   "commit": null,
+   "parent": "110048f9837f8441ea536804115e80b69f400277",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "docs/index.rst",
+     "HISTORY.rst",
+     "docs/community/support.rst",
+     "requests/sessions.py",
+     "docs/dev/philosophy.rst",
+     "docs/community/updates.rst",
+     "docs/community/out-there.rst",
+     "requests/cookies.py"
+    ],
+    "vector+graph": [
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "docs/index.rst",
+     "HISTORY.rst",
+     "requests/models.py",
+     "docs/community/support.rst",
+     "requests/api.py",
+     "requests/sessions.py",
+     "requests/cookies.py",
+     "requests/adapters.py"
+    ],
+    "lexical": [
+     "README.rst",
+     "docs/community/updates.rst",
+     "docs/user/install.rst",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "docs/dev/todo.rst",
+     "docs/_templates/sidebarintro.html",
+     "docs/user/quickstart.rst",
+     "docs/community/support.rst",
+     "docs/_templates/sidebarlogo.html"
+    ],
+    "lexical+graph": [
+     "README.rst",
+     "docs/community/updates.rst",
+     "docs/user/install.rst",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "docs/dev/todo.rst",
+     "requests/models.py",
+     "docs/_templates/sidebarintro.html",
+     "docs/user/quickstart.rst",
+     "requests/utils.py"
+    ],
+    "hybrid": [
+     "test_requests.py",
+     "docs/community/updates.rst",
+     "docs/user/quickstart.rst",
+     "docs/index.rst",
+     "docs/community/support.rst",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "README.rst",
+     "requests/sessions.py",
+     "docs/_templates/sidebarintro.html"
+    ],
+    "hybrid+graph": [
+     "test_requests.py",
+     "docs/community/updates.rst",
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/sessions.py",
+     "docs/index.rst",
+     "requests/utils.py",
+     "requests/adapters.py",
+     "docs/community/support.rst",
+     "HISTORY.rst"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-1963",
+   "title": "requests-1963",
+   "commit": null,
+   "parent": "110048f9837f8441ea536804115e80b69f400277",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/response.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/contrib/ntlmpool.py"
+    ],
+    "vector+graph": [
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/adapters.py",
+     "requests/api.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/exceptions.py",
+     "requests/structures.py",
+     "test_requests.py",
+     "requests/cookies.py",
+     "requests/utils.py"
+    ],
+    "lexical": [
+     "requests/sessions.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "docs/user/quickstart.rst",
+     "requests/api.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/contrib/ntlmpool.py"
+    ],
+    "lexical+graph": [
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/api.py",
+     "requests/utils.py",
+     "requests/exceptions.py",
+     "requests/adapters.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/util.py",
+     "test_requests.py",
+     "requests/packages/urllib3/poolmanager.py"
+    ],
+    "hybrid": [
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "HISTORY.rst",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/response.py",
+     "test_requests.py",
+     "requests/packages/urllib3/contrib/ntlmpool.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid+graph": [
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/api.py",
+     "requests/utils.py",
+     "requests/exceptions.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "test_requests.py",
+     "requests/packages/urllib3/util.py",
+     "requests/structures.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-2148",
+   "title": "requests-2148",
+   "commit": null,
+   "parent": "fe693c492242ae532211e0c173324f09ca8cf227",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "docs/api.rst",
+     "requests/adapters.py",
+     "requests/packages/urllib3/exceptions.py",
+     "docs/user/advanced.rst",
+     "docs/user/quickstart.rst",
+     "requests/__init__.py",
+     "README.rst",
+     "requests/packages/urllib3/util/connection.py"
+    ],
+    "vector+graph": [
+     "requests/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/adapters.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/connection.py",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "requests/utils.py",
+     "requests/packages/urllib3/util/retry.py"
+    ],
+    "lexical": [
+     "requests/models.py",
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/response.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "docs/api.rst",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "requests/adapters.py"
+    ],
+    "lexical+graph": [
+     "requests/models.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/exceptions.py",
+     "requests/adapters.py",
+     "requests/compat.py",
+     "requests/__init__.py"
+    ],
+    "hybrid": [
+     "requests/packages/urllib3/connectionpool.py",
+     "docs/api.rst",
+     "docs/user/quickstart.rst",
+     "requests/adapters.py",
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/response.py",
+     "requests/exceptions.py",
+     "test_requests.py",
+     "requests/sessions.py"
+    ],
+    "hybrid+graph": [
+     "requests/packages/urllib3/connectionpool.py",
+     "docs/api.rst",
+     "docs/user/quickstart.rst",
+     "requests/adapters.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/models.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/connection.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "requests-2153",
+   "title": "requests-2153",
+   "commit": null,
+   "parent": "3eb69be879063de4803f7f0152b83738a1c95ca4",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/compat.py",
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "test_requests.py",
+     "docs/api.rst",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/response.py"
+    ],
+    "vector+graph": [
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "test_requests.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/exceptions.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/packages/urllib3/__init__.py"
+    ],
+    "lexical": [
+     "requests/models.py",
+     "docs/api.rst",
+     "docs/user/quickstart.rst",
+     "test_requests.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/__init__.py",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/util/timeout.py",
+     "docs/index.rst"
+    ],
+    "lexical+graph": [
+     "requests/models.py",
+     "docs/api.rst",
+     "test_requests.py",
+     "docs/user/quickstart.rst",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/adapters.py"
+    ],
+    "hybrid": [
+     "docs/user/quickstart.rst",
+     "docs/api.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "test_requests.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/models.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/response.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid+graph": [
+     "docs/user/quickstart.rst",
+     "docs/api.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/exceptions.py",
+     "test_requests.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/models.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/response.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.3333333333333333,
+    "vector+graph": 0.3333333333333333,
+    "lexical": 0.6666666666666666,
+    "lexical+graph": 0.6666666666666666,
+    "hybrid": 0.6666666666666666,
+    "hybrid+graph": 0.6666666666666666
+   }
+  },
+  {
+   "id": "requests-2193",
+   "title": "requests-2193",
+   "commit": null,
+   "parent": "95161ed313db11296c3bd473336340dbb19bb347",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "requests/adapters.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/response.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/request.py",
+     "docs/user/quickstart.rst"
+    ],
+    "vector+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/packages/urllib3/util/url.py",
+     "requests/packages/urllib3/util/timeout.py"
+    ],
+    "lexical": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/models.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/ssl_.py",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "requests/packages/urllib3/__init__.py"
+    ],
+    "lexical+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/util/ssl_.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/models.py"
+    ],
+    "hybrid": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/response.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/urllib3/util/retry.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/contrib/pyopenssl.py"
+    ],
+    "hybrid+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/packages/urllib3/util/ssl_.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/url.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "requests-2317",
+   "title": "requests-2317",
+   "commit": null,
+   "parent": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/sessions.py",
+     "requests/__init__.py",
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/request.py",
+     "requests/api.py",
+     "HISTORY.rst",
+     "requests/cookies.py",
+     "requests/packages/urllib3/connectionpool.py"
+    ],
+    "vector+graph": [
+     "requests/sessions.py",
+     "requests/__init__.py",
+     "test_requests.py",
+     "requests/api.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "requests/exceptions.py",
+     "requests/cookies.py",
+     "requests/hooks.py"
+    ],
+    "lexical": [
+     "HISTORY.rst",
+     "README.rst",
+     "requests/utils.py",
+     "docs/api.rst",
+     "docs/user/quickstart.rst",
+     "requests/compat.py",
+     "docs/index.rst",
+     "docs/community/faq.rst",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/models.py"
+    ],
+    "lexical+graph": [
+     "HISTORY.rst",
+     "README.rst",
+     "requests/utils.py",
+     "docs/api.rst",
+     "requests/compat.py",
+     "docs/user/quickstart.rst",
+     "requests/models.py",
+     "requests/sessions.py",
+     "requests/auth.py",
+     "docs/index.rst"
+    ],
+    "hybrid": [
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/__init__.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/compat.py",
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid+graph": [
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "test_requests.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/compat.py",
+     "requests/cookies.py",
+     "requests/api.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.0,
+    "lexical+graph": 0.5,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-2393",
+   "title": "requests-2393",
+   "commit": null,
+   "parent": "d2d576b6b1101e2871c82f63adf2c2b534c2dabc",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "test_requests.py",
+     "requests/models.py",
+     "requests/cookies.py",
+     "requests/api.py",
+     "docs/index.rst",
+     "docs/_templates/sidebarlogo.html",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "README.rst",
+     "requests/utils.py"
+    ],
+    "vector+graph": [
+     "test_requests.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "requests/cookies.py",
+     "requests/sessions.py",
+     "requests/api.py",
+     "requests/compat.py",
+     "requests/__init__.py",
+     "requests/auth.py",
+     "requests/adapters.py"
+    ],
+    "lexical": [
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "docs/_themes/README.rst",
+     "HISTORY.rst",
+     "README.rst",
+     "docs/user/authentication.rst",
+     "docs/user/quickstart.rst",
+     "docs/community/updates.rst",
+     "requests/utils.py"
+    ],
+    "lexical+graph": [
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "docs/user/advanced.rst",
+     "test_requests.py",
+     "docs/_themes/README.rst",
+     "requests/models.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/util/__init__.py",
+     "HISTORY.rst",
+     "requests/utils.py"
+    ],
+    "hybrid": [
+     "test_requests.py",
+     "docs/user/advanced.rst",
+     "README.rst",
+     "requests/models.py",
+     "docs/index.rst",
+     "HISTORY.rst",
+     "docs/user/quickstart.rst",
+     "requests/utils.py",
+     "docs/_templates/sidebarlogo.html",
+     "requests/cookies.py"
+    ],
+    "hybrid+graph": [
+     "test_requests.py",
+     "requests/models.py",
+     "docs/user/advanced.rst",
+     "requests/utils.py",
+     "README.rst",
+     "requests/compat.py",
+     "docs/index.rst",
+     "requests/cookies.py",
+     "requests/adapters.py",
+     "requests/sessions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-2413",
+   "title": "requests-2413",
+   "commit": null,
+   "parent": "d2d576b6b1101e2871c82f63adf2c2b534c2dabc",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/compat.py",
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/compat.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/__init__.py",
+     "docs/community/faq.rst",
+     "docs/index.rst",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "docs/api.rst"
+    ],
+    "vector+graph": [
+     "requests/compat.py",
+     "requests/utils.py",
+     "requests/packages/chardet/__init__.py",
+     "test_requests.py",
+     "requests/__init__.py",
+     "requests/cookies.py",
+     "requests/models.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/auth.py",
+     "docs/community/faq.rst"
+    ],
+    "lexical": [
+     "HISTORY.rst",
+     "requests/utils.py",
+     "README.rst",
+     "docs/dev/todo.rst",
+     "requests/compat.py",
+     "requests/models.py",
+     "test_requests.py",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/packages/README.rst",
+     "requests/packages/urllib3/fields.py"
+    ],
+    "lexical+graph": [
+     "HISTORY.rst",
+     "requests/utils.py",
+     "requests/compat.py",
+     "README.rst",
+     "requests/models.py",
+     "docs/dev/todo.rst",
+     "requests/auth.py",
+     "test_requests.py",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/packages/urllib3/fields.py"
+    ],
+    "hybrid": [
+     "requests/utils.py",
+     "requests/compat.py",
+     "HISTORY.rst",
+     "test_requests.py",
+     "requests/models.py",
+     "README.rst",
+     "docs/index.rst",
+     "requests/packages/urllib3/packages/six.py",
+     "docs/api.rst",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid+graph": [
+     "requests/utils.py",
+     "requests/compat.py",
+     "requests/models.py",
+     "requests/auth.py",
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/packages/chardet/__init__.py",
+     "requests/cookies.py",
+     "requests/sessions.py",
+     "requests/certs.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-2466",
+   "title": "requests-2466",
+   "commit": null,
+   "parent": "461b740db6ae3d3ab1c5d975b657307f5c630fcb",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/packages/__init__.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/compat.py",
+     "requests/__init__.py",
+     "requests/utils.py",
+     "requests/adapters.py",
+     "setup.py",
+     "test_requests.py",
+     "requests/models.py",
+     "requests/exceptions.py",
+     "requests/certs.py",
+     "requests/packages/__init__.py"
+    ],
+    "vector+graph": [
+     "requests/compat.py",
+     "requests/__init__.py",
+     "requests/utils.py",
+     "requests/packages/chardet/__init__.py",
+     "requests/adapters.py",
+     "setup.py",
+     "requests/sessions.py",
+     "test_requests.py",
+     "requests/models.py",
+     "requests/packages/urllib3/packages/ordered_dict.py"
+    ],
+    "lexical": [
+     "setup.py",
+     "test_requests.py",
+     "requests/certs.py",
+     "requests/packages/chardet/chardetect.py",
+     "requests/packages/urllib3/util/connection.py",
+     "requests/packages/urllib3/util/ssl_.py",
+     "requests/packages/urllib3/response.py",
+     "requests/compat.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/utils.py"
+    ],
+    "lexical+graph": [
+     "setup.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "requests/certs.py",
+     "requests/compat.py",
+     "requests/sessions.py",
+     "requests/packages/chardet/chardetect.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/util/connection.py"
+    ],
+    "hybrid": [
+     "setup.py",
+     "test_requests.py",
+     "requests/compat.py",
+     "requests/certs.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/response.py",
+     "requests/models.py",
+     "requests/adapters.py"
+    ],
+    "hybrid+graph": [
+     "setup.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "requests/compat.py",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "requests/certs.py",
+     "requests/models.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/contrib/pyopenssl.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "requests-2617",
+   "title": "requests-2617",
+   "commit": null,
+   "parent": "636b946af5eac8ba4cffa63a727523cd8c2c01ab",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/compat.py",
+     "test_requests.py",
+     "requests/models.py",
+     "requests/packages/urllib3/response.py",
+     "requests/__init__.py",
+     "docs/user/quickstart.rst",
+     "requests/exceptions.py",
+     "HISTORY.rst",
+     "requests/adapters.py",
+     "docs/user/advanced.rst"
+    ],
+    "vector+graph": [
+     "requests/compat.py",
+     "test_requests.py",
+     "requests/models.py",
+     "requests/packages/chardet/__init__.py",
+     "requests/utils.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/adapters.py",
+     "requests/cookies.py",
+     "requests/packages/urllib3/response.py"
+    ],
+    "lexical": [
+     "requests/packages/chardet/chardetect.py",
+     "setup.py",
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/response.py",
+     "docs/user/advanced.rst",
+     "requests/sessions.py"
+    ],
+    "lexical+graph": [
+     "requests/packages/chardet/chardetect.py",
+     "setup.py",
+     "test_requests.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/compat.py",
+     "requests/__init__.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/api.py",
+     "requests/sessions.py"
+    ],
+    "hybrid": [
+     "test_requests.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/response.py",
+     "requests/__init__.py",
+     "requests/compat.py",
+     "requests/packages/chardet/chardetect.py",
+     "setup.py",
+     "docs/user/advanced.rst",
+     "docs/user/quickstart.rst"
+    ],
+    "hybrid+graph": [
+     "test_requests.py",
+     "requests/models.py",
+     "requests/compat.py",
+     "HISTORY.rst",
+     "requests/__init__.py",
+     "requests/utils.py",
+     "requests/cookies.py",
+     "requests/packages/urllib3/response.py",
+     "requests/adapters.py",
+     "requests/packages/chardet/__init__.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.6666666666666666,
+    "vector+graph": 0.6666666666666666,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 0.6666666666666666,
+    "hybrid+graph": 0.6666666666666666
+   }
+  },
+  {
+   "id": "requests-2674",
+   "title": "requests-2674",
+   "commit": null,
+   "parent": "0be38a0c37c59c4b66ce908731da15b401655113",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "requests/adapters.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/response.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/__init__.py",
+     "docs/user/quickstart.rst",
+     "requests/adapters.py",
+     "requests/packages/urllib3/connection.py"
+    ],
+    "vector+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/response.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/__init__.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/url.py",
+     "requests/packages/urllib3/util/retry.py"
+    ],
+    "lexical": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "docs/api.rst",
+     "HISTORY.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/util/connection.py"
+    ],
+    "lexical+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/exceptions.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/models.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/urllib3/util/timeout.py"
+    ],
+    "hybrid": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "docs/api.rst",
+     "requests/adapters.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/urllib3/connection.py"
+    ],
+    "hybrid+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "test_requests.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/packages/urllib3/__init__.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-2678",
+   "title": "requests-2678",
+   "commit": null,
+   "parent": "276202f51ee9967969eafc1880c4785c80d63d3b",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/adapters.py",
+    "requests/auth.py",
+    "requests/packages/__init__.py",
+    "requests/packages/urllib3/__init__.py",
+    "requests/packages/urllib3/connection.py",
+    "requests/packages/urllib3/connectionpool.py",
+    "requests/packages/urllib3/contrib/pyopenssl.py",
+    "requests/packages/urllib3/exceptions.py",
+    "requests/packages/urllib3/poolmanager.py",
+    "requests/packages/urllib3/request.py",
+    "requests/packages/urllib3/response.py",
+    "requests/packages/urllib3/util/connection.py",
+    "requests/packages/urllib3/util/response.py",
+    "requests/packages/urllib3/util/retry.py",
+    "requests/packages/urllib3/util/ssl_.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/response.py",
+     "HISTORY.rst",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/__init__.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/connection.py"
+    ],
+    "vector+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/response.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/__init__.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/url.py",
+     "requests/packages/urllib3/util/retry.py"
+    ],
+    "lexical": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "docs/api.rst",
+     "HISTORY.rst",
+     "requests/models.py",
+     "requests/packages/urllib3/util/connection.py"
+    ],
+    "lexical+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/exceptions.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/models.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/urllib3/util/timeout.py"
+    ],
+    "hybrid": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "docs/api.rst",
+     "requests/adapters.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/urllib3/connection.py"
+    ],
+    "hybrid+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "requests/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/util/timeout.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "test_requests.py",
+     "requests/packages/urllib3/util/retry.py",
+     "requests/packages/urllib3/__init__.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.6,
+    "lexical": 0.5,
+    "lexical+graph": 0.7,
+    "hybrid": 0.6,
+    "hybrid+graph": 0.7
+   }
+  },
+  {
+   "id": "requests-2754",
+   "title": "requests-2754",
+   "commit": null,
+   "parent": "0acbf2b91d9a196a58535e926531f810d44c4d3f",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/community/faq.rst",
+     "README.rst",
+     "test_requests.py",
+     "HISTORY.rst",
+     "docs/index.rst",
+     "requests/auth.py",
+     "docs/_templates/sidebarintro.html",
+     "requests/models.py",
+     "requests/packages/urllib3/response.py",
+     "docs/user/quickstart.rst"
+    ],
+    "vector+graph": [
+     "docs/community/faq.rst",
+     "README.rst",
+     "test_requests.py",
+     "HISTORY.rst",
+     "docs/index.rst",
+     "requests/auth.py",
+     "requests/models.py",
+     "docs/_templates/sidebarintro.html",
+     "requests/sessions.py",
+     "requests/exceptions.py"
+    ],
+    "lexical": [
+     "setup.py",
+     "docs/user/quickstart.rst",
+     "HISTORY.rst",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "README.rst",
+     "docs/conf.py",
+     "docs/community/out-there.rst",
+     "test_requests.py",
+     "docs/user/advanced.rst"
+    ],
+    "lexical+graph": [
+     "setup.py",
+     "docs/user/quickstart.rst",
+     "HISTORY.rst",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "docs/conf.py",
+     "requests/api.py",
+     "requests/utils.py",
+     "README.rst",
+     "requests/packages/urllib3/contrib/pyopenssl.py"
+    ],
+    "hybrid": [
+     "HISTORY.rst",
+     "README.rst",
+     "docs/user/quickstart.rst",
+     "test_requests.py",
+     "docs/index.rst",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "docs/community/faq.rst",
+     "requests/models.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid+graph": [
+     "HISTORY.rst",
+     "README.rst",
+     "docs/user/quickstart.rst",
+     "test_requests.py",
+     "requests/sessions.py",
+     "requests/__init__.py",
+     "docs/index.rst",
+     "requests/utils.py",
+     "requests/api.py",
+     "requests/models.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.3333333333333333,
+    "vector+graph": 0.6666666666666666,
+    "lexical": 0.6666666666666666,
+    "lexical+graph": 0.6666666666666666,
+    "hybrid": 0.6666666666666666,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-2821",
+   "title": "requests-2821",
+   "commit": null,
+   "parent": "978a89d5a32f6e91acf0812f7f2b29c9f97d6a0c",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "requests/sessions.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/adapters.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/__init__.py",
+     "requests/compat.py"
+    ],
+    "vector+graph": [
+     "test_requests.py",
+     "requests/compat.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/__init__.py",
+     "requests/packages/__init__.py",
+     "requests/sessions.py"
+    ],
+    "lexical": [
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/api.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "docs/user/advanced.rst",
+     "requests/adapters.py",
+     "requests/packages/urllib3/request.py",
+     "requests/packages/urllib3/_collections.py",
+     "requests/packages/urllib3/contrib/appengine.py",
+     "test_requests.py",
+     "requests/sessions.py"
+    ],
+    "lexical+graph": [
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/api.py",
+     "requests/packages/urllib3/request.py",
+     "requests/packages/urllib3/util/url.py",
+     "requests/packages/urllib3/_collections.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/sessions.py",
+     "requests/packages/urllib3/exceptions.py"
+    ],
+    "hybrid": [
+     "requests/packages/urllib3/connectionpool.py",
+     "test_requests.py",
+     "requests/adapters.py",
+     "HISTORY.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/response.py",
+     "docs/api.rst",
+     "requests/packages/urllib3/contrib/appengine.py",
+     "requests/packages/urllib3/packages/ordered_dict.py",
+     "requests/packages/urllib3/_collections.py"
+    ],
+    "hybrid+graph": [
+     "requests/packages/urllib3/connectionpool.py",
+     "test_requests.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/adapters.py",
+     "requests/packages/urllib3/util/url.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/request.py",
+     "requests/packages/urllib3/_collections.py",
+     "requests/sessions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.3333333333333333,
+    "vector+graph": 0.6666666666666666,
+    "lexical": 0.6666666666666666,
+    "lexical+graph": 0.3333333333333333,
+    "hybrid": 0.3333333333333333,
+    "hybrid+graph": 0.6666666666666666
+   }
+  },
+  {
+   "id": "requests-2873",
+   "title": "requests-2873",
+   "commit": null,
+   "parent": "4e89ba707714e3b58a46c2ed9e220cff8b7f1e6a",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/utils.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "test_requests.py",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "docs/index.rst",
+     "requests/api.py",
+     "docs/user/advanced.rst",
+     "README.rst",
+     "requests/packages/urllib3/response.py",
+     "docs/user/quickstart.rst",
+     "requests/models.py"
+    ],
+    "vector+graph": [
+     "test_requests.py",
+     "requests/__init__.py",
+     "requests/api.py",
+     "requests/sessions.py",
+     "requests/compat.py",
+     "requests/utils.py",
+     "requests/exceptions.py",
+     "requests/models.py",
+     "docs/index.rst",
+     "requests/adapters.py"
+    ],
+    "lexical": [
+     "docs/user/quickstart.rst",
+     "docs/user/advanced.rst",
+     "README.rst",
+     "docs/community/faq.rst",
+     "docs/community/out-there.rst",
+     "requests/packages/urllib3/response.py",
+     "HISTORY.rst",
+     "requests/api.py",
+     "test_requests.py",
+     "docs/user/authentication.rst"
+    ],
+    "lexical+graph": [
+     "docs/user/quickstart.rst",
+     "docs/user/advanced.rst",
+     "README.rst",
+     "docs/community/faq.rst",
+     "docs/community/out-there.rst",
+     "requests/packages/urllib3/response.py",
+     "test_requests.py",
+     "HISTORY.rst",
+     "requests/api.py",
+     "requests/__init__.py"
+    ],
+    "hybrid": [
+     "docs/user/advanced.rst",
+     "docs/user/quickstart.rst",
+     "test_requests.py",
+     "README.rst",
+     "requests/__init__.py",
+     "requests/api.py",
+     "requests/packages/urllib3/response.py",
+     "docs/index.rst",
+     "docs/community/faq.rst",
+     "HISTORY.rst"
+    ],
+    "hybrid+graph": [
+     "docs/user/advanced.rst",
+     "docs/user/quickstart.rst",
+     "test_requests.py",
+     "requests/sessions.py",
+     "requests/api.py",
+     "requests/__init__.py",
+     "README.rst",
+     "requests/utils.py",
+     "requests/compat.py",
+     "requests/packages/urllib3/response.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-2931",
+   "title": "requests-2931",
+   "commit": null,
+   "parent": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/__init__.py",
+     "test_requests.py",
+     "requests/models.py",
+     "requests/auth.py",
+     "requests/utils.py",
+     "requests/packages/__init__.py",
+     "docs/index.rst",
+     "HISTORY.rst",
+     "requests/packages/urllib3/request.py",
+     "requests/cookies.py"
+    ],
+    "vector+graph": [
+     "requests/__init__.py",
+     "requests/utils.py",
+     "test_requests.py",
+     "requests/models.py",
+     "requests/api.py",
+     "requests/exceptions.py",
+     "requests/auth.py",
+     "docs/conf.py",
+     "requests/compat.py",
+     "requests/packages/urllib3/contrib/pyopenssl.py"
+    ],
+    "lexical": [
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "test_requests.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "docs/api.rst",
+     "docs/user/authentication.rst",
+     "docs/user/advanced.rst",
+     "docs/_templates/sidebarintro.html",
+     "requests/auth.py"
+    ],
+    "lexical+graph": [
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "requests/models.py",
+     "test_requests.py",
+     "requests/utils.py",
+     "HISTORY.rst",
+     "docs/api.rst",
+     "docs/user/authentication.rst",
+     "requests/auth.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid": [
+     "test_requests.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/auth.py",
+     "requests/__init__.py",
+     "requests/utils.py",
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "docs/api.rst",
+     "docs/index.rst"
+    ],
+    "hybrid+graph": [
+     "test_requests.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "requests/compat.py",
+     "requests/auth.py",
+     "requests/__init__.py",
+     "HISTORY.rst",
+     "requests/api.py",
+     "requests/sessions.py",
+     "requests/exceptions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-3362",
+   "title": "requests-3362",
+   "commit": null,
+   "parent": "36453b95b13079296776d11b09cab2567ea3e703",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "requests/utils.py",
+    "tests/test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "tests/test_requests.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/response.py",
+     "tests/test_utils.py",
+     "docs/user/advanced.rst",
+     "tests/compat.py",
+     "HISTORY.rst",
+     "requests/exceptions.py"
+    ],
+    "vector+graph": [
+     "tests/test_requests.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "tests/compat.py",
+     "tests/test_utils.py",
+     "requests/exceptions.py",
+     "requests/compat.py",
+     "docs/user/quickstart.rst",
+     "requests/api.py",
+     "requests/packages/urllib3/response.py"
+    ],
+    "lexical": [
+     "tests/test_requests.py",
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/response.py",
+     "docs/user/advanced.rst",
+     "requests/structures.py",
+     "HISTORY.rst",
+     "requests/utils.py",
+     "docs/conf.py",
+     "requests/packages/urllib3/fields.py"
+    ],
+    "lexical+graph": [
+     "tests/test_requests.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/chardet/__init__.py",
+     "requests/sessions.py",
+     "requests/packages/urllib3/response.py",
+     "requests/structures.py",
+     "requests/exceptions.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid": [
+     "tests/test_requests.py",
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/urllib3/response.py",
+     "requests/utils.py",
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "requests/structures.py",
+     "docs/index.rst",
+     "tests/compat.py"
+    ],
+    "hybrid+graph": [
+     "tests/test_requests.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "docs/user/quickstart.rst",
+     "requests/packages/chardet/__init__.py",
+     "requests/sessions.py",
+     "requests/api.py",
+     "requests/packages/urllib3/response.py",
+     "tests/compat.py",
+     "requests/compat.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-3718",
+   "title": "requests-3718",
+   "commit": null,
+   "parent": "ccabcf1fca906bfa6b65a3189c1c41061e6c1042",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/packages/urllib3/exceptions.py",
+     "tests/test_requests.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "HISTORY.rst",
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/packages/six.py",
+     "requests/exceptions.py",
+     "requests/__init__.py"
+    ],
+    "vector+graph": [
+     "requests/packages/urllib3/exceptions.py",
+     "tests/test_requests.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "requests/packages/urllib3/response.py",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "requests/packages/urllib3/connection.py",
+     "requests/exceptions.py",
+     "docs/user/quickstart.rst"
+    ],
+    "lexical": [
+     "docs/user/advanced.rst",
+     "tests/test_requests.py",
+     "requests/packages/urllib3/contrib/appengine.py",
+     "docs/user/quickstart.rst",
+     "HISTORY.rst",
+     "requests/api.py",
+     "requests/sessions.py",
+     "requests/__init__.py",
+     "README.rst",
+     "docs/api.rst"
+    ],
+    "lexical+graph": [
+     "docs/user/advanced.rst",
+     "tests/test_requests.py",
+     "requests/packages/urllib3/contrib/appengine.py",
+     "requests/api.py",
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/sessions.py",
+     "HISTORY.rst",
+     "requests/__init__.py",
+     "requests/utils.py"
+    ],
+    "hybrid": [
+     "tests/test_requests.py",
+     "docs/user/advanced.rst",
+     "docs/user/quickstart.rst",
+     "HISTORY.rst",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "requests/models.py",
+     "README.rst",
+     "docs/api.rst",
+     "requests/api.py"
+    ],
+    "hybrid+graph": [
+     "tests/test_requests.py",
+     "requests/packages/urllib3/contrib/pyopenssl.py",
+     "requests/models.py",
+     "docs/user/advanced.rst",
+     "docs/user/quickstart.rst",
+     "requests/utils.py",
+     "requests/api.py",
+     "requests/__init__.py",
+     "requests/sessions.py",
+     "HISTORY.rst"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-3738",
+   "title": "requests-3738",
+   "commit": null,
+   "parent": "ca15d4808734c86801c8f3d80c9152c35a163dc3",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "HISTORY.rst",
+     "docs/api.rst",
+     "docs/index.rst",
+     "docs/community/faq.rst",
+     "requests/models.py",
+     "requests/adapters.py",
+     "README.rst",
+     "docs/user/advanced.rst",
+     "requests/packages/urllib3/util/url.py",
+     "docs/user/quickstart.rst"
+    ],
+    "vector+graph": [
+     "HISTORY.rst",
+     "docs/api.rst",
+     "docs/index.rst",
+     "docs/community/faq.rst",
+     "requests/models.py",
+     "requests/adapters.py",
+     "README.rst",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/util/url.py",
+     "docs/user/advanced.rst"
+    ],
+    "lexical": [
+     "requests/models.py",
+     "tests/test_requests.py",
+     "HISTORY.rst",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "requests/sessions.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/connectionpool.py",
+     "docs/community/release-process.rst"
+    ],
+    "lexical+graph": [
+     "requests/models.py",
+     "tests/test_requests.py",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "HISTORY.rst",
+     "requests/sessions.py",
+     "requests/packages/urllib3/exceptions.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "requests/packages/urllib3/util/url.py",
+     "requests/exceptions.py"
+    ],
+    "hybrid": [
+     "HISTORY.rst",
+     "requests/models.py",
+     "requests/adapters.py",
+     "tests/test_requests.py",
+     "docs/api.rst",
+     "docs/user/advanced.rst",
+     "requests/sessions.py",
+     "docs/user/quickstart.rst",
+     "README.rst",
+     "requests/packages/urllib3/util/url.py"
+    ],
+    "hybrid+graph": [
+     "HISTORY.rst",
+     "requests/models.py",
+     "tests/test_requests.py",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "requests/sessions.py",
+     "requests/packages/urllib3/poolmanager.py",
+     "docs/api.rst",
+     "requests/auth.py",
+     "docs/user/advanced.rst"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-4106",
+   "title": "requests-4106",
+   "commit": null,
+   "parent": "2d763c90ae6ccee1a3c64bf70add776a2ba395ef",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/packages.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/adapters.py",
+     "requests/__init__.py",
+     "requests/help.py",
+     "requests/models.py",
+     "requests/packages.py",
+     "requests/exceptions.py",
+     "requests/compat.py",
+     "tests/test_requests.py",
+     "HISTORY.rst",
+     "requests/utils.py"
+    ],
+    "vector+graph": [
+     "requests/adapters.py",
+     "requests/__init__.py",
+     "requests/utils.py",
+     "requests/help.py",
+     "requests/exceptions.py",
+     "requests/models.py",
+     "tests/test_requests.py",
+     "requests/compat.py",
+     "requests/sessions.py",
+     "requests/packages.py"
+    ],
+    "lexical": [
+     "requests/help.py",
+     "setup.py",
+     "HISTORY.rst",
+     "requests/__init__.py",
+     "requests/packages.py",
+     "tests/test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/certs.py",
+     "docs/api.rst",
+     ".github/ISSUE_TEMPLATE.md"
+    ],
+    "lexical+graph": [
+     "requests/help.py",
+     "requests/__init__.py",
+     "setup.py",
+     "HISTORY.rst",
+     "requests/packages.py",
+     "requests/__version__.py",
+     "tests/test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/certs.py",
+     "requests/sessions.py"
+    ],
+    "hybrid": [
+     "requests/help.py",
+     "requests/__init__.py",
+     "requests/packages.py",
+     "HISTORY.rst",
+     "tests/test_requests.py",
+     "requests/adapters.py",
+     "requests/compat.py",
+     "docs/user/advanced.rst",
+     "requests/models.py",
+     "requests/certs.py"
+    ],
+    "hybrid+graph": [
+     "requests/help.py",
+     "requests/__init__.py",
+     "requests/packages.py",
+     "tests/test_requests.py",
+     "requests/__version__.py",
+     "HISTORY.rst",
+     "requests/exceptions.py",
+     "requests/sessions.py",
+     "requests/utils.py",
+     "requests/models.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-4356",
+   "title": "requests-4356",
+   "commit": null,
+   "parent": "234f80af88ff2aab39bbd65a3131ae93e1917c25",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/adapters.py",
+    "requests/exceptions.py",
+    "tests/test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/adapters.py",
+     "docs/user/advanced.rst",
+     "requests/utils.py",
+     "HISTORY.rst",
+     "tests/test_requests.py",
+     "docs/api.rst",
+     "tests/test_utils.py",
+     "requests/exceptions.py",
+     "requests/__init__.py",
+     "requests/models.py"
+    ],
+    "vector+graph": [
+     "requests/adapters.py",
+     "requests/utils.py",
+     "tests/test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/exceptions.py",
+     "requests/sessions.py",
+     "requests/auth.py",
+     "HISTORY.rst",
+     "requests/models.py",
+     "tests/test_utils.py"
+    ],
+    "lexical": [
+     "requests/help.py",
+     "requests/adapters.py",
+     "tests/test_requests.py",
+     "requests/__init__.py",
+     "docs/user/advanced.rst",
+     "HISTORY.rst",
+     "tests/test_help.py",
+     "docs/api.rst",
+     "setup.py",
+     "requests/sessions.py"
+    ],
+    "lexical+graph": [
+     "requests/help.py",
+     "tests/test_help.py",
+     "requests/adapters.py",
+     "requests/__init__.py",
+     "tests/test_requests.py",
+     "requests/sessions.py",
+     "requests/__version__.py",
+     "requests/models.py",
+     "requests/api.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid": [
+     "requests/adapters.py",
+     "docs/user/advanced.rst",
+     "tests/test_requests.py",
+     "HISTORY.rst",
+     "requests/__init__.py",
+     "docs/api.rst",
+     "requests/help.py",
+     "requests/models.py",
+     "requests/utils.py",
+     "requests/sessions.py"
+    ],
+    "hybrid+graph": [
+     "requests/adapters.py",
+     "tests/test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/utils.py",
+     "requests/exceptions.py",
+     "requests/sessions.py",
+     "requests/models.py",
+     "requests/__init__.py",
+     "HISTORY.rst",
+     "requests/auth.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.6666666666666666,
+    "lexical+graph": 0.6666666666666666,
+    "hybrid": 0.6666666666666666,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-4718",
+   "title": "requests-4718",
+   "commit": null,
+   "parent": "dd754d13de250a6af8a68a6a83a8b4419fd429c6",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/sessions.py",
+    "tests/test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/sessions.py",
+     "tests/test_requests.py",
+     "HISTORY.rst",
+     "requests/adapters.py",
+     "docs/user/advanced.rst",
+     "docs/community/faq.rst",
+     "requests/auth.py",
+     "docs/api.rst",
+     "docs/user/authentication.rst",
+     "requests/models.py"
+    ],
+    "vector+graph": [
+     "requests/sessions.py",
+     "tests/test_requests.py",
+     "requests/utils.py",
+     "requests/adapters.py",
+     "requests/api.py",
+     "requests/auth.py",
+     "HISTORY.rst",
+     "requests/models.py",
+     "requests/compat.py",
+     "docs/user/advanced.rst"
+    ],
+    "lexical": [
+     "requests/help.py",
+     "requests/sessions.py",
+     "tests/test_lowlevel.py",
+     "tests/test_requests.py",
+     "HISTORY.rst",
+     "tests/test_help.py",
+     "docs/user/quickstart.rst",
+     "setup.py",
+     "requests/api.py",
+     "docs/community/faq.rst"
+    ],
+    "lexical+graph": [
+     "requests/help.py",
+     "tests/test_help.py",
+     "requests/sessions.py",
+     "tests/test_requests.py",
+     "requests/__init__.py",
+     "requests/api.py",
+     "tests/test_lowlevel.py",
+     "requests/utils.py",
+     "requests/__version__.py",
+     "requests/cookies.py"
+    ],
+    "hybrid": [
+     "requests/sessions.py",
+     "tests/test_requests.py",
+     "HISTORY.rst",
+     "tests/test_lowlevel.py",
+     "requests/adapters.py",
+     "docs/community/faq.rst",
+     "docs/user/advanced.rst",
+     "requests/help.py",
+     "docs/user/quickstart.rst",
+     "docs/api.rst"
+    ],
+    "hybrid+graph": [
+     "requests/sessions.py",
+     "tests/test_requests.py",
+     "requests/api.py",
+     "requests/utils.py",
+     "requests/adapters.py",
+     "requests/models.py",
+     "HISTORY.rst",
+     "requests/cookies.py",
+     "requests/auth.py",
+     "requests/exceptions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-5087",
+   "title": "requests-5087",
+   "commit": null,
+   "parent": "a4c18cd733f97b5659a29589432d8a39e7a0de87",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "tests/test_lowlevel.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "tests/test_lowlevel.py",
+     "HISTORY.md",
+     "tests/test_requests.py",
+     "requests/exceptions.py",
+     "docs/user/advanced.rst",
+     "requests/adapters.py",
+     "tests/testserver/server.py",
+     "docs/api.rst"
+    ],
+    "vector+graph": [
+     "requests/models.py",
+     "docs/user/quickstart.rst",
+     "requests/exceptions.py",
+     "tests/test_requests.py",
+     "tests/test_lowlevel.py",
+     "requests/utils.py",
+     "HISTORY.md",
+     "requests/adapters.py",
+     "requests/__init__.py",
+     "requests/cookies.py"
+    ],
+    "lexical": [
+     "requests/help.py",
+     "HISTORY.md",
+     "requests/adapters.py",
+     "requests/models.py",
+     "tests/test_help.py",
+     "CONTRIBUTING.md",
+     "docs/api.rst",
+     "docs/user/quickstart.rst",
+     "docs/dev/todo.rst",
+     "tests/test_lowlevel.py"
+    ],
+    "lexical+graph": [
+     "requests/help.py",
+     "tests/test_help.py",
+     "HISTORY.md",
+     "requests/adapters.py",
+     "requests/__init__.py",
+     "requests/models.py",
+     "requests/__version__.py",
+     "CONTRIBUTING.md",
+     "tests/test_requests.py",
+     "requests/utils.py"
+    ],
+    "hybrid": [
+     "requests/models.py",
+     "HISTORY.md",
+     "docs/user/quickstart.rst",
+     "requests/adapters.py",
+     "tests/test_lowlevel.py",
+     "docs/api.rst",
+     "tests/test_requests.py",
+     "docs/user/advanced.rst",
+     "requests/help.py",
+     "CONTRIBUTING.md"
+    ],
+    "hybrid+graph": [
+     "requests/models.py",
+     "HISTORY.md",
+     "tests/test_requests.py",
+     "requests/adapters.py",
+     "requests/utils.py",
+     "docs/user/quickstart.rst",
+     "requests/exceptions.py",
+     "tests/test_lowlevel.py",
+     "requests/__init__.py",
+     "requests/cookies.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 0.5,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-5414",
+   "title": "requests-5414",
+   "commit": null,
+   "parent": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "requests/models.py",
+    "tests/test_requests.py"
+   ],
+   "top": {
+    "vector": [
+     "requests/models.py",
+     "docs/api.rst",
+     "requests/help.py",
+     "HISTORY.md",
+     "requests/__init__.py",
+     "docs/user/advanced.rst",
+     "requests/utils.py",
+     "tests/test_requests.py",
+     "requests/exceptions.py",
+     "requests/compat.py"
+    ],
+    "vector+graph": [
+     "requests/models.py",
+     "docs/api.rst",
+     "requests/help.py",
+     "requests/__init__.py",
+     "requests/exceptions.py",
+     "requests/utils.py",
+     "tests/test_requests.py",
+     "HISTORY.md",
+     "requests/adapters.py",
+     "tests/test_help.py"
+    ],
+    "lexical": [
+     "requests/help.py",
+     "requests/models.py",
+     "HISTORY.md",
+     "docs/user/quickstart.rst",
+     "docs/api.rst",
+     ".github/CONTRIBUTING.md",
+     "docs/user/advanced.rst",
+     "tests/test_help.py",
+     "requests/utils.py",
+     "docs/community/faq.rst"
+    ],
+    "lexical+graph": [
+     "requests/help.py",
+     "tests/test_help.py",
+     "requests/models.py",
+     "HISTORY.md",
+     "requests/__init__.py",
+     "docs/user/quickstart.rst",
+     "requests/__version__.py",
+     "docs/api.rst",
+     "requests/utils.py",
+     ".github/CONTRIBUTING.md"
+    ],
+    "hybrid": [
+     "requests/models.py",
+     "requests/help.py",
+     "docs/api.rst",
+     "HISTORY.md",
+     "docs/user/advanced.rst",
+     "docs/user/quickstart.rst",
+     "requests/utils.py",
+     "tests/test_requests.py",
+     "docs/community/faq.rst",
+     "requests/__init__.py"
+    ],
+    "hybrid+graph": [
+     "requests/models.py",
+     "requests/help.py",
+     "docs/api.rst",
+     "tests/test_help.py",
+     "requests/__init__.py",
+     "requests/exceptions.py",
+     "requests/utils.py",
+     "HISTORY.md",
+     "tests/test_requests.py",
+     "requests/adapters.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "requests-6028",
+   "title": "requests-6028",
+   "commit": null,
+   "parent": "0192aac24123735b3eaf9b08df46429bb770c283",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "requests/utils.py",
+    "tests/test_utils.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/user/advanced.rst",
+     "HISTORY.md",
+     "requests/compat.py",
+     "tests/test_requests.py",
+     "docs/api.rst",
+     "requests/__init__.py",
+     "requests/help.py",
+     "requests/auth.py",
+     "requests/status_codes.py",
+     "tests/test_lowlevel.py"
+    ],
+    "vector+graph": [
+     "docs/user/advanced.rst",
+     "HISTORY.md",
+     "requests/compat.py",
+     "tests/test_requests.py",
+     "requests/__init__.py",
+     "requests/exceptions.py",
+     "docs/api.rst",
+     "requests/help.py",
+     "requests/auth.py",
+     "requests/utils.py"
+    ],
+    "lexical": [
+     "requests/help.py",
+     "requests/__init__.py",
+     "HISTORY.md",
+     "setup.py",
+     "requests/packages.py",
+     "docs/user/advanced.rst",
+     "requests/compat.py",
+     "tests/test_requests.py",
+     "docs/user/quickstart.rst",
+     "docs/index.rst"
+    ],
+    "lexical+graph": [
+     "requests/help.py",
+     "requests/__init__.py",
+     "tests/test_help.py",
+     "HISTORY.md",
+     "requests/packages.py",
+     "requests/__version__.py",
+     "setup.py",
+     "requests/api.py",
+     "docs/conf.py",
+     "docs/user/advanced.rst"
+    ],
+    "hybrid": [
+     "HISTORY.md",
+     "docs/user/advanced.rst",
+     "requests/help.py",
+     "requests/__init__.py",
+     "requests/compat.py",
+     "tests/test_requests.py",
+     "docs/api.rst",
+     "requests/utils.py",
+     "setup.py",
+     "requests/adapters.py"
+    ],
+    "hybrid+graph": [
+     "HISTORY.md",
+     "docs/user/advanced.rst",
+     "requests/help.py",
+     "requests/__init__.py",
+     "requests/compat.py",
+     "requests/exceptions.py",
+     "tests/test_help.py",
+     "tests/test_requests.py",
+     "requests/utils.py",
+     "requests/sessions.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.5,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  }
+ ],
+ "statement": [
+  "Following the code graph after the text search moved recall at 10 from 0.832 to 0.880. The 95% interval of the difference, −0.011 to +0.107, contains zero, so these cases do not show that the graph helps, or that it hurts.",
+  "With 44 cases, a difference below about 0.059 would probably go unnoticed.",
+  "An edited file or something defined in one is named in 37 of 44 tickets. For the rest, recall at 10 goes from 0.786 to 0.857 with the graph: no detectable difference.",
+  "In 43 cases more than one file was edited. From the one with the most changes, the graph leads to 96% of the others, among 22 files on average. As many files with the most similar code contain 93% of them.",
+  "This is the first time that these cases have been scored."
+ ]
+}

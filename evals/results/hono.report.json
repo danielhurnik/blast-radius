@@ -1,0 +1,6109 @@
+{
+ "id": "hono",
+ "created_at": "2026-12-25T22:33:36.889583Z",
+ "dataset": {
+  "name": "hono",
+  "title": "Hono",
+  "origin": "public",
+  "ticket_source": "commit messages, written after the change",
+  "split": "all",
+  "cases": 60,
+  "corpus_files_mean": 556.6333333333333,
+  "expected_files_mean": 2.816666666666667,
+  "not_indexed": 0,
+  "localized_cases": 25,
+  "sites_resolved_share": 0.7284700989679445,
+  "excluded": {
+   "a release or version bump": 23,
+   "fewer than 5 words that say something": 18,
+   "no existing code file edited": 5,
+   "not exactly one parent": 4,
+   "a revert": 1
+  },
+  "sha256": "7888d6ea00f082325934909be0bcc8132c125414cf4529d0d9ee143bee41804c"
+ },
+ "code_commit": "1e97780765a18aeb60d63ceae7f84d7e7efed0a5",
+ "code_dirty": false,
+ "config_hash": "065b1965c990",
+ "embedding_model": "nomic-embed-text",
+ "embedding_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+ "scored_before": 0,
+ "parameters_changed": false,
+ "cuts": [
+  {
+   "name": "all",
+   "cases": 60,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.48680555555555555,
+     "recall_at_5": 0.3711111111111111,
+     "hit_at_1": 0.3333333333333333,
+     "mrr": 0.44341446792242384,
+     "ndcg_at_10": 0.3756078350170175
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.5251388888888889,
+     "recall_at_5": 0.37861111111111106,
+     "hit_at_1": 0.3333333333333333,
+     "mrr": 0.43956454602543005,
+     "ndcg_at_10": 0.39917921861779143
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.6652777777777777,
+     "recall_at_5": 0.5919444444444444,
+     "hit_at_1": 0.5833333333333334,
+     "mrr": 0.6800384483937115,
+     "ndcg_at_10": 0.6012877549265289
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.731712962962963,
+     "recall_at_5": 0.6227777777777778,
+     "hit_at_1": 0.5833333333333334,
+     "mrr": 0.6784888096652802,
+     "ndcg_at_10": 0.6342731354119446
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.6315740740740741,
+     "recall_at_5": 0.508888888888889,
+     "hit_at_1": 0.4666666666666667,
+     "mrr": 0.5667985255485256,
+     "ndcg_at_10": 0.5135586792586879
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.6682870370370371,
+     "recall_at_5": 0.5047222222222223,
+     "hit_at_1": 0.4666666666666667,
+     "mrr": 0.5638627691752692,
+     "ndcg_at_10": 0.5345964062081006
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.014074074074074074,
+     "recall_at_5": 0.010000000000000002,
+     "hit_at_1": 0.0,
+     "mrr": 0.028457631065502264,
+     "ndcg_at_10": 0.008816954688836014
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.017976580200993485,
+     "recall_at_5": 0.00935162541554593,
+     "hit_at_1": 0.005076068643556785,
+     "mrr": 0.021735510159719855,
+     "ndcg_at_10": 0.010988494577999181
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": 0.03671296296296296,
+     "ci_low": 0.002361111111111111,
+     "ci_high": 0.07569444444444444,
+     "p_value": 0.0625,
+     "wins": 7,
+     "ties": 51,
+     "losses": 2,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.03833333333333333,
+     "ci_low": -0.0125,
+     "ci_high": 0.08972222222222222,
+     "p_value": 0.162109375,
+     "wins": 10,
+     "ties": 46,
+     "losses": 4,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.06643518518518518,
+     "ci_low": 0.013751157407407406,
+     "ci_high": 0.12583101851851852,
+     "p_value": 0.02081298828125,
+     "wins": 12,
+     "ties": 45,
+     "losses": 3,
+     "verdict": "better"
+    }
+   ]
+  },
+  {
+   "name": "not_localized",
+   "cases": 35,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.3607142857142857,
+     "recall_at_5": 0.25333333333333335,
+     "hit_at_1": 0.11428571428571428,
+     "mrr": 0.2427797805077049,
+     "ndcg_at_10": 0.22988792506748829
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.40595238095238095,
+     "recall_at_5": 0.22476190476190475,
+     "hit_at_1": 0.11428571428571428,
+     "mrr": 0.23853963655794647,
+     "ndcg_at_10": 0.2551222845463625
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.6476190476190476,
+     "recall_at_5": 0.5571428571428572,
+     "hit_at_1": 0.45714285714285713,
+     "mrr": 0.5633992448654103,
+     "ndcg_at_10": 0.5427559016677029
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.675,
+     "recall_at_5": 0.5571428571428572,
+     "hit_at_1": 0.45714285714285713,
+     "mrr": 0.5614570070452423,
+     "ndcg_at_10": 0.557292914529644
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.5380952380952381,
+     "recall_at_5": 0.42,
+     "hit_at_1": 0.22857142857142856,
+     "mrr": 0.3775276310990597,
+     "ndcg_at_10": 0.37700506675764506
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.5916666666666667,
+     "recall_at_5": 0.4057142857142857,
+     "hit_at_1": 0.22857142857142856,
+     "mrr": 0.3708801317729889,
+     "ndcg_at_10": 0.40013218322452565
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.009523809523809523,
+     "recall_at_5": 0.0,
+     "hit_at_1": 0.0,
+     "mrr": 0.017505988806567653,
+     "ndcg_at_10": 0.003875770669498508
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.017945541327201647,
+     "recall_at_5": 0.009279922320074931,
+     "hit_at_1": 0.004558962980126072,
+     "mrr": 0.019653487289063833,
+     "ndcg_at_10": 0.010601552743979463
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": 0.05357142857142857,
+     "ci_low": 0.010714285714285714,
+     "ci_high": 0.11071428571428571,
+     "p_value": 0.125,
+     "wins": 4,
+     "ties": 31,
+     "losses": 0,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.04523809523809524,
+     "ci_low": -0.02619047619047619,
+     "ci_high": 0.11904761904761904,
+     "p_value": 0.2890625,
+     "wins": 6,
+     "ties": 27,
+     "losses": 2,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.02738095238095238,
+     "ci_low": -0.025,
+     "ci_high": 0.08095238095238096,
+     "p_value": 0.4375,
+     "wins": 4,
+     "ties": 30,
+     "losses": 1,
+     "verdict": "no detectable difference"
+    }
+   ]
+  },
+  {
+   "name": "code_only",
+   "cases": 60,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.4886574074074074,
+     "recall_at_5": 0.3766666666666667,
+     "hit_at_1": 0.36666666666666664,
+     "mrr": 0.4703532876811863,
+     "ndcg_at_10": 0.3943869168190493
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.5334722222222222,
+     "recall_at_5": 0.39416666666666667,
+     "hit_at_1": 0.36666666666666664,
+     "mrr": 0.4650162835222087,
+     "ndcg_at_10": 0.421519533839361
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.6818055555555556,
+     "recall_at_5": 0.6041666666666666,
+     "hit_at_1": 0.6,
+     "mrr": 0.6919955191007823,
+     "ndcg_at_10": 0.6156285936339583
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.7433796296296296,
+     "recall_at_5": 0.6372222222222222,
+     "hit_at_1": 0.6,
+     "mrr": 0.690130772005772,
+     "ndcg_at_10": 0.645652387528461
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.6392129629629629,
+     "recall_at_5": 0.5238888888888888,
+     "hit_at_1": 0.5,
+     "mrr": 0.5918675174727805,
+     "ndcg_at_10": 0.5360487586935421
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.6821759259259259,
+     "recall_at_5": 0.5197222222222222,
+     "hit_at_1": 0.5,
+     "mrr": 0.5887784195474413,
+     "ndcg_at_10": 0.5603991318520831
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.014074074074074074,
+     "recall_at_5": 0.010000000000000002,
+     "hit_at_1": 0.0,
+     "mrr": 0.0360706569408755,
+     "ndcg_at_10": 0.010218487033140738
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.022594277651189022,
+     "recall_at_5": 0.011756105237525532,
+     "hit_at_1": 0.006386529096846999,
+     "mrr": 0.027015279623968803,
+     "ndcg_at_10": 0.013814987567657986
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": 0.04296296296296296,
+     "ci_low": 0.006388888888888889,
+     "ci_high": 0.0837037037037037,
+     "p_value": 0.037109375,
+     "wins": 8,
+     "ties": 50,
+     "losses": 2,
+     "verdict": "better"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.044814814814814814,
+     "ci_low": -0.008888888888888889,
+     "ci_high": 0.09861111111111111,
+     "p_value": 0.11395263671875,
+     "wins": 11,
+     "ties": 44,
+     "losses": 5,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.06157407407407407,
+     "ci_low": 0.0030555555555555557,
+     "ci_high": 0.12564583333333332,
+     "p_value": 0.05474853515625,
+     "wins": 12,
+     "ties": 44,
+     "losses": 4,
+     "verdict": "no detectable difference"
+    }
+   ]
+  }
+ ],
+ "diagnostics": {
+  "entry_points": {
+   "vector": 0.6666666666666666,
+   "lexical": 0.85,
+   "hybrid": 0.7833333333333333
+  },
+  "reach_cases": 56,
+  "reach": [
+   {
+    "way": "dependents",
+    "found": 0.046130952380952384,
+    "files": 2.75
+   },
+   {
+    "way": "dependencies",
+    "found": 0.7284438775510205,
+    "files": 11.803571428571429
+   },
+   {
+    "way": "either",
+    "found": 0.7745748299319727,
+    "files": 14.553571428571429
+   },
+   {
+    "way": "similar",
+    "found": 0.5809523809523809,
+    "files": 14.553571428571429
+   },
+   {
+    "way": "same_folder",
+    "found": 0.7882865646258503,
+    "files": 9.696428571428571
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "ac84656ccb",
+   "title": "ac84656ccb",
+   "commit": "ac84656ccbf603b2adf73c1ac708dea9e715541a",
+   "parent": "caa9271f1c0ac06aa02517bb7ddc7bfc51e57a52",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/helper/handler/define-handler.test.ts",
+    "src/helper/handler/define-handler.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/helper/handler/define-handler.test.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/client/types.ts",
+     "src/helper/accepts/accepts.ts",
+     "src/types.ts",
+     "src/jsx/dom/render.ts",
+     "src/helper/ssg/plugins.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "build/fixtures/declaration-emit/index.ts",
+     "src/helper/ssg/ssg.ts"
+    ],
+    "vector+graph": [
+     "src/helper/handler/define-handler.test.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/client/types.ts",
+     "src/types.ts",
+     "src/helper/accepts/accepts.ts",
+     "src/router.ts",
+     "src/jsx/dom/render.ts",
+     "src/helper/ssg/plugins.ts",
+     "src/helper/ssg/ssg.ts",
+     "adapters/aws-lambda/src/handler.ts"
+    ],
+    "lexical": [
+     "src/helper/handler/define-handler.ts",
+     "src/helper/handler/define-handler.test.ts",
+     "src/types.test.ts",
+     "src/types.ts",
+     "src/client/types.ts",
+     "src/validator/validator.test.ts",
+     "src/validator/utils.ts",
+     "src/helper/handler/index.ts",
+     "package.json",
+     "src/middleware/timing/timing.ts"
+    ],
+    "lexical+graph": [
+     "src/helper/handler/define-handler.ts",
+     "src/helper/handler/define-handler.test.ts",
+     "src/types.ts",
+     "src/types.test.ts",
+     "src/helper/handler/index.ts",
+     "src/client/types.ts",
+     "src/validator/utils.ts",
+     "src/validator/validator.ts",
+     "src/validator/validator.test.ts",
+     "src/utils/types.ts"
+    ],
+    "hybrid": [
+     "src/helper/handler/define-handler.test.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/client/types.ts",
+     "src/types.ts",
+     "src/types.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/helper/ssg/ssg.ts",
+     "src/validator/utils.ts",
+     ".github/pull_request_template.md",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml"
+    ],
+    "hybrid+graph": [
+     "src/helper/handler/define-handler.test.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/client/types.ts",
+     "src/types.ts",
+     "src/types.test.ts",
+     "src/validator/utils.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/types.ts",
+     "src/router.ts",
+     "src/helper/ssg/ssg.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "caa9271f1c",
+   "title": "caa9271f1c",
+   "commit": "caa9271f1c0ac06aa02517bb7ddc7bfc51e57a52",
+   "parent": "03dd799ff67bda62d6339c1733a00af562ca0bb6",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/helper/proxy/index.test.ts",
+    "src/helper/proxy/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/hono.test.ts",
+     "src/utils/mount.test.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "src/middleware/pretty-json/index.test.ts",
+     "docs/MIGRATION.md",
+     "benchmarks/fetch/bench.mts",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "src/middleware/body-limit/index.test.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "adapters/lambda-edge/src/handler.test.ts"
+    ],
+    "vector+graph": [
+     "src/hono.test.ts",
+     "src/utils/mount.test.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "src/middleware/pretty-json/index.test.ts",
+     "benchmarks/fetch/bench.mts",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "docs/MIGRATION.md",
+     "src/middleware/body-limit/index.ts",
+     "src/hono-base.ts",
+     "src/middleware/body-limit/index.test.ts"
+    ],
+    "lexical": [
+     "src/utils/stream.test.ts",
+     "src/helper/streaming/stream.ts",
+     "src/helper/streaming/sse.ts",
+     "src/utils/stream.ts",
+     "src/middleware/etag/index.ts",
+     "src/hono.test.ts",
+     "src/helper/streaming/stream.test.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "vite.config.ts",
+     "src/helper/proxy/index.test.ts"
+    ],
+    "lexical+graph": [
+     "src/utils/stream.test.ts",
+     "src/utils/stream.ts",
+     "src/helper/streaming/stream.ts",
+     "src/helper/streaming/sse.ts",
+     "src/helper/streaming/index.ts",
+     "src/helper/streaming/stream.test.ts",
+     "src/middleware/etag/index.ts",
+     "src/hono.test.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/helper/streaming/utils.ts"
+    ],
+    "hybrid": [
+     "src/hono.test.ts",
+     "src/middleware/body-limit/index.test.ts",
+     "src/utils/stream.test.ts",
+     "src/utils/stream.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "adapters/lambda-edge/src/handler.test.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "src/helper/streaming/stream.test.ts",
+     "src/middleware/compress/index.test.ts",
+     "adapters/deno/test/deno.json"
+    ],
+    "hybrid+graph": [
+     "src/hono.test.ts",
+     "src/middleware/body-limit/index.test.ts",
+     "src/utils/stream.test.ts",
+     "src/utils/stream.ts",
+     "src/helper/streaming/sse.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "adapters/lambda-edge/src/handler.test.ts",
+     "src/middleware/body-limit/index.ts",
+     "src/helper/streaming/stream.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "03dd799ff6",
+   "title": "03dd799ff6",
+   "commit": "03dd799ff67bda62d6339c1733a00af562ca0bb6",
+   "parent": "7ae0ef752f46884059803bdb0bd013158f37668c",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/jsx/dom/index.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/dom/index.test.tsx",
+     "src/middleware/combine/index.test.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/jsx/signal/index.ts",
+     "build/dts-plugins.ts",
+     "src/helper/ssg/plugins.ts",
+     "src/jsx/components.test.tsx"
+    ],
+    "vector+graph": [
+     "src/jsx/dom/index.test.tsx",
+     "src/middleware/combine/index.test.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/middleware/combine/index.ts",
+     "src/jsx/signal/index.ts",
+     "src/jsx/hooks/index.ts",
+     "build/dts-plugins.ts"
+    ],
+    "lexical": [
+     "src/jsx/dom/index.test.tsx",
+     "benchmarks/jsx-dom/benchmark.ts",
+     "src/jsx/dom/render.ts",
+     ".github/workflows/autofix.yml",
+     "src/jsx/hooks/index.ts",
+     ".vscode/settings.json",
+     "src/jsx/utils.test.ts",
+     "src/utils/crypto.test.ts",
+     "package.json",
+     "src/jsx/signal/index.test.tsx"
+    ],
+    "lexical+graph": [
+     "src/jsx/dom/index.test.tsx",
+     "benchmarks/jsx-dom/benchmark.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/hooks/index.ts",
+     ".github/workflows/autofix.yml",
+     ".vscode/settings.json",
+     "src/jsx/utils.test.ts",
+     "src/utils/crypto.test.ts",
+     "src/jsx/base.ts",
+     "src/jsx/dom/index.ts"
+    ],
+    "hybrid": [
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/signal/index.ts",
+     "src/jsx/components.test.tsx",
+     "build/fixtures/preset-augmentation/tsconfig.json",
+     ".github/workflows/autofix.yml",
+     "build/fixtures/module-augmentation/tsconfig.json",
+     "src/jsx/hooks/index.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/signal/index.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/utils.ts",
+     "build/fixtures/preset-augmentation/tsconfig.json",
+     "src/jsx/dom/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "7ae0ef752f",
+   "title": "7ae0ef752f",
+   "commit": "7ae0ef752f46884059803bdb0bd013158f37668c",
+   "parent": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/jsx/components.test.tsx",
+    "src/jsx/components.ts",
+    "src/jsx/streaming.test.tsx"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/components.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/context.ts",
+     "src/jsx/base.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/server.test.tsx",
+     "src/middleware/jsx-renderer/index.test.tsx",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/middleware/language/index.test.ts",
+     "src/utils/html.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/components.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/context.ts",
+     "src/jsx/base.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/components.test.tsx",
+     "src/utils/html.ts",
+     "src/jsx/dom/server.test.tsx",
+     "src/jsx/dom/components.test.tsx"
+    ],
+    "lexical": [
+     "src/jsx/components.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/jsx/streaming.test.tsx",
+     "src/middleware/jsx-renderer/index.test.tsx",
+     "src/jsx/context.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/base.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/components.test.tsx"
+    ],
+    "lexical+graph": [
+     "src/jsx/components.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/jsx/context.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/base.ts",
+     "src/jsx/streaming.ts",
+     "src/middleware/jsx-renderer/index.test.tsx",
+     "src/jsx/dom/components.test.tsx"
+    ],
+    "hybrid": [
+     "src/jsx/components.ts",
+     "src/jsx/context.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/base.ts",
+     "src/middleware/jsx-renderer/index.test.tsx",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/dom/server.test.tsx",
+     "src/jsx/components.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/jsx-runtime.test.tsx"
+    ],
+    "hybrid+graph": [
+     "src/jsx/components.ts",
+     "src/jsx/context.ts",
+     "src/jsx/base.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/context-isolation.test.ts",
+     "src/middleware/jsx-renderer/index.test.tsx",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/dom/render.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.6666666666666666,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "c025533af0",
+   "title": "c025533af0",
+   "commit": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+   "parent": "602ee7762c7fe2e1152a64ab963fdd38f190c0a7",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/client/fetch-result-please.ts",
+    "src/client/utils.test.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/middleware/pretty-json/index.test.ts",
+     "src/context.ts",
+     "build/fixtures/declaration-emit/index.ts",
+     "src/middleware/jwk/index.test.ts",
+     "docs/MIGRATION.md",
+     "src/helper/handler/define-handler.ts",
+     "src/client/utils.test.ts",
+     "src/middleware/jwk/jwk.ts",
+     ".github/workflows/no-response.yml",
+     "src/client/fetch-result-please.ts"
+    ],
+    "vector+graph": [
+     "src/middleware/pretty-json/index.test.ts",
+     "src/context.ts",
+     "src/middleware/pretty-json/index.ts",
+     "build/fixtures/declaration-emit/index.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/helper/handler/define-handler.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/jwk/jwk.ts",
+     "src/utils/types.ts",
+     "src/client/utils.test.ts"
+    ],
+    "lexical": [
+     "src/helper/handler/define-handler.test.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/context.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/client/client.test.ts",
+     "src/middleware/basic-auth/index.ts",
+     "src/middleware/jwt/index.test.ts",
+     "src/validator/validator.test.ts",
+     "src/middleware/bearer-auth/index.ts",
+     "src/client/utils.ts"
+    ],
+    "lexical+graph": [
+     "src/helper/handler/define-handler.test.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/context.ts",
+     "src/middleware/bearer-auth/index.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/client/client.test.ts",
+     "src/middleware/basic-auth/index.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/client/types.ts",
+     "src/middleware/jwt/index.test.ts"
+    ],
+    "hybrid": [
+     "src/context.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/helper/handler/define-handler.test.ts",
+     "src/client/utils.test.ts",
+     "src/validator/validator.test.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/client/client.test.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/utils/types.ts"
+    ],
+    "hybrid+graph": [
+     "src/context.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/helper/handler/define-handler.test.ts",
+     "src/utils/types.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/client/utils.test.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/validator/validator.test.ts",
+     "src/types.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "aeb5e626ed",
+   "title": "aeb5e626ed",
+   "commit": "aeb5e626edf458862f2eb9f18d6154406e5c5ca6",
+   "parent": "81909bed19701b06a14bd631433ad7ef7d392944",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/jsx/components.test.tsx",
+    "src/jsx/components.ts",
+    "src/jsx/streaming.test.tsx",
+    "src/jsx/streaming.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/components.test.tsx",
+     "src/middleware/language/index.test.ts",
+     "src/jsx/utils.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/client/client.test.ts",
+     "src/jsx/streaming.ts",
+     "src/utils/html.ts",
+     "src/middleware/language/language.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/components.test.tsx",
+     "src/middleware/language/index.test.ts",
+     "src/jsx/utils.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/middleware/language/language.ts",
+     "src/utils/html.ts",
+     "src/jsx/components.ts",
+     "src/jsx/dom/hooks/index.test.tsx"
+    ],
+    "lexical": [
+     "src/jsx/streaming.ts",
+     "src/jsx/components.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/utils.test.ts",
+     "src/client/client.test.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/streaming.ts",
+     "src/jsx/components.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/dom/components.ts",
+     "src/jsx/index.test.tsx",
+     "src/utils/html.ts"
+    ],
+    "hybrid": [
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/client/client.test.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/utils/html.ts",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/utils.test.ts",
+     "src/jsx/hooks/dom.test.tsx"
+    ],
+    "hybrid+graph": [
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/utils/html.ts",
+     "src/client/client.test.ts",
+     "src/jsx/components.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/dom/components.ts",
+     "src/jsx/dom/render.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.75,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 0.75,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "81909bed19",
+   "title": "81909bed19",
+   "commit": "81909bed19701b06a14bd631433ad7ef7d392944",
+   "parent": "7b23ea055eae567d6bbf1069c0e367c67aff86fa",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "adapters/ant/src/ssg.ts",
+    "adapters/bun/src/ssg.ts",
+    "adapters/deno/src/deno.d.ts",
+    "adapters/deno/src/ssg.ts",
+    "src/helper/ssg/ssg.test.tsx",
+    "src/helper/ssg/ssg.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/helper/ssg/utils.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/helper/ssg/ssg.ts",
+     "src/jsx/signal/index.ts",
+     ".editorconfig",
+     "src/jsx/hooks/index.ts",
+     ".github/workflows/no-response.yml",
+     "src/jsx/dom/render.ts",
+     "src/context.ts",
+     "src/jsx/intrinsic-element/common.ts"
+    ],
+    "vector+graph": [
+     "src/helper/ssg/utils.ts",
+     "src/helper/ssg/ssg.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/helper/ssg/utils.test.ts",
+     "src/jsx/signal/index.ts",
+     ".editorconfig",
+     "src/jsx/hooks/index.ts",
+     "src/utils/handler.ts",
+     "src/helper/ssg/plugins.test.tsx",
+     ".github/workflows/no-response.yml"
+    ],
+    "lexical": [
+     "src/helper/ssg/ssg.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "build/declaration-emit.test.ts",
+     ".github/workflows/release.yml",
+     "src/helper/ssg/utils.ts",
+     ".gitignore",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "src/utils/color.test.ts",
+     "src/jsx/signal/index.ts",
+     "benchmarks/http-server/benchmark.ts"
+    ],
+    "lexical+graph": [
+     "src/helper/ssg/ssg.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/helper/ssg/utils.ts",
+     "build/declaration-emit.test.ts",
+     ".github/workflows/release.yml",
+     "adapters/ant/src/ssg.ts",
+     "adapters/bun/src/ssg.ts",
+     "adapters/deno/src/ssg.ts",
+     "src/helper/ssg/plugins.test.tsx",
+     "src/helper/ssg/middleware.ts"
+    ],
+    "hybrid": [
+     "src/helper/ssg/ssg.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/helper/ssg/utils.ts",
+     "src/jsx/signal/index.ts",
+     "src/helper/ssg/plugins.test.tsx",
+     "adapters/bun/src/ssg.ts",
+     ".github/workflows/autofix.yml",
+     "build/dts-plugins.ts",
+     "adapters/deno/src/deno.d.ts",
+     "adapters/ant/src/ssg.ts"
+    ],
+    "hybrid+graph": [
+     "src/helper/ssg/ssg.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/helper/ssg/utils.ts",
+     "adapters/bun/src/ssg.ts",
+     "src/helper/ssg/plugins.test.tsx",
+     "adapters/ant/src/ssg.ts",
+     "src/jsx/signal/index.ts",
+     "src/helper/ssg/index.ts",
+     "adapters/deno/src/ssg.ts",
+     "src/helper/ssg/plugins.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.3333333333333333,
+    "vector+graph": 0.3333333333333333,
+    "lexical": 0.3333333333333333,
+    "lexical+graph": 0.8333333333333334,
+    "hybrid": 0.8333333333333334,
+    "hybrid+graph": 0.8333333333333334
+   }
+  },
+  {
+   "id": "7b23ea055e",
+   "title": "7b23ea055e",
+   "commit": "7b23ea055eae567d6bbf1069c0e367c67aff86fa",
+   "parent": "990fd654bdb09d7b5928a9102bf67f7facebdbe8",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/middleware/method-override/index.test.ts",
+    "src/middleware/method-override/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/headers.ts",
+     "src/middleware/secure-headers/secure-headers.ts",
+     "src/helper/proxy/index.ts",
+     "src/middleware/cors/index.test.ts",
+     "src/middleware/method-override/index.test.ts",
+     "src/context.test.ts",
+     "src/middleware/method-not-allowed/index.test.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/secure-headers/index.test.ts",
+     "src/middleware/method-override/index.ts"
+    ],
+    "vector+graph": [
+     "src/utils/headers.ts",
+     "src/helper/proxy/index.ts",
+     "src/middleware/secure-headers/secure-headers.ts",
+     "src/context.ts",
+     "src/request.ts",
+     "src/middleware/cors/index.test.ts",
+     "src/middleware/method-override/index.test.ts",
+     "src/types.ts",
+     "src/context.test.ts",
+     "src/helper/proxy/index.test.ts"
+    ],
+    "lexical": [
+     "src/middleware/method-override/index.test.ts",
+     "src/middleware/method-override/index.ts",
+     "src/middleware/secure-headers/secure-headers.ts",
+     "src/hono.test.ts",
+     ".github/workflows/autofix.yml",
+     "src/middleware/method-not-allowed/index.ts",
+     "benchmarks/fetch/summarize.mts",
+     ".github/pull_request_template.md",
+     "package.json",
+     "src/middleware/trailing-slash/index.test.ts"
+    ],
+    "lexical+graph": [
+     "src/middleware/method-override/index.test.ts",
+     "src/middleware/method-override/index.ts",
+     "src/middleware/secure-headers/secure-headers.ts",
+     "src/hono.test.ts",
+     ".github/workflows/autofix.yml",
+     "src/request.ts",
+     "src/middleware/method-not-allowed/index.ts",
+     "src/middleware/secure-headers/index.ts",
+     "benchmarks/fetch/summarize.mts",
+     "src/middleware/method-not-allowed/index.test.ts"
+    ],
+    "hybrid": [
+     "src/middleware/secure-headers/secure-headers.ts",
+     "src/middleware/method-override/index.test.ts",
+     "src/middleware/method-override/index.ts",
+     "src/middleware/cors/index.test.ts",
+     "src/middleware/method-not-allowed/index.test.ts",
+     "src/middleware/method-not-allowed/index.ts",
+     ".github/workflows/autofix.yml",
+     "docs/MIGRATION.md",
+     "src/context.test.ts",
+     "src/middleware/secure-headers/index.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/middleware/secure-headers/secure-headers.ts",
+     "src/middleware/method-override/index.test.ts",
+     "src/middleware/secure-headers/index.ts",
+     "src/middleware/method-override/index.ts",
+     "src/middleware/secure-headers/index.test.ts",
+     "src/middleware/method-not-allowed/index.test.ts",
+     "src/middleware/cors/index.test.ts",
+     "src/middleware/secure-headers/permissions-policy.ts",
+     "src/middleware/method-not-allowed/index.ts",
+     "src/middleware/cors/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "990fd654bd",
+   "title": "990fd654bd",
+   "commit": "990fd654bdb09d7b5928a9102bf67f7facebdbe8",
+   "parent": "f740898a125172f74040fcbd6d75f3f5d1ea624e",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/utils/cookie.test.ts",
+    "src/utils/cookie.ts"
+   ],
+   "top": {
+    "vector": [
+     "docs/MIGRATION.md",
+     "src/utils/cookie.test.ts",
+     "src/utils/cookie.ts",
+     "src/helper/cookie/index.test.ts",
+     "src/middleware/language/language.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/helper/cookie/index.ts",
+     "src/utils/basic-auth.ts",
+     ".github/workflows/no-response.yml"
+    ],
+    "vector+graph": [
+     "docs/MIGRATION.md",
+     "src/utils/cookie.test.ts",
+     "src/utils/cookie.ts",
+     "src/helper/cookie/index.test.ts",
+     "src/helper/cookie/index.ts",
+     "src/middleware/language/language.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/encode.ts"
+    ],
+    "lexical": [
+     "src/utils/cookie.ts",
+     "src/utils/cookie.test.ts",
+     "docs/MIGRATION.md",
+     "src/helper/cookie/index.test.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/headers.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/jwt/index.test.ts"
+    ],
+    "lexical+graph": [
+     "src/utils/cookie.ts",
+     "src/utils/cookie.test.ts",
+     "src/helper/cookie/index.ts",
+     "docs/MIGRATION.md",
+     "src/helper/cookie/index.test.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/url.ts",
+     "src/utils/jwt/jwt.ts"
+    ],
+    "hybrid": [
+     "docs/MIGRATION.md",
+     "src/utils/cookie.ts",
+     "src/utils/cookie.test.ts",
+     "src/helper/cookie/index.test.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/middleware/language/language.ts",
+     "src/helper/cookie/index.ts",
+     "src/utils/jwt/jwt.ts"
+    ],
+    "hybrid+graph": [
+     "docs/MIGRATION.md",
+     "src/utils/cookie.ts",
+     "src/utils/cookie.test.ts",
+     "src/helper/cookie/index.ts",
+     "src/helper/cookie/index.test.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/utils/jwt/jwt.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "41f41e45da",
+   "title": "41f41e45da",
+   "commit": "41f41e45da70d4557a3f1097f1b31f2c2ee17ec8",
+   "parent": "05f8894e83777af6346356f73aa6c06d9c2e8859",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/jsx/dom/render.ts"
+   ],
+   "top": {
+    "vector": [
+     "perf-measures/.octocov.consolidated.perf-measures.yml",
+     "perf-measures/.octocov.consolidated.perf-measures.main.yml",
+     "perf-measures/type-check/client.ts",
+     "perf-measures/type-check/tsconfig.build.json",
+     "perf-measures/type-check/scripts/generate-app.ts",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "perf-measures/type-check/scripts/tsconfig.json",
+     "docs/MIGRATION.md",
+     "perf-measures/type-check/.gitignore",
+     "perf-measures/type-check/scripts/process-results.ts"
+    ],
+    "vector+graph": [
+     "perf-measures/.octocov.consolidated.perf-measures.yml",
+     "perf-measures/.octocov.consolidated.perf-measures.main.yml",
+     "perf-measures/type-check/client.ts",
+     "perf-measures/type-check/tsconfig.build.json",
+     "perf-measures/type-check/scripts/generate-app.ts",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "perf-measures/type-check/scripts/tsconfig.json",
+     "docs/MIGRATION.md",
+     "perf-measures/type-check/.gitignore",
+     "perf-measures/type-check/scripts/process-results.ts"
+    ],
+    "lexical": [
+     "src/jsx/dom/render.ts",
+     "src/router/trie-router/node.ts",
+     "src/jsx/dom/index.test.tsx",
+     "adapters/ant/src/websocket.ts",
+     "src/router/common.case.test.ts",
+     "src/utils/url.ts",
+     "src/middleware/secure-headers/secure-headers.ts",
+     "src/middleware/combine/index.ts",
+     "src/middleware/etag/digest.ts",
+     ".github/actions/perf-measures/action.yml"
+    ],
+    "lexical+graph": [
+     "src/jsx/dom/render.ts",
+     "src/router/trie-router/node.ts",
+     "src/jsx/dom/index.test.tsx",
+     "adapters/ant/src/websocket.ts",
+     "src/utils/url.ts",
+     "src/router/common.case.test.ts",
+     "src/router/trie-router/node.test.ts",
+     "src/jsx/base.ts",
+     "src/middleware/secure-headers/secure-headers.ts",
+     "src/router/trie-router/router.ts"
+    ],
+    "hybrid": [
+     "perf-measures/.octocov.consolidated.perf-measures.yml",
+     "perf-measures/.octocov.consolidated.perf-measures.main.yml",
+     "docs/MIGRATION.md",
+     ".github/actions/perf-measures/action.yml",
+     "src/jsx/dom/render.ts",
+     "perf-measures/type-check/scripts/process-results.ts",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "src/jsx/dom/index.test.tsx",
+     "perf-measures/type-check/tsconfig.build.json",
+     "perf-measures/type-check/scripts/generate-app.ts"
+    ],
+    "hybrid+graph": [
+     "perf-measures/.octocov.consolidated.perf-measures.yml",
+     "perf-measures/.octocov.consolidated.perf-measures.main.yml",
+     "docs/MIGRATION.md",
+     ".github/actions/perf-measures/action.yml",
+     "src/jsx/dom/render.ts",
+     "perf-measures/type-check/scripts/process-results.ts",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "src/jsx/dom/index.test.tsx",
+     "perf-measures/type-check/tsconfig.build.json",
+     "perf-measures/type-check/scripts/generate-app.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "05f8894e83",
+   "title": "05f8894e83",
+   "commit": "05f8894e83777af6346356f73aa6c06d9c2e8859",
+   "parent": "d21b2d8711dc2f88e45d86bf0fdbc0d910288965",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/jsx/components.test.tsx"
+   ],
+   "top": {
+    "vector": [
+     "docs/MIGRATION.md",
+     "src/validator/validator.test.ts",
+     "src/hono-base.ts",
+     "src/hono.test.ts",
+     "src/middleware/body-limit/index.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "src/helper/streaming/stream.test.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/components.ts",
+     "src/helper/streaming/sse.test.tsx"
+    ],
+    "vector+graph": [
+     "docs/MIGRATION.md",
+     "src/validator/validator.test.ts",
+     "src/hono-base.ts",
+     "src/hono.test.ts",
+     "src/middleware/body-limit/index.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "src/helper/streaming/stream.test.ts",
+     "src/types.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/components.ts"
+    ],
+    "lexical": [
+     "src/jsx/dom/components.ts",
+     "src/jsx/components.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/index.test.tsx",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/server.test.tsx",
+     "src/jsx/dom/server.ts",
+     "src/jsx/dom/components.test.tsx"
+    ],
+    "lexical+graph": [
+     "src/jsx/dom/components.ts",
+     "src/jsx/components.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/index.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/server.test.tsx"
+    ],
+    "hybrid": [
+     "src/jsx/dom/components.ts",
+     "src/jsx/components.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/hono.test.ts",
+     "src/jsx/index.test.tsx",
+     "src/helper/streaming/stream.test.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "src/hono-base.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/jsx/components.test.tsx"
+    ],
+    "hybrid+graph": [
+     "src/jsx/dom/components.ts",
+     "src/jsx/components.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/hono.test.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/components.test.tsx",
+     "src/helper/streaming/stream.test.ts",
+     "src/helper/streaming/sse.test.tsx"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "ba95de9782",
+   "title": "ba95de9782",
+   "commit": "ba95de9782082d682ae88a52ab1b911ff2d8a7e8",
+   "parent": "c52252a2c96cda4c356b3efb3c53f777cf1dbe1b",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/helper/proxy/index.test.ts",
+    "src/helper/proxy/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/client/client.test.ts",
+     "src/helper/proxy/index.ts",
+     "src/middleware/etag/index.test.ts",
+     "adapters/deno/src/websocket.test.ts",
+     "src/middleware/cors/index.test.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/request.test.ts",
+     "adapters/cloudflare-workers/src/serve-static.test.ts",
+     "src/helper/proxy/index.test.ts",
+     "benchmarks/fetch/bench.mts"
+    ],
+    "vector+graph": [
+     "src/client/client.test.ts",
+     "src/helper/proxy/index.ts",
+     "src/middleware/etag/index.test.ts",
+     "adapters/deno/src/websocket.test.ts",
+     "src/middleware/cors/index.test.ts",
+     "src/utils/headers.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/request.test.ts",
+     "adapters/cloudflare-workers/src/serve-static.test.ts"
+    ],
+    "lexical": [
+     "src/helper/proxy/index.test.ts",
+     "src/jsx/index.test.tsx",
+     "src/helper/proxy/index.ts",
+     "src/request.test.ts",
+     "src/jsx/jsx-runtime.test.tsx",
+     "docs/MIGRATION.md",
+     "adapters/cloudflare-workers/src/conninfo.test.ts",
+     "src/hono.test.ts",
+     "adapters/aws-lambda/src/conninfo.ts",
+     "src/router/common.case.test.ts"
+    ],
+    "lexical+graph": [
+     "src/helper/proxy/index.test.ts",
+     "src/helper/proxy/index.ts",
+     "src/jsx/index.test.tsx",
+     "src/request.test.ts",
+     "src/jsx/jsx-runtime.test.tsx",
+     "src/utils/headers.ts",
+     "docs/MIGRATION.md",
+     "adapters/cloudflare-workers/src/conninfo.test.ts",
+     "src/hono.test.ts",
+     "adapters/aws-lambda/src/conninfo.ts"
+    ],
+    "hybrid": [
+     "src/helper/proxy/index.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/request.test.ts",
+     "adapters/cloudflare-workers/src/conninfo.test.ts",
+     "src/client/client.test.ts",
+     "src/context.test.ts",
+     "src/middleware/cache/index.test.ts",
+     "src/middleware/cors/index.test.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/hono.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/helper/proxy/index.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/utils/headers.ts",
+     "src/request.test.ts",
+     "adapters/cloudflare-workers/src/conninfo.test.ts",
+     "src/client/client.test.ts",
+     "src/context.test.ts",
+     "src/middleware/cache/index.test.ts",
+     "src/http-exception.ts",
+     "src/middleware/cors/index.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "c52252a2c9",
+   "title": "c52252a2c9",
+   "commit": "c52252a2c96cda4c356b3efb3c53f777cf1dbe1b",
+   "parent": "2b07503c885c7741014fce6a5f7de91edae417ca",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "build/declaration-emit.test.ts",
+    "build/dts-plugins.ts",
+    "src/middleware/jwk/index.ts",
+    "src/middleware/jwt/index.ts",
+    "src/middleware/language/index.ts",
+    "src/middleware/request-id/index.ts",
+    "src/middleware/secure-headers/index.ts",
+    "src/middleware/timing/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "build/fixtures/module-augmentation/index.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "build/dts-plugins.ts",
+     "docs/MIGRATION.md",
+     ".vscode/settings.json",
+     "docs/MAINTAINING.md",
+     "src/helper/handler/compose-handlers.ts",
+     "src/middleware/serve-static/index.ts",
+     "src/helper/dev/index.test.ts",
+     "runtime-tests/deno/.vscode/settings.json"
+    ],
+    "vector+graph": [
+     "build/fixtures/module-augmentation/index.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "build/dts-plugins.ts",
+     "docs/MIGRATION.md",
+     ".vscode/settings.json",
+     "docs/MAINTAINING.md",
+     "src/middleware/language/index.ts",
+     "src/middleware/request-id/index.ts",
+     "src/middleware/secure-headers/index.ts",
+     "src/middleware/timing/index.ts"
+    ],
+    "lexical": [
+     "build/fixtures/module-augmentation/index.ts",
+     "build/dts-plugins.ts",
+     "build/declaration-emit.test.ts",
+     "vite.config.ts",
+     "src/middleware/jwk/index.ts",
+     "src/middleware/request-id/index.ts",
+     "src/jsx/utils.test.ts",
+     "build/fixtures/module-augmentation/tsconfig.json",
+     "src/middleware/jwt/index.ts",
+     "src/middleware/timing/index.ts"
+    ],
+    "lexical+graph": [
+     "build/fixtures/module-augmentation/index.ts",
+     "build/dts-plugins.ts",
+     "vite.config.ts",
+     "build/declaration-emit.test.ts",
+     "src/middleware/request-id/index.ts",
+     "src/middleware/timing/index.ts",
+     "src/middleware/secure-headers/index.ts",
+     "src/middleware/language/index.ts",
+     "src/middleware/request-id/request-id.ts",
+     "src/middleware/jwk/index.ts"
+    ],
+    "hybrid": [
+     "build/fixtures/module-augmentation/index.ts",
+     "build/dts-plugins.ts",
+     "build/fixtures/module-augmentation/tsconfig.json",
+     ".vscode/settings.json",
+     "docs/MIGRATION.md",
+     "build/declaration-emit.test.ts",
+     "vite.config.ts",
+     ".github/workflows/perf.yml",
+     "src/helper/handler/define-middleware.ts",
+     "build/fixtures/jwk-augmentation/tsconfig.json"
+    ],
+    "hybrid+graph": [
+     "build/fixtures/module-augmentation/index.ts",
+     "build/dts-plugins.ts",
+     "build/fixtures/module-augmentation/tsconfig.json",
+     ".vscode/settings.json",
+     "vite.config.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/request-id/index.ts",
+     "src/middleware/timing/index.ts",
+     "src/middleware/secure-headers/index.ts",
+     "src/middleware/language/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.125,
+    "vector+graph": 0.625,
+    "lexical": 0.75,
+    "lexical+graph": 0.875,
+    "hybrid": 0.25,
+    "hybrid+graph": 0.625
+   }
+  },
+  {
+   "id": "2b07503c88",
+   "title": "2b07503c88",
+   "commit": "2b07503c885c7741014fce6a5f7de91edae417ca",
+   "parent": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/jsx/dom/index.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/signal/index.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/hooks/index.ts",
+     "src/helper/dev/index.test.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "src/helper/ssg/ssg.test.tsx",
+     "docs/MAINTAINING.md"
+    ],
+    "vector+graph": [
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/signal/index.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/index.ts",
+     "src/jsx/base.ts",
+     "src/helper/dev/index.test.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml"
+    ],
+    "lexical": [
+     "src/jsx/intrinsic-elements.ts",
+     ".github/pull_request_template.md",
+     "src/jsx/types.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "benchmarks/fetch/summarize.mts",
+     "benchmarks/jsx-dom/benchmark.ts",
+     "src/jsx/utils.test.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/intrinsic-elements.ts",
+     ".github/pull_request_template.md",
+     "src/jsx/types.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/utils/mime.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/index.ts",
+     "src/jsx/base.ts"
+    ],
+    "hybrid": [
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/hooks/index.ts",
+     ".github/pull_request_template.md",
+     "src/jsx/signal/index.ts",
+     "src/jsx/types.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/signal/index.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/utils.test.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/jsx-runtime.ts",
+     "src/jsx/dom/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "1ed37d254f",
+   "title": "1ed37d254f",
+   "commit": "1ed37d254f61f8023ff49efd54b6a53cd2db615b",
+   "parent": "0c906aa1e4c7de9a72f77181f7b7ddbe66ed8fe9",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "adapters/deno/src/ssg.ts"
+   ],
+   "top": {
+    "vector": [
+     "adapters/deno/README.md",
+     "adapters/netlify/README.md",
+     "adapters/deno/src/ssg.ts",
+     "src/hono-base.ts",
+     "adapters/deno/test/ssg.test.ts",
+     "adapters/deno/test/deno.json",
+     "adapters/deno/src/deno.d.ts",
+     "README.md",
+     "adapters/deno/src/index.ts",
+     "adapters/deno/test/serve-static.test.ts"
+    ],
+    "vector+graph": [
+     "adapters/deno/README.md",
+     "adapters/netlify/README.md",
+     "adapters/deno/src/ssg.ts",
+     "adapters/deno/test/ssg.test.ts",
+     "src/hono-base.ts",
+     "adapters/deno/src/index.ts",
+     "adapters/deno/test/deno.json",
+     "adapters/deno/test/serve-static.test.ts",
+     "adapters/deno/src/deno.d.ts",
+     "README.md"
+    ],
+    "lexical": [
+     "adapters/deno/src/ssg.ts",
+     "adapters/deno/src/index.ts",
+     "adapters/ant/src/ssg.ts",
+     "adapters/bun/src/ssg.ts",
+     "package.json",
+     "src/helper/ssg/ssg.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "adapters/deno/src/deno.d.ts",
+     ".vscode/settings.json",
+     "adapters/ant/src/index.ts"
+    ],
+    "lexical+graph": [
+     "adapters/deno/src/ssg.ts",
+     "adapters/deno/src/index.ts",
+     "src/helper/ssg/index.ts",
+     "src/helper/ssg/ssg.ts",
+     "adapters/ant/src/ssg.ts",
+     "adapters/deno/test/ssg.test.ts",
+     "adapters/bun/src/ssg.ts",
+     "package.json",
+     "adapters/ant/src/index.ts",
+     "src/helper/ssg/ssg.test.tsx"
+    ],
+    "hybrid": [
+     "adapters/deno/src/ssg.ts",
+     "adapters/deno/src/index.ts",
+     "adapters/deno/src/deno.d.ts",
+     "adapters/deno/test/ssg.test.ts",
+     "docs/MIGRATION.md",
+     "docs/MAINTAINING.md",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "build/dts-plugins.ts",
+     "adapters/deno/README.md"
+    ],
+    "hybrid+graph": [
+     "adapters/deno/src/ssg.ts",
+     "adapters/deno/src/index.ts",
+     "adapters/deno/test/ssg.test.ts",
+     "adapters/deno/src/deno.d.ts",
+     "src/helper/ssg/index.ts",
+     "src/helper/ssg/ssg.ts",
+     "docs/MIGRATION.md",
+     "adapters/deno/test/serve-static.test.ts",
+     "docs/MAINTAINING.md",
+     "adapters/deno/src/serve-static.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "958f00c0e3",
+   "title": "958f00c0e3",
+   "commit": "958f00c0e328142117b438905275e9d4e23b0892",
+   "parent": "e15d4f63d2335a62be249f9e5c315047ff5ac5dc",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "adapters/ant/src/ssg.ts",
+    "adapters/bun/src/ssg.ts",
+    "adapters/deno/src/deno.d.ts",
+    "adapters/deno/src/ssg.ts",
+    "src/helper/ssg/ssg.test.tsx",
+    "src/helper/ssg/ssg.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/helper/ssg/utils.ts",
+     "src/jsx/signal/index.ts",
+     "src/jsx/hooks/index.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     ".github/workflows/no-response.yml",
+     "src/context.ts",
+     "src/jsx/intrinsic-element/common.ts",
+     ".editorconfig",
+     "src/jsx/dom/render.ts",
+     "src/jsx/dom/hooks/index.ts"
+    ],
+    "vector+graph": [
+     "src/helper/ssg/utils.ts",
+     "src/jsx/signal/index.ts",
+     "src/jsx/hooks/index.ts",
+     "src/helper/ssg/utils.test.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/helper/ssg/ssg.ts",
+     ".github/workflows/no-response.yml",
+     "src/utils/handler.ts",
+     "src/context.ts",
+     "src/jsx/intrinsic-element/common.ts"
+    ],
+    "lexical": [
+     "src/helper/ssg/ssg.test.tsx",
+     "build/declaration-emit.test.ts",
+     "src/jsx/signal/index.ts",
+     ".github/workflows/release.yml",
+     ".gitignore",
+     "src/helper/ssg/utils.ts",
+     "src/helper/ssg/ssg.ts",
+     "benchmarks/http-server/benchmark.ts",
+     "src/utils/color.test.ts",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts"
+    ],
+    "lexical+graph": [
+     "src/helper/ssg/ssg.test.tsx",
+     "build/declaration-emit.test.ts",
+     "src/jsx/signal/index.ts",
+     "src/helper/ssg/ssg.ts",
+     ".github/workflows/release.yml",
+     "src/helper/ssg/utils.ts",
+     ".gitignore",
+     "src/helper/ssg/middleware.ts",
+     "benchmarks/http-server/benchmark.ts",
+     "src/middleware/powered-by/index.ts"
+    ],
+    "hybrid": [
+     "src/helper/ssg/ssg.test.tsx",
+     "src/jsx/signal/index.ts",
+     "src/helper/ssg/utils.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/helper/ssg/ssg.ts",
+     "src/jsx/context.ts",
+     "src/utils/stream.ts",
+     "src/client/types.ts",
+     "src/jsx/base.ts",
+     "src/jsx/intrinsic-elements.ts"
+    ],
+    "hybrid+graph": [
+     "src/helper/ssg/ssg.test.tsx",
+     "src/jsx/signal/index.ts",
+     "src/helper/ssg/utils.ts",
+     "src/helper/ssg/ssg.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/helper/ssg/utils.test.ts",
+     "src/jsx/context.ts",
+     "src/helper/ssg/middleware.ts",
+     "src/jsx/base.ts",
+     "src/utils/stream.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.16666666666666666,
+    "vector+graph": 0.3333333333333333,
+    "lexical": 0.3333333333333333,
+    "lexical+graph": 0.3333333333333333,
+    "hybrid": 0.3333333333333333,
+    "hybrid+graph": 0.3333333333333333
+   }
+  },
+  {
+   "id": "e15d4f63d2",
+   "title": "e15d4f63d2",
+   "commit": "e15d4f63d2335a62be249f9e5c315047ff5ac5dc",
+   "parent": "f6e5ce1473781ffa1fa245c78c4767a78988515c",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/middleware/serve-static/index.test.ts",
+    "src/middleware/serve-static/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/request.ts",
+     "src/context.ts",
+     "src/helper/ssg/utils.ts",
+     "src/utils/mount.ts",
+     "src/utils/mount.test.ts",
+     "src/utils/url.test.ts",
+     "src/hono.test.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/middleware/mount/index.test.ts",
+     "src/router/utils.ts"
+    ],
+    "vector+graph": [
+     "src/request.ts",
+     "src/context.ts",
+     "src/utils/url.ts",
+     "src/utils/mount.ts",
+     "src/helper/ssg/utils.ts",
+     "src/types.ts",
+     "src/utils/headers.ts",
+     "src/utils/mount.test.ts",
+     "src/middleware/mount/index.ts",
+     "src/hono.test.ts"
+    ],
+    "lexical": [
+     "src/middleware/serve-static/index.test.ts",
+     "src/middleware/serve-static/index.ts",
+     "adapters/cloudflare-workers/src/serve-static.test.ts",
+     "adapters/ant/test/serve-static.test.ts",
+     "package.json",
+     ".github/pull_request_template.md",
+     ".github/workflows/autofix.yml",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "adapters/bun/test/index.test.ts",
+     "src/middleware/mount/index.ts"
+    ],
+    "lexical+graph": [
+     "src/middleware/serve-static/index.test.ts",
+     "src/middleware/serve-static/index.ts",
+     "adapters/cloudflare-workers/src/serve-static.test.ts",
+     "adapters/ant/test/serve-static.test.ts",
+     "package.json",
+     ".github/pull_request_template.md",
+     "src/types.ts",
+     "adapters/cloudflare-workers/src/serve-static.ts",
+     ".github/workflows/autofix.yml",
+     "adapters/ant/src/serve-static.ts"
+    ],
+    "hybrid": [
+     "src/middleware/serve-static/index.ts",
+     "src/utils/mount.test.ts",
+     "src/utils/mount.ts",
+     "src/middleware/mount/index.test.ts",
+     "src/router/utils.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/middleware/mount/index.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/hono.test.ts",
+     ".github/pull_request_template.md"
+    ],
+    "hybrid+graph": [
+     "src/middleware/serve-static/index.ts",
+     "src/utils/mount.test.ts",
+     "src/utils/mount.ts",
+     "src/middleware/mount/index.ts",
+     "src/utils/url.ts",
+     "src/middleware/mount/index.test.ts",
+     "src/middleware/serve-static/index.test.ts",
+     "src/router/utils.ts",
+     "src/context.ts",
+     "adapters/aws-lambda/src/handler.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "60b63c794e",
+   "title": "60b63c794e",
+   "commit": "60b63c794efef0f87824e4d8d00480df3010b01d",
+   "parent": "499d795013ff1c10fdd033d1a1c09a0b13796686",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "adapters/aws-lambda/src/handler.ts",
+    "adapters/aws-lambda/test/stream-backpressure.test.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/helper/streaming/sse.test.tsx",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/middleware/body-limit/index.test.ts",
+     "src/client/utils.test.ts",
+     "src/context.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/jsx/dom/render.ts",
+     "src/helper/ssg/ssg.ts",
+     "src/utils/stream.test.ts",
+     "src/middleware/etag/index.test.ts"
+    ],
+    "vector+graph": [
+     "src/helper/streaming/sse.test.tsx",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/middleware/body-limit/index.test.ts",
+     "src/client/utils.test.ts",
+     "src/context.ts",
+     "src/middleware/pretty-json/index.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/jsx/dom/render.ts",
+     "src/helper/ssg/ssg.ts",
+     "src/helper/streaming/sse.ts"
+    ],
+    "lexical": [
+     "adapters/aws-lambda/test/stream-backpressure.test.ts",
+     "src/context.test.ts",
+     ".github/workflows/autofix.yml",
+     "src/middleware/cache/index.ts",
+     "benchmarks/http-server/benchmark.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/utils/stream.ts",
+     "src/middleware/pretty-json/index.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/helper/streaming/stream.ts"
+    ],
+    "lexical+graph": [
+     "adapters/aws-lambda/test/stream-backpressure.test.ts",
+     "src/context.test.ts",
+     ".github/workflows/autofix.yml",
+     "src/middleware/cache/index.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "benchmarks/http-server/benchmark.ts",
+     "src/middleware/pretty-json/index.ts",
+     "src/utils/stream.ts",
+     "src/context.ts",
+     "adapters/aws-lambda/src/handler.ts"
+    ],
+    "hybrid": [
+     "src/middleware/pretty-json/index.test.ts",
+     "src/context.test.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/utils/stream.ts",
+     "src/client/utils.test.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/context.ts",
+     "src/helper/streaming/stream.test.ts",
+     "src/jsx/dom/render.ts",
+     "src/middleware/body-limit/index.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/middleware/pretty-json/index.test.ts",
+     "src/context.test.ts",
+     "src/middleware/pretty-json/index.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/utils/stream.ts",
+     "src/context.ts",
+     "src/client/utils.test.ts",
+     "src/helper/streaming/sse.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/helper/streaming/stream.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "499d795013",
+   "title": "499d795013",
+   "commit": "499d795013ff1c10fdd033d1a1c09a0b13796686",
+   "parent": "292f7462a2e2e4469110469f2428227413eaafa5",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "adapters/aws-lambda/src/handler.test.ts",
+    "adapters/aws-lambda/src/handler.ts",
+    "adapters/lambda-edge/src/handler.test.ts",
+    "adapters/lambda-edge/src/handler.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/encode.ts",
+     "src/utils/encode.test.ts",
+     "src/utils/basic-auth.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/request.ts",
+     "docs/MIGRATION.md",
+     "src/utils/mime.ts",
+     "src/utils/cookie.ts",
+     "src/utils/jwt/utf8.ts",
+     ".editorconfig"
+    ],
+    "vector+graph": [
+     "src/utils/encode.ts",
+     "src/utils/encode.test.ts",
+     "src/utils/basic-auth.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/jwt/jws.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/request.ts",
+     "src/middleware/secure-headers/secure-headers.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/utils/basic-auth.test.ts"
+    ],
+    "lexical": [
+     "adapters/lambda-edge/src/handler.test.ts",
+     "adapters/aws-lambda/src/handler.test.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/encode.test.ts",
+     "src/utils/mime.ts",
+     "adapters/lambda-edge/test/index.test.ts",
+     "adapters/aws-lambda/test/index.test.ts",
+     "src/request.test.ts",
+     "src/utils/jwt/jwt.test.ts"
+    ],
+    "lexical+graph": [
+     "adapters/lambda-edge/src/handler.test.ts",
+     "adapters/aws-lambda/src/handler.test.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/encode.ts",
+     "src/middleware/body-limit/index.ts",
+     "src/utils/encode.test.ts",
+     "src/utils/mime.ts",
+     "adapters/lambda-edge/test/index.test.ts",
+     "adapters/aws-lambda/test/index.test.ts"
+    ],
+    "hybrid": [
+     "src/utils/encode.test.ts",
+     "src/utils/mime.ts",
+     "src/utils/encode.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/basic-auth.ts",
+     "src/request.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/utils/cookie.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/jwt/utf8.ts"
+    ],
+    "hybrid+graph": [
+     "src/utils/encode.test.ts",
+     "src/utils/encode.ts",
+     "src/utils/mime.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/basic-auth.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/utils/mime.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/request.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.25,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 0.25,
+    "hybrid+graph": 0.25
+   }
+  },
+  {
+   "id": "9ead0de624",
+   "title": "9ead0de624",
+   "commit": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+   "parent": "03358245b7398ee121e9262d4df60465358ff85c",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/hono.test.ts",
+    "src/router/common.case.test.ts",
+    "src/router/linear-router/router.ts",
+    "src/router/pattern-router/router.ts",
+    "src/router/reg-exp-router/prepared-router.test.ts",
+    "src/router/reg-exp-router/router.ts",
+    "src/router/smart-router/router.test.ts",
+    "src/router/trie-router/router.ts",
+    "src/router/utils.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/common.case.test.ts",
+     "src/router/utils.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/trie-router/router.test.ts",
+     "docs/MIGRATION.md",
+     "src/router/smart-router/router.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts"
+    ],
+    "vector+graph": [
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/router/common.case.test.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/router.ts",
+     "src/router/utils.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/trie-router/router.test.ts",
+     "src/router/reg-exp-router/router.ts"
+    ],
+    "lexical": [
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/smart-router/router.test.ts",
+     "docs/MIGRATION.md",
+     "src/router/linear-router/router.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/common.case.test.ts",
+     "src/router/trie-router/router.test.ts",
+     "src/router/smart-router/router.ts",
+     "benchmarks/routers/src/bench-includes-init.mts"
+    ],
+    "lexical+graph": [
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/common.case.test.ts",
+     "src/router/smart-router/router.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "docs/MIGRATION.md",
+     "src/router/linear-router/router.test.ts",
+     "src/router.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/pattern-router/router.ts"
+    ],
+    "hybrid": [
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/router/common.case.test.ts",
+     "src/router/smart-router/router.test.ts",
+     "docs/MIGRATION.md",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/trie-router/router.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/router/reg-exp-router/router.ts"
+    ],
+    "hybrid+graph": [
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/common.case.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/router/smart-router/router.test.ts",
+     "src/router.ts",
+     "src/router/pattern-router/router.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/router.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.3333333333333333,
+    "vector+graph": 0.3333333333333333,
+    "lexical": 0.3333333333333333,
+    "lexical+graph": 0.4444444444444444,
+    "hybrid": 0.4444444444444444,
+    "hybrid+graph": 0.5555555555555556
+   }
+  },
+  {
+   "id": "03358245b7",
+   "title": "03358245b7",
+   "commit": "03358245b7398ee121e9262d4df60465358ff85c",
+   "parent": "4768f6665e5f5d3ed9c6dfe6ed80760669305fcc",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/hono.test.ts",
+    "src/router/pattern-router/router.test.ts",
+    "src/router/pattern-router/router.ts",
+    "src/router/reg-exp-router/node.ts",
+    "src/router/reg-exp-router/router.test.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/router/reg-exp-router/router.test.ts",
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/router.ts",
+     "benchmarks/routers-deno/src/hono.mts",
+     "benchmarks/routers/src/hono.mts",
+     "src/hono.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/client/utils.test.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/middleware/language/index.test.ts"
+    ],
+    "vector+graph": [
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/node.ts",
+     "benchmarks/routers-deno/src/hono.mts",
+     "src/router/reg-exp-router/trie.ts",
+     "benchmarks/routers/src/hono.mts",
+     "src/router.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/router/reg-exp-router/index.ts"
+    ],
+    "lexical": [
+     "src/router/pattern-router/router.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     ".github/actions/perf-measures/action.yml",
+     "docs/MIGRATION.md",
+     "vite.config.ts",
+     "perf-measures/.octocov.consolidated.perf-measures.main.yml",
+     "README.md",
+     "benchmarks/routers/src/bench.mts",
+     "src/router/linear-router/router.test.ts"
+    ],
+    "lexical+graph": [
+     "src/router/pattern-router/router.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "src/router/pattern-router/router.ts",
+     ".github/actions/perf-measures/action.yml",
+     "docs/MIGRATION.md",
+     "src/router/common.case.test.ts",
+     "vite.config.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router.ts"
+    ],
+    "hybrid": [
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/reg-exp-router/router.ts",
+     "benchmarks/routers-deno/src/hono.mts",
+     "benchmarks/routers/src/hono.mts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/reg-exp-router/trie.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/utils/accept.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "docs/MIGRATION.md"
+    ],
+    "hybrid+graph": [
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/node.ts",
+     "benchmarks/routers-deno/src/hono.mts",
+     "src/router/reg-exp-router/trie.ts",
+     "benchmarks/routers/src/hono.mts",
+     "src/router.ts",
+     "src/router/reg-exp-router/index.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/router/pattern-router/router.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.6,
+    "vector+graph": 0.4,
+    "lexical": 0.4,
+    "lexical+graph": 0.6,
+    "hybrid": 0.6,
+    "hybrid+graph": 0.6
+   }
+  },
+  {
+   "id": "ee08979434",
+   "title": "ee08979434",
+   "commit": "ee089794347e66f4925db1419c1ee0844ffe33e0",
+   "parent": "528c479b63adac93f403633915be864ea9a80626",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/middleware/method-override/index.test.ts",
+    "src/middleware/method-override/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/validator/validator.ts",
+     "src/helper/accepts/accepts.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/compress/index.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "src/client/fetch-result-please.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/helper/css/common.case.test.tsx",
+     "adapters/aws-lambda/src/handler.ts"
+    ],
+    "vector+graph": [
+     "src/validator/validator.ts",
+     "src/helper/accepts/accepts.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/compress/index.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/helper/handler/define-handler.ts",
+     "src/validator/index.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "src/client/fetch-result-please.ts",
+     "src/middleware/etag/index.test.ts"
+    ],
+    "lexical": [
+     "src/helper/accepts/accepts.ts",
+     "src/utils/buffer.ts",
+     "src/validator/validator.ts",
+     "src/utils/body.ts",
+     "src/utils/jwt/jwt.ts",
+     "benchmarks/fetch/bench.mts",
+     "benchmarks/fetch/README.md",
+     "adapters/aws-lambda/src/handler.ts",
+     ".github/workflows/autofix.yml",
+     "src/validator/validator.test.ts"
+    ],
+    "lexical+graph": [
+     "src/helper/accepts/accepts.ts",
+     "src/utils/buffer.ts",
+     "src/validator/validator.ts",
+     "src/utils/body.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/buffer.test.ts",
+     "benchmarks/fetch/bench.mts",
+     "src/utils/crypto.ts",
+     "benchmarks/fetch/README.md"
+    ],
+    "hybrid": [
+     "src/helper/accepts/accepts.ts",
+     "src/validator/validator.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/utils/body.ts",
+     "src/utils/buffer.ts",
+     "benchmarks/fetch/README.md",
+     "benchmarks/fetch/bench.mts"
+    ],
+    "hybrid+graph": [
+     "src/helper/accepts/accepts.ts",
+     "src/validator/validator.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "src/utils/body.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/buffer.ts",
+     "src/utils/headers.ts",
+     "src/utils/accept.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "528c479b63",
+   "title": "528c479b63",
+   "commit": "528c479b63adac93f403633915be864ea9a80626",
+   "parent": "3df015d5a915268135baa95f744fa07c8a0ac2d7",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/client/utils.test.ts",
+    "src/client/utils.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/client/utils.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/hooks/index.ts",
+     "src/client/utils.test.ts",
+     "src/jsx/components.test.tsx",
+     "docs/MIGRATION.md",
+     "src/utils/url.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/middleware/mount/index.ts",
+     "src/jsx/dom/render.ts"
+    ],
+    "vector+graph": [
+     "src/client/utils.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/client/utils.test.ts",
+     "src/jsx/hooks/index.ts",
+     "src/client/fetch-result-please.ts",
+     "src/client/client.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/dom/render.ts",
+     "docs/MIGRATION.md",
+     "src/utils/url.ts"
+    ],
+    "lexical": [
+     "src/client/utils.test.ts",
+     "src/client/utils.ts",
+     "src/client/client.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/router/common.case.test.ts",
+     "src/helper/ssg/ssg.ts",
+     "src/middleware/cache/index.ts",
+     "src/jsx/utils.test.ts",
+     "adapters/aws-lambda/src/handler.test.ts",
+     "src/helper/css/index.ts"
+    ],
+    "lexical+graph": [
+     "src/client/utils.test.ts",
+     "src/client/utils.ts",
+     "src/client/client.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/helper/ssg/ssg.ts",
+     "src/router/common.case.test.ts",
+     "src/client/fetch-result-please.ts",
+     "src/client/types.ts",
+     "src/middleware/cache/index.ts",
+     "adapters/aws-lambda/src/handler.test.ts"
+    ],
+    "hybrid": [
+     "src/client/utils.ts",
+     "src/client/utils.test.ts",
+     "src/client/client.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/middleware/mount/index.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/utils/url.ts",
+     "src/middleware/method-override/index.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "docs/MIGRATION.md"
+    ],
+    "hybrid+graph": [
+     "src/client/utils.ts",
+     "src/client/utils.test.ts",
+     "src/client/client.ts",
+     "src/client/fetch-result-please.ts",
+     "src/client/types.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/middleware/mount/index.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/utils/url.ts",
+     "src/helper/ssg/ssg.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "3df015d5a9",
+   "title": "3df015d5a9",
+   "commit": "3df015d5a915268135baa95f744fa07c8a0ac2d7",
+   "parent": "408dd6b24538c3d4c58b25d8a1ce4347de6bc675",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/hono.test.ts",
+    "src/router/pattern-router/router.test.ts",
+    "src/router/pattern-router/router.ts",
+    "src/router/reg-exp-router/node.ts",
+    "src/router/reg-exp-router/router.test.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/node.ts",
+     "benchmarks/routers-deno/src/hono.mts",
+     "src/router/reg-exp-router/matcher.ts",
+     "benchmarks/routers/src/hono.mts",
+     "src/client/utils.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "docs/MIGRATION.md"
+    ],
+    "vector+graph": [
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/router/reg-exp-router/trie.ts",
+     "src/router/reg-exp-router/matcher.ts",
+     "benchmarks/routers-deno/src/hono.mts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/jsx/utils.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/reg-exp-router/index.ts"
+    ],
+    "lexical": [
+     "benchmarks/routers-deno/src/hono.mts",
+     "benchmarks/routers/src/hono.mts",
+     "src/router/reg-exp-router/router.test.ts",
+     "docs/MIGRATION.md",
+     "README.md",
+     "src/router/pattern-router/router.ts",
+     "benchmarks/routers-deno/src/bench.mts",
+     "benchmarks/routers/src/bench.mts",
+     "src/router/reg-exp-router/router.ts",
+     "src/hono.test.ts"
+    ],
+    "lexical+graph": [
+     "benchmarks/routers-deno/src/hono.mts",
+     "benchmarks/routers/src/hono.mts",
+     "src/router/reg-exp-router/router.test.ts",
+     "benchmarks/routers-deno/src/bench.mts",
+     "src/router/pattern-router/index.ts",
+     "docs/MIGRATION.md",
+     "src/router/pattern-router/router.ts",
+     "src/router/reg-exp-router/index.ts",
+     "benchmarks/routers/src/bench.mts",
+     "README.md"
+    ],
+    "hybrid": [
+     "benchmarks/routers-deno/src/hono.mts",
+     "benchmarks/routers/src/hono.mts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "docs/MIGRATION.md",
+     "src/router/reg-exp-router/node.ts",
+     "README.md",
+     "src/hono.test.ts",
+     ".github/pull_request_template.md",
+     "src/router/reg-exp-router/prepared-router.ts"
+    ],
+    "hybrid+graph": [
+     "benchmarks/routers-deno/src/hono.mts",
+     "benchmarks/routers/src/hono.mts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/reg-exp-router/index.ts",
+     "src/router/reg-exp-router/node.ts",
+     "benchmarks/routers-deno/src/bench.mts",
+     "docs/MIGRATION.md",
+     "src/router/reg-exp-router/trie.ts",
+     "src/router/pattern-router/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.4,
+    "vector+graph": 0.4,
+    "lexical": 0.6,
+    "lexical+graph": 0.4,
+    "hybrid": 0.6,
+    "hybrid+graph": 0.4
+   }
+  },
+  {
+   "id": "408dd6b245",
+   "title": "408dd6b245",
+   "commit": "408dd6b24538c3d4c58b25d8a1ce4347de6bc675",
+   "parent": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts",
+    "src/router/pattern-router/router.test.ts",
+    "src/router/pattern-router/router.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/router/linear-router/router.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/router.ts",
+     "src/router/pattern-router/router.ts",
+     "src/router/utils.test.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/utils.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/router/smart-router/router.ts"
+    ],
+    "vector+graph": [
+     "src/router/linear-router/router.ts",
+     "src/router.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/router/linear-router/index.ts",
+     "src/router/utils.ts",
+     "src/router/pattern-router/router.ts",
+     "src/router/utils.test.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/preset/quick.ts"
+    ],
+    "lexical": [
+     "src/router/linear-router/router.test.ts",
+     "src/router/linear-router/router.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/pattern-router/router.ts",
+     "docs/MIGRATION.md",
+     "README.md",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router.ts",
+     "src/router/smart-router/router.ts",
+     "src/router/utils.ts"
+    ],
+    "lexical+graph": [
+     "src/router/linear-router/router.test.ts",
+     "src/router/linear-router/router.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router.ts",
+     "src/router/pattern-router/router.ts",
+     "src/router/linear-router/index.ts",
+     "src/router/common.case.test.ts",
+     "src/router/utils.ts",
+     "docs/MIGRATION.md",
+     "README.md"
+    ],
+    "hybrid": [
+     "src/router/linear-router/router.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/pattern-router/router.ts",
+     "src/router.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/utils.ts",
+     "src/router/smart-router/router.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "docs/MIGRATION.md"
+    ],
+    "hybrid+graph": [
+     "src/router/linear-router/router.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/router.ts",
+     "src/router/linear-router/index.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/pattern-router/router.ts",
+     "src/router/utils.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/preset/quick.ts",
+     "src/router/common.case.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "e04b4f2fd7",
+   "title": "e04b4f2fd7",
+   "commit": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+   "parent": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/utils.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/jsx/dom/render.ts",
+     "build/fixtures/jsx-types/index.tsx",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/intrinsic-element/common.ts",
+     "src/jsx/dom/hooks/index.ts",
+     "src/utils/cookie.ts",
+     "src/router/reg-exp-router/prepared-router.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/utils.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/jsx/dom/render.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/jsx/utils.test.ts",
+     "build/fixtures/jsx-types/index.tsx",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/intrinsic-element/common.ts",
+     "src/jsx/base.ts",
+     "src/router/reg-exp-router/trie.ts"
+    ],
+    "lexical": [
+     "src/router/linear-router/router.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/router/common.case.test.ts",
+     "src/jsx/utils.ts",
+     "src/utils/filepath.test.ts",
+     "src/client/utils.test.ts",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "benchmarks/fetch/summarize.mts",
+     "src/validator/utils.ts",
+     "src/router/pattern-router/router.ts"
+    ],
+    "lexical+graph": [
+     "src/router/linear-router/router.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/router/common.case.test.ts",
+     "src/jsx/utils.ts",
+     "src/router/linear-router/router.ts",
+     "src/utils/filepath.test.ts",
+     "src/client/utils.test.ts",
+     "src/router.ts",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "benchmarks/fetch/summarize.mts"
+    ],
+    "hybrid": [
+     "src/jsx/utils.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/client/utils.test.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/jsx/dom/render.ts",
+     "build/fixtures/jsx-types/index.tsx",
+     "src/validator/validator.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/middleware/language/index.test.ts",
+     "src/router/reg-exp-router/router.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/utils.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/client/utils.test.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "build/fixtures/jsx-types/index.tsx",
+     "src/validator/validator.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "adapters/aws-lambda/src/types.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "397574c1a3",
+   "title": "397574c1a3",
+   "commit": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+   "parent": "26084dbd0522fbd3dcaba550b8f345254e504e74",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/matcher.ts",
+     "src/request/constants.ts",
+     "docs/MIGRATION.md",
+     "src/router/reg-exp-router/router.ts",
+     "src/utils/cookie.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/utils/basic-auth.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/matcher.ts",
+     "src/request/constants.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/jsx/utils.test.ts",
+     "docs/MIGRATION.md",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/utils/cookie.ts",
+     "src/router/reg-exp-router/trie.ts"
+    ],
+    "lexical": [
+     "src/router/common.case.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/middleware/request-id/index.test.ts",
+     "src/client/fetch-result-please.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "vite.config.ts",
+     "docs/MIGRATION.md",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/mount.ts",
+     "src/jsx/dom/render.ts"
+    ],
+    "lexical+graph": [
+     "src/router/common.case.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/middleware/request-id/index.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router.ts",
+     "src/client/fetch-result-please.ts",
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/trie-router/router.test.ts",
+     "vite.config.ts",
+     "docs/MIGRATION.md"
+    ],
+    "hybrid": [
+     "docs/MIGRATION.md",
+     "src/client/fetch-result-please.ts",
+     "src/jsx/utils.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/router/reg-exp-router/matcher.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/router/common.case.test.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/trie.ts",
+     "src/middleware/language/index.test.ts"
+    ],
+    "hybrid+graph": [
+     "docs/MIGRATION.md",
+     "src/client/fetch-result-please.ts",
+     "src/jsx/utils.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/router/reg-exp-router/matcher.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/trie.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/client/utils.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "26084dbd05",
+   "title": "26084dbd05",
+   "commit": "26084dbd0522fbd3dcaba550b8f345254e504e74",
+   "parent": "79bd2775db214be949e258783caed80ac1e11d06",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "build/declaration-emit.test.ts",
+    "build/dts-plugins.ts",
+    "vite.config.ts"
+   ],
+   "top": {
+    "vector": [
+     "benchmarks/fetch/ts-resolve.mjs",
+     "docs/MIGRATION.md",
+     "adapters/deno/tsconfig.json",
+     ".vscode/settings.json",
+     "adapters/deno/test/deno.json",
+     "adapters/deno/src/serve-static.ts",
+     "adapters/deno/src/index.ts",
+     "build/fixtures/declaration-emit/tsconfig.json",
+     "build/declaration-emit.test.ts",
+     "adapters/netlify/tsconfig.json"
+    ],
+    "vector+graph": [
+     "benchmarks/fetch/ts-resolve.mjs",
+     "benchmarks/fetch/bench.mts",
+     "docs/MIGRATION.md",
+     "adapters/deno/tsconfig.json",
+     ".vscode/settings.json",
+     "adapters/deno/src/serve-static.ts",
+     "adapters/deno/test/deno.json",
+     "adapters/deno/src/index.ts",
+     "build/fixtures/declaration-emit/tsconfig.json",
+     "build/declaration-emit.test.ts"
+    ],
+    "lexical": [
+     "build/fixtures/declaration-emit/tsconfig.json",
+     "build/declaration-emit.test.ts",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "benchmarks/fetch/tsconfig.json",
+     "package.json",
+     "build/dts-plugins.ts",
+     "build/fixtures/jsx-types/tsconfig.json",
+     "src/helper/ssg/ssg.test.tsx",
+     "docs/MIGRATION.md",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts"
+    ],
+    "lexical+graph": [
+     "build/fixtures/declaration-emit/tsconfig.json",
+     "build/declaration-emit.test.ts",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "benchmarks/fetch/tsconfig.json",
+     "package.json",
+     "benchmarks/fetch/bench.mts",
+     "build/dts-plugins.ts",
+     "build/fixtures/jsx-types/tsconfig.json",
+     "vite.config.ts",
+     "src/helper/ssg/ssg.test.tsx"
+    ],
+    "hybrid": [
+     "benchmarks/fetch/ts-resolve.mjs",
+     "build/fixtures/declaration-emit/tsconfig.json",
+     "build/declaration-emit.test.ts",
+     "docs/MIGRATION.md",
+     "adapters/deno/tsconfig.json",
+     ".vscode/settings.json",
+     "benchmarks/fetch/tsconfig.json",
+     "adapters/deno/src/deno.d.ts",
+     "adapters/netlify/tsconfig.json",
+     "adapters/deno/src/index.ts"
+    ],
+    "hybrid+graph": [
+     "benchmarks/fetch/ts-resolve.mjs",
+     "benchmarks/fetch/bench.mts",
+     "build/fixtures/declaration-emit/tsconfig.json",
+     "build/declaration-emit.test.ts",
+     "docs/MIGRATION.md",
+     "adapters/deno/tsconfig.json",
+     ".vscode/settings.json",
+     "benchmarks/fetch/tsconfig.json",
+     "adapters/deno/src/deno.d.ts",
+     "adapters/deno/src/ssg.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.3333333333333333,
+    "vector+graph": 0.3333333333333333,
+    "lexical": 0.6666666666666666,
+    "lexical+graph": 1.0,
+    "hybrid": 0.3333333333333333,
+    "hybrid+graph": 0.3333333333333333
+   }
+  },
+  {
+   "id": "79bd2775db",
+   "title": "79bd2775db",
+   "commit": "79bd2775db214be949e258783caed80ac1e11d06",
+   "parent": "1821a1c1624d177dd2fc1e371dec00af0e2ded48",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/middleware/language/index.test.ts",
+     "src/helper/css/common.ts",
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/matcher.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/client/utils.test.ts",
+     "src/router/linear-router/router.ts",
+     "docs/MIGRATION.md",
+     "adapters/aws-lambda/src/handler.ts"
+    ],
+    "vector+graph": [
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/middleware/language/index.test.ts",
+     "src/router/reg-exp-router/matcher.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/helper/css/common.ts",
+     "src/router/reg-exp-router/index.ts",
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router.ts",
+     "src/middleware/language/language.ts"
+    ],
+    "lexical": [
+     "src/router/common.case.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/client/fetch-result-please.ts",
+     "src/utils/url.test.ts",
+     "benchmarks/fetch/summarize.mts",
+     "src/middleware/request-id/index.test.ts",
+     "src/utils/mount.ts",
+     "docs/MIGRATION.md",
+     "src/router.ts"
+    ],
+    "lexical+graph": [
+     "src/router/common.case.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/client/fetch-result-please.ts",
+     "src/router.ts",
+     "src/utils/url.test.ts",
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "benchmarks/fetch/summarize.mts",
+     "src/router/trie-router/router.test.ts",
+     "src/middleware/request-id/index.test.ts"
+    ],
+    "hybrid": [
+     "adapters/aws-lambda/src/handler.ts",
+     "docs/MIGRATION.md",
+     "src/router/common.case.test.ts",
+     "src/client/utils.test.ts",
+     "src/client/fetch-result-please.ts",
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/router/reg-exp-router/prepared-router.test.ts"
+    ],
+    "hybrid+graph": [
+     "adapters/aws-lambda/src/handler.ts",
+     "docs/MIGRATION.md",
+     "src/router/common.case.test.ts",
+     "src/client/utils.test.ts",
+     "src/client/fetch-result-please.ts",
+     "src/jsx/utils.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/reg-exp-router/router.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "1821a1c162",
+   "title": "1821a1c162",
+   "commit": "1821a1c1624d177dd2fc1e371dec00af0e2ded48",
+   "parent": "ef4f663760e353fe3695bda08199e05bea5947c2",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/jsx/dom/index.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "top": {
+    "vector": [
+     "vite.config.ts",
+     "src/jsx/signal/index.ts",
+     "src/jsx/dom/hooks/index.ts",
+     ".github/workflows/perf.yml",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/client/fetch-result-please.ts",
+     "src/utils/html.ts",
+     "src/helper/cookie/index.ts",
+     "src/client/utils.ts",
+     "src/jsx/signal/index.test.tsx"
+    ],
+    "vector+graph": [
+     "vite.config.ts",
+     "src/jsx/signal/index.ts",
+     "src/jsx/dom/hooks/index.ts",
+     "jsr.json",
+     "package.json",
+     ".github/workflows/perf.yml",
+     "build/dts-plugins.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/client/fetch-result-please.ts",
+     "src/jsx/signal/index.test.tsx"
+    ],
+    "lexical": [
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/render.ts",
+     "benchmarks/fetch/compare.sh",
+     "vite.config.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/utils.test.ts",
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/base.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/dom/hooks/index.ts",
+     "benchmarks/fetch/compare.sh",
+     "src/jsx/dom/jsx-dev-runtime.ts",
+     "src/jsx/base.ts",
+     "vite.config.ts"
+    ],
+    "hybrid": [
+     "vite.config.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/signal/index.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/dom/render.ts",
+     ".github/workflows/perf.yml",
+     "src/jsx/hooks/index.ts",
+     "benchmarks/fetch/compare.sh"
+    ],
+    "hybrid+graph": [
+     "vite.config.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/hooks/index.ts",
+     "package.json",
+     "jsr.json",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/hooks/index.ts",
+     "build/dts-plugins.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "ef4f663760",
+   "title": "ef4f663760",
+   "commit": "ef4f663760e353fe3695bda08199e05bea5947c2",
+   "parent": "f2d18687692ee6300620f80f392f9eaea2c1ab29",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/router/linear-router/router.test.ts",
+    "src/router/linear-router/router.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/utils.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/jsx/intrinsic-element/common.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/jsx/signal/index.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/body.ts",
+     ".editorconfig",
+     "docs/MIGRATION.md"
+    ],
+    "vector+graph": [
+     "src/jsx/utils.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/router/reg-exp-router/node.ts",
+     "src/jsx/intrinsic-element/common.ts",
+     "src/jsx/utils.test.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/jsx/base.ts",
+     "src/jsx/signal/index.ts",
+     "src/router/reg-exp-router/trie.ts",
+     "adapters/aws-lambda/src/handler.ts"
+    ],
+    "lexical": [
+     "src/router/common.case.test.ts",
+     "docs/MIGRATION.md",
+     "src/router/linear-router/router.test.ts",
+     "src/router/utils.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router/utils.ts",
+     "src/router/linear-router/router.ts",
+     "src/middleware/mount/index.ts"
+    ],
+    "lexical+graph": [
+     "src/router/common.case.test.ts",
+     "docs/MIGRATION.md",
+     "src/router/linear-router/router.test.ts",
+     "src/router/reg-exp-router/prepared-router.test.ts",
+     "src/router/utils.test.ts",
+     "src/router/reg-exp-router/router.test.ts",
+     "src/router.ts",
+     "src/router/utils.ts",
+     "src/router/linear-router/router.ts",
+     "adapters/aws-lambda/src/handler.ts"
+    ],
+    "hybrid": [
+     "docs/MIGRATION.md",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/client/utils.test.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/middleware/language/language.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/jsx/utils.ts",
+     "src/router/utils.ts",
+     "src/router/linear-router/router.ts",
+     "src/router/reg-exp-router/router.test.ts"
+    ],
+    "hybrid+graph": [
+     "docs/MIGRATION.md",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/client/utils.test.ts",
+     "src/middleware/ip-restriction/index.ts",
+     "src/middleware/language/language.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/router/utils.ts",
+     "src/jsx/utils.ts",
+     "src/router/linear-router/router.ts",
+     "src/router/reg-exp-router/node.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "78e7667fc4",
+   "title": "78e7667fc4",
+   "commit": "78e7667fc4d10599b5bdcb513a9f8039fdb80be9",
+   "parent": "717dc17cb80bff270ddc557614fe3c3e1b916a1f",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/utils/types.test.ts",
+    "src/utils/types.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/types.ts",
+     "build/fixtures/json-parsed-exact/index.ts",
+     "src/context.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/middleware/pretty-json/index.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/client/fetch-result-please.ts",
+     "src/utils/types.test.ts",
+     "src/middleware/csrf/index.test.ts"
+    ],
+    "vector+graph": [
+     "src/utils/types.ts",
+     "build/fixtures/json-parsed-exact/index.ts",
+     "src/context.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/utils/types.test.ts",
+     "src/middleware/pretty-json/index.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/client/fetch-result-please.ts",
+     "src/middleware/csrf/index.test.ts"
+    ],
+    "lexical": [
+     "src/utils/types.ts",
+     "src/utils/types.test.ts",
+     "src/context.ts",
+     "build/fixtures/json-parsed-exact/index.ts",
+     "src/utils/body.test.ts",
+     "build/json-parsed-exact.test.ts",
+     "src/utils/mount.ts",
+     "build/fixtures/json-parsed-exact/tsconfig.json",
+     "src/utils/body.ts",
+     "src/utils/accept.test.ts"
+    ],
+    "lexical+graph": [
+     "src/utils/types.ts",
+     "src/utils/types.test.ts",
+     "src/context.ts",
+     "build/fixtures/json-parsed-exact/index.ts",
+     "src/utils/body.test.ts",
+     "build/json-parsed-exact.test.ts",
+     "src/utils/body.ts",
+     "src/utils/mount.ts",
+     "build/fixtures/json-parsed-exact/tsconfig.json",
+     "src/utils/accept.test.ts"
+    ],
+    "hybrid": [
+     "src/utils/types.ts",
+     "build/fixtures/json-parsed-exact/index.ts",
+     "src/context.ts",
+     "src/utils/types.test.ts",
+     "build/fixtures/json-parsed-exact/tsconfig.json",
+     "src/utils/cookie.ts",
+     "src/utils/body.test.ts",
+     "docs/MIGRATION.md",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/validator/validator.ts"
+    ],
+    "hybrid+graph": [
+     "src/utils/types.ts",
+     "build/fixtures/json-parsed-exact/index.ts",
+     "src/context.ts",
+     "src/utils/types.test.ts",
+     "build/fixtures/json-parsed-exact/tsconfig.json",
+     "src/utils/cookie.ts",
+     "src/utils/body.test.ts",
+     "docs/MIGRATION.md",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/validator/validator.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "346281e8e8",
+   "title": "346281e8e8",
+   "commit": "346281e8e8bb7bd8b91e39f43d3a3fc17ff045a1",
+   "parent": "dfcb727ab4a212a1a712e53dc50fb75cef18d4de",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "runtime-tests/bun/index.test.tsx",
+    "src/jsx/base.ts",
+    "src/jsx/signal/index.test.tsx",
+    "src/jsx/signal/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/signal/index.ts",
+     "src/jsx/signal/index.test.tsx",
+     ".github/workflows/perf.yml",
+     "adapters/service-worker/src/handler.test.ts",
+     "runtime-tests/deno/stream.test.ts",
+     "codecov.yml",
+     "vite.config.ts",
+     "src/jsx/constants.ts",
+     "src/jsx/dom/render.ts",
+     "src/middleware/etag/index.test.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/signal/index.ts",
+     "src/jsx/signal/index.test.tsx",
+     ".github/workflows/perf.yml",
+     "src/jsx/constants.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "runtime-tests/deno/stream.test.ts",
+     "codecov.yml",
+     "runtime-tests/deno-jsx/jsx.test.tsx",
+     "src/jsx/dom/render.ts",
+     "vite.config.ts"
+    ],
+    "lexical": [
+     "src/jsx/signal/index.ts",
+     "src/jsx/dom/render.ts",
+     "vite.config.ts",
+     "src/jsx/utils.test.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/constants.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/jsx-runtime.test.tsx",
+     ".github/pull_request_template.md",
+     "README.md"
+    ],
+    "lexical+graph": [
+     "src/jsx/signal/index.ts",
+     "src/jsx/dom/render.ts",
+     "vite.config.ts",
+     "src/jsx/constants.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/utils.test.ts",
+     "src/jsx/index.test.tsx",
+     "runtime-tests/deno-jsx/jsx.test.tsx",
+     "package.json",
+     "runtime-tests/bun/index.test.tsx"
+    ],
+    "hybrid": [
+     "src/jsx/signal/index.ts",
+     "src/jsx/signal/index.test.tsx",
+     "vite.config.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/constants.ts",
+     ".github/workflows/perf.yml",
+     "runtime-tests/deno/stream.test.ts",
+     "src/jsx/base.ts",
+     "src/client/utils.test.ts",
+     "src/jsx/jsx-runtime.test.tsx"
+    ],
+    "hybrid+graph": [
+     "src/jsx/signal/index.ts",
+     "src/jsx/signal/index.test.tsx",
+     "src/jsx/constants.ts",
+     "vite.config.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/base.ts",
+     ".github/workflows/perf.yml",
+     "runtime-tests/deno-jsx/jsx.test.tsx",
+     "runtime-tests/deno/stream.test.ts",
+     "package.json"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.75,
+    "hybrid": 0.75,
+    "hybrid+graph": 0.75
+   }
+  },
+  {
+   "id": "d867b9deb6",
+   "title": "d867b9deb6",
+   "commit": "d867b9deb6a75907e57651fe8d615a8789355ce5",
+   "parent": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/helper/streaming/sse.test.tsx",
+    "src/helper/streaming/sse.ts",
+    "src/helper/streaming/stream.test.ts",
+    "src/helper/streaming/stream.ts",
+    "src/helper/streaming/text.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/middleware/body-limit/index.ts",
+     "src/adapter/bun/websocket.test.ts",
+     "src/validator/validator.test.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "src/helper/accepts/accepts.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/hono-base.ts",
+     "src/utils/accept.ts",
+     "src/adapter/lambda-edge/handler.ts",
+     "adapters/cloudflare-workers/src/websocket.test.ts"
+    ],
+    "vector+graph": [
+     "src/middleware/body-limit/index.ts",
+     "src/adapter/bun/websocket.test.ts",
+     "src/validator/validator.test.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "src/helper/accepts/accepts.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/hono-base.ts",
+     "src/middleware/body-limit/index.test.ts",
+     "adapters/lambda-edge/src/handler.test.ts",
+     "src/utils/accept.ts"
+    ],
+    "lexical": [
+     "src/jsx/index.test.tsx",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/utils/html.ts",
+     "benchmarks/http-server/benchmark.ts",
+     "src/jsx/components.ts",
+     "src/hono.test.ts",
+     "src/jsx/dom/render.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/index.test.tsx",
+     "perf-measures/bundle-check/scripts/check-bundle-size.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/components.test.tsx",
+     "src/utils/html.ts",
+     "src/jsx/components.ts",
+     "src/jsx/base.ts",
+     "src/helper/html/index.ts",
+     "src/jsx/index.ts"
+    ],
+    "hybrid": [
+     "src/jsx/streaming.test.tsx",
+     "src/utils/html.ts",
+     "src/middleware/body-limit/index.ts",
+     "src/hono-base.ts",
+     "src/adapter/bun/websocket.test.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/hono.test.ts",
+     "src/adapter/lambda-edge/handler.ts",
+     "src/middleware/ip-restriction/index.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/streaming.test.tsx",
+     "src/utils/html.ts",
+     "src/middleware/body-limit/index.ts",
+     "src/hono-base.ts",
+     "src/adapter/bun/websocket.test.ts",
+     "src/jsx/streaming.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/hono.test.ts",
+     "src/helper/html/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "79f23af608",
+   "title": "79f23af608",
+   "commit": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+   "parent": "a4b4e9344f54afec23e9b653807485d4418e0731",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/helper/streaming/sse.test.tsx",
+    "src/helper/streaming/sse.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/utils.ts",
+     "src/utils/mount.test.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/helper/ssg/ssg.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/utils/stream.test.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/utils/accept.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/utils.ts",
+     "src/utils/mount.test.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts",
+     "src/helper/ssg/ssg.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/context-isolation.test.ts",
+     "src/utils/stream.test.ts",
+     "src/helper/accepts/accepts.test.ts"
+    ],
+    "lexical": [
+     "src/helper/streaming/sse.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/dom/components.ts",
+     "benchmarks/fetch/summarize.mts",
+     "src/validator/validator.ts",
+     "src/jsx/utils.ts",
+     ".github/workflows/autofix.yml"
+    ],
+    "lexical+graph": [
+     "src/helper/streaming/sse.ts",
+     "src/jsx/dom/render.ts",
+     "src/utils/stream.ts",
+     "src/jsx/utils.test.ts",
+     "src/helper/streaming/index.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/jsx/utils.ts",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/helper/streaming/utils.ts",
+     "src/jsx/dom/components.ts"
+    ],
+    "hybrid": [
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/helper/ssg/ssg.ts",
+     "src/utils/stream.test.ts",
+     "src/jsx/utils.test.ts",
+     "src/middleware/body-limit/index.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/helper/streaming/sse.test.tsx",
+     "src/jsx/utils.test.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/components.ts",
+     "src/helper/ssg/ssg.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "a4b4e9344f",
+   "title": "a4b4e9344f",
+   "commit": "a4b4e9344f54afec23e9b653807485d4418e0731",
+   "parent": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/jsx/base.ts",
+    "src/jsx/index.test.tsx"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/components.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/children.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "src/jsx/dom/components.ts",
+     "src/jsx/intrinsic-element/components.ts",
+     "adapters/cloudflare-workers/src/serve-static.test.ts",
+     "src/jsx/index.test.tsx"
+    ],
+    "vector+graph": [
+     "src/jsx/components.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/children.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/base.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/index.test.tsx",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml"
+    ],
+    "lexical": [
+     "src/jsx/streaming.ts",
+     "src/jsx/components.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "benchmarks/jsx-dom/benchmark.ts",
+     "src/helper/html/index.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/children.ts",
+     "src/jsx/components.test.tsx",
+     "src/utils/accept.test.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/streaming.ts",
+     "src/jsx/components.ts",
+     "src/jsx/dom/render.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/jsx/components.test.tsx",
+     "src/helper/html/index.ts",
+     "src/jsx/base.ts",
+     "benchmarks/jsx-dom/benchmark.ts",
+     "src/jsx/index.test.tsx"
+    ],
+    "hybrid": [
+     "src/jsx/components.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/children.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/children.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/components.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/children.ts",
+     "src/jsx/base.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/dom/components.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/children.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 1.0,
+    "lexical": 0.0,
+    "lexical+graph": 1.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "979ebdfd7a",
+   "title": "979ebdfd7a",
+   "commit": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+   "parent": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/utils/mime.test.ts",
+    "src/utils/mime.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/helper/ssg/ssg.ts",
+     "src/utils/mime.ts",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/intrinsic-element/common.ts",
+     "src/client/types.ts",
+     "build/dts-plugins.ts",
+     "src/jsx/dom/render.ts",
+     "src/client/fetch-result-please.ts",
+     "src/jsx/base.ts"
+    ],
+    "vector+graph": [
+     "src/helper/ssg/ssg.ts",
+     "src/utils/mime.ts",
+     "benchmarks/fetch/ts-resolve.mjs",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/intrinsic-element/common.ts",
+     "src/helper/ssg/utils.ts",
+     "src/client/types.ts",
+     "src/utils/mime.test.ts",
+     "benchmarks/fetch/bench.mts",
+     "src/jsx/intrinsic-elements.ts"
+    ],
+    "lexical": [
+     "src/jsx/utils.test.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/utils.ts",
+     "src/helper/css/common.ts",
+     "build/dts-plugins.ts",
+     ".github/workflows/autofix.yml",
+     "src/utils/mime.test.ts",
+     "src/middleware/timing/timing.ts",
+     "src/utils/mime.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/utils.test.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "src/jsx/utils.ts",
+     "src/jsx/index.test.tsx",
+     "src/utils/mime.ts",
+     "src/helper/css/common.ts",
+     "build/dts-plugins.ts",
+     "src/utils/mime.test.ts",
+     ".github/workflows/autofix.yml",
+     "src/jsx/base.ts"
+    ],
+    "hybrid": [
+     "src/helper/ssg/ssg.ts",
+     "src/utils/mime.ts",
+     "build/dts-plugins.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "src/utils/mime.test.ts",
+     "src/jsx/utils.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/base.ts",
+     "src/jsx/index.test.tsx",
+     "vite.config.ts"
+    ],
+    "hybrid+graph": [
+     "src/helper/ssg/ssg.ts",
+     "src/utils/mime.ts",
+     "build/dts-plugins.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "src/utils/mime.test.ts",
+     "src/helper/ssg/utils.ts",
+     "src/jsx/utils.ts",
+     "src/jsx/base.ts",
+     "vite.config.ts",
+     "src/jsx/dom/render.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "dd30c11ee0",
+   "title": "dd30c11ee0",
+   "commit": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+   "parent": "5704c751370ebbdbb7d34587db0696277982274e",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/middleware/basic-auth/index.test.ts",
+    "src/middleware/basic-auth/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/middleware/basic-auth/index.ts",
+     "src/hono.test.ts",
+     "vite.config.ts",
+     "src/utils/cookie.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/basic-auth.ts",
+     "src/utils/ipaddr.ts",
+     "src/jsx/intrinsic-element/common.ts",
+     "src/adapter/bun/websocket.test.ts"
+    ],
+    "vector+graph": [
+     "src/middleware/basic-auth/index.ts",
+     "src/hono.test.ts",
+     "vite.config.ts",
+     "src/utils/basic-auth.ts",
+     "src/utils/cookie.ts",
+     "src/middleware/basic-auth/index.test.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/buffer.ts",
+     "src/utils/ipaddr.ts"
+    ],
+    "lexical": [
+     "src/middleware/basic-auth/index.ts",
+     "src/middleware/basic-auth/index.test.ts",
+     "src/utils/basic-auth.test.ts",
+     "src/utils/basic-auth.ts",
+     "docs/MIGRATION.md",
+     "runtime-tests/fastly/index.test.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "adapters/lambda-edge/test/index.test.ts",
+     "runtime-tests/bun/index.test.tsx",
+     "runtime-tests/node/index.test.ts"
+    ],
+    "lexical+graph": [
+     "src/middleware/basic-auth/index.ts",
+     "src/middleware/basic-auth/index.test.ts",
+     "src/utils/basic-auth.ts",
+     "src/utils/basic-auth.test.ts",
+     "runtime-tests/fastly/index.test.ts",
+     "adapters/lambda-edge/test/index.test.ts",
+     "runtime-tests/deno/middleware.test.tsx",
+     "docs/MIGRATION.md",
+     "runtime-tests/bun/index.test.tsx",
+     "runtime-tests/node/index.test.ts"
+    ],
+    "hybrid": [
+     "src/middleware/basic-auth/index.ts",
+     "src/utils/basic-auth.ts",
+     "src/hono.test.ts",
+     "src/middleware/basic-auth/index.test.ts",
+     "src/utils/cookie.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/jsx/intrinsic-elements.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/ipaddr.ts",
+     "src/router/reg-exp-router/router.ts"
+    ],
+    "hybrid+graph": [
+     "src/middleware/basic-auth/index.ts",
+     "src/utils/basic-auth.ts",
+     "src/middleware/basic-auth/index.test.ts",
+     "src/hono.test.ts",
+     "src/utils/basic-auth.test.ts",
+     "src/utils/cookie.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "adapters/lambda-edge/test/index.test.ts",
+     "runtime-tests/deno/middleware.test.tsx",
+     "runtime-tests/fastly/index.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "5704c75137",
+   "title": "5704c75137",
+   "commit": "5704c751370ebbdbb7d34587db0696277982274e",
+   "parent": "9075031ea46533ae3b6e5b6c11f8333d67a7d6c2",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/utils/mount.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/mount.test.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "docs/MAINTAINING.md",
+     "src/helper/ssg/utils.ts",
+     "src/jsx/context.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "src/router/smart-router/router.ts",
+     "src/hono.test.ts",
+     "src/middleware/mount/index.test.ts",
+     "src/helper/dev/index.test.ts"
+    ],
+    "vector+graph": [
+     "src/utils/mount.test.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "docs/MAINTAINING.md",
+     "src/helper/ssg/utils.ts",
+     "src/middleware/mount/index.ts",
+     "src/jsx/context.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "src/helper/ssg/utils.test.ts",
+     "src/router/smart-router/router.ts",
+     "src/hono-base.ts"
+    ],
+    "lexical": [
+     "benchmarks/http-server/benchmark.ts",
+     "src/router/smart-router/router.ts",
+     "src/types.test.ts",
+     "src/validator/validator.ts",
+     "package.json",
+     "src/types.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/router.ts",
+     "src/helper/ssg/ssg.test.tsx"
+    ],
+    "lexical+graph": [
+     "benchmarks/http-server/benchmark.ts",
+     "src/router/smart-router/router.ts",
+     "src/types.test.ts",
+     "src/router.ts",
+     "src/validator/validator.ts",
+     "src/types.ts",
+     "package.json",
+     "src/router/smart-router/index.ts",
+     "src/router/reg-exp-router/router.ts",
+     "src/middleware/bearer-auth/index.test.ts"
+    ],
+    "hybrid": [
+     "src/router/smart-router/router.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/utils/mount.test.ts",
+     "src/types.ts",
+     "src/types.test.ts",
+     "src/helper/ssg/utils.ts",
+     "docs/MAINTAINING.md",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/helper/dev/index.test.ts",
+     "build/release-adapter.ts"
+    ],
+    "hybrid+graph": [
+     "src/router/smart-router/router.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "src/router.ts",
+     "src/router/smart-router/index.ts",
+     "src/utils/mount.test.ts",
+     "src/types.ts",
+     "src/types.test.ts",
+     "src/helper/ssg/utils.ts",
+     "src/router/smart-router/router.test.ts",
+     "src/hono.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "c59d3ddad4",
+   "title": "c59d3ddad4",
+   "commit": "c59d3ddad4dc07ac16e3fb796d511ee29be0c98b",
+   "parent": "7d3fc31045e95ed01b4aa02bd0514175436f5d02",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/utils/jwt/jwt.test.ts",
+    "src/utils/jwt/jwt.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/cookie.ts",
+     "src/utils/jwt/jws.ts",
+     "src/middleware/compress/index.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/helper/accepts/accepts.ts",
+     "src/utils/basic-auth.ts",
+     "src/utils/accept.ts",
+     "src/helper/accepts/accepts.test.ts"
+    ],
+    "vector+graph": [
+     "src/utils/cookie.ts",
+     "src/utils/jwt/jws.ts",
+     "src/middleware/compress/index.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/cookie.test.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/accept.ts",
+     "src/helper/accepts/accepts.ts",
+     "src/helper/cookie/index.ts"
+    ],
+    "lexical": [
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/cookie.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/middleware/compress/index.ts",
+     "src/utils/headers.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/helper/accepts/accepts.test.ts",
+     "src/middleware/cache/index.test.ts"
+    ],
+    "lexical+graph": [
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/cookie.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/utils/jwt/types.ts",
+     "src/middleware/compress/index.ts",
+     "src/utils/encode.ts",
+     "src/utils/jwt/utf8.ts"
+    ],
+    "hybrid": [
+     "src/utils/cookie.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/compress/index.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/middleware/serve-static/index.ts",
+     "src/utils/cookie.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/utils/cookie.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/cookie.test.ts",
+     "src/middleware/compress/index.ts",
+     "src/helper/cookie/index.ts",
+     "src/utils/jwt/jws.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/utils/jwt/types.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "7d3fc31045",
+   "title": "7d3fc31045",
+   "commit": "7d3fc31045e95ed01b4aa02bd0514175436f5d02",
+   "parent": "2bd851c8489d80f6f03412217793cbcfd9450c86",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/client/utils.test.ts",
+    "src/client/utils.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/middleware/trailing-slash/index.test.ts",
+     "src/middleware/trailing-slash/index.ts",
+     "src/utils/url.test.ts",
+     "src/helper/css/common.ts",
+     "src/client/types.ts",
+     "src/helper/ssg/plugins.ts",
+     "src/jsx/utils.ts",
+     "src/client/utils.ts",
+     ".editorconfig",
+     "src/middleware/etag/index.ts"
+    ],
+    "vector+graph": [
+     "src/middleware/trailing-slash/index.test.ts",
+     "src/middleware/trailing-slash/index.ts",
+     "src/utils/url.test.ts",
+     "src/helper/css/common.ts",
+     "src/client/types.ts",
+     "src/helper/ssg/plugins.ts",
+     "src/jsx/utils.ts",
+     "src/client/utils.ts",
+     "src/helper/ssg/plugins.test.tsx",
+     "src/utils/url.ts"
+    ],
+    "lexical": [
+     "src/utils/mount.ts",
+     "src/middleware/trailing-slash/index.ts",
+     "src/middleware/trailing-slash/index.test.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "package.json",
+     "benchmarks/routers/src/express.mts",
+     "src/utils/mount.test.ts",
+     "src/middleware/mount/index.test.ts"
+    ],
+    "lexical+graph": [
+     "src/utils/mount.ts",
+     "src/middleware/trailing-slash/index.ts",
+     "src/middleware/trailing-slash/index.test.ts",
+     "src/middleware/mount/index.ts",
+     "src/router/reg-exp-router/prepared-router.ts",
+     "src/hono-base.ts",
+     "src/utils/url.ts",
+     "src/router/pattern-router/router.test.ts",
+     "src/router/linear-router/router.test.ts",
+     "src/request/constants.ts"
+    ],
+    "hybrid": [
+     "src/middleware/trailing-slash/index.test.ts",
+     "src/middleware/trailing-slash/index.ts",
+     "src/utils/url.test.ts",
+     "src/utils/url.ts",
+     "src/client/types.ts",
+     "src/jsx/index.test.tsx",
+     "src/helper/css/common.ts",
+     "src/client/utils.ts",
+     "src/client/utils.test.ts",
+     "src/hono.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/middleware/trailing-slash/index.test.ts",
+     "src/middleware/trailing-slash/index.ts",
+     "src/utils/url.test.ts",
+     "src/utils/url.ts",
+     "src/client/types.ts",
+     "src/jsx/index.test.tsx",
+     "src/helper/css/common.ts",
+     "src/client/utils.ts",
+     "src/hono-base.ts",
+     "src/client/utils.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "accfec97bc",
+   "title": "accfec97bc",
+   "commit": "accfec97bc7e5c62be27a6907ab7cc4b663d5572",
+   "parent": "cd50668335738d170ecd03e783f2f2d5317b95d6",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/client/utils.test.ts",
+    "src/client/utils.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/mount.test.ts",
+     "src/middleware/method-not-allowed/index.ts",
+     "src/middleware/serve-static/path.ts",
+     "src/middleware/serve-static/path.test.ts",
+     "src/middleware/serve-static/index.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "docs/MAINTAINING.md",
+     "adapters/service-worker/README.md",
+     "adapters/deno/src/serve-static.ts",
+     "src/hono-base.ts"
+    ],
+    "vector+graph": [
+     "src/utils/mount.test.ts",
+     "src/middleware/method-not-allowed/index.ts",
+     "src/middleware/serve-static/path.ts",
+     "src/middleware/serve-static/path.test.ts",
+     "src/hono-base.ts",
+     "src/middleware/serve-static/index.test.ts",
+     "src/middleware/mount/index.ts",
+     "src/middleware/method-not-allowed/index.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "docs/MAINTAINING.md"
+    ],
+    "lexical": [
+     "benchmarks/http-server/benchmark.ts",
+     "src/router/common.case.test.ts",
+     "src/helper/proxy/index.test.ts",
+     "build/release-adapter.ts",
+     "src/helper/proxy/index.ts",
+     "src/hono-base.ts",
+     "src/client/types.ts",
+     "src/hono.test.ts",
+     "src/helper/cookie/index.ts",
+     "src/utils/cookie.test.ts"
+    ],
+    "lexical+graph": [
+     "benchmarks/http-server/benchmark.ts",
+     "src/router/common.case.test.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/helper/proxy/index.ts",
+     "build/release-adapter.ts",
+     "src/hono-base.ts",
+     "src/client/types.ts",
+     "src/utils/cookie.ts",
+     "src/hono.test.ts",
+     "src/helper/cookie/index.ts"
+    ],
+    "hybrid": [
+     "src/hono-base.ts",
+     "src/client/types.ts",
+     "src/utils/cookie.ts",
+     "src/utils/mount.test.ts",
+     "src/request.ts",
+     "adapters/service-worker/README.md",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/lambda-edge/handler.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts"
+    ],
+    "hybrid+graph": [
+     "src/hono-base.ts",
+     "src/client/types.ts",
+     "src/utils/mount.test.ts",
+     "src/utils/cookie.ts",
+     "src/types.ts",
+     "src/utils/url.ts",
+     "src/request.ts",
+     "adapters/service-worker/README.md",
+     "src/utils/mount.ts",
+     "adapters/aws-lambda/src/handler.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "64d4cd2234",
+   "title": "64d4cd2234",
+   "commit": "64d4cd2234af8d6fffec31f94d67720017ce386b",
+   "parent": "01b43fbb1b61147f9965fa14f32e2c2326610166",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "adapters/aws-lambda/src/handler.test.ts",
+    "adapters/aws-lambda/src/handler.ts",
+    "adapters/lambda-edge/src/handler.test.ts",
+    "adapters/lambda-edge/src/handler.ts",
+    "src/adapter/aws-lambda/handler.test.ts",
+    "src/adapter/aws-lambda/handler.ts",
+    "src/adapter/lambda-edge/handler.test.ts",
+    "src/adapter/lambda-edge/handler.ts"
+   ],
+   "top": {
+    "vector": [
+     ".editorconfig",
+     "src/utils/encode.ts",
+     "src/utils/jwt/jws.ts",
+     "src/utils/jwt/utf8.ts",
+     "src/utils/mime.ts",
+     "adapters/deno/README.md",
+     "docs/MIGRATION.md",
+     "src/jsx/intrinsic-element/common.ts",
+     "src/middleware/body-limit/index.test.ts",
+     "src/utils/basic-auth.ts"
+    ],
+    "vector+graph": [
+     ".editorconfig",
+     "src/utils/encode.ts",
+     "src/utils/jwt/jws.ts",
+     "src/utils/jwt/utf8.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/mime.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/utils/basic-auth.ts",
+     "adapters/deno/README.md",
+     "docs/MIGRATION.md"
+    ],
+    "lexical": [
+     "src/jsx/index.test.tsx",
+     "adapters/lambda-edge/src/handler.test.ts",
+     "src/adapter/lambda-edge/handler.test.ts",
+     "src/utils/jwt/utf8.ts",
+     "src/request.test.ts",
+     "src/utils/mime.ts",
+     "src/utils/mime.test.ts",
+     "benchmarks/fetch/summarize.mts",
+     "src/middleware/jsx-renderer/index.ts",
+     "src/context.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/index.test.tsx",
+     "adapters/lambda-edge/src/handler.test.ts",
+     "src/adapter/lambda-edge/handler.test.ts",
+     "src/utils/jwt/utf8.ts",
+     "src/utils/mime.ts",
+     "src/request.test.ts",
+     "src/utils/mime.test.ts",
+     "benchmarks/fetch/summarize.mts",
+     "src/context.ts",
+     "src/middleware/jsx-renderer/index.ts"
+    ],
+    "hybrid": [
+     "src/utils/jwt/utf8.ts",
+     "src/utils/mime.ts",
+     "src/context.ts",
+     "benchmarks/fetch/summarize.mts",
+     "docs/MIGRATION.md",
+     "src/utils/mime.test.ts",
+     "src/jsx/index.test.tsx",
+     "src/utils/basic-auth.ts",
+     "src/middleware/body-limit/index.test.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml"
+    ],
+    "hybrid+graph": [
+     "src/utils/jwt/utf8.ts",
+     "src/utils/mime.ts",
+     "src/context.ts",
+     "src/utils/mime.test.ts",
+     "benchmarks/fetch/summarize.mts",
+     "docs/MIGRATION.md",
+     "src/utils/jwt/jws.ts",
+     "src/jsx/index.test.tsx",
+     "src/utils/jwt/jwt.ts",
+     "src/utils/basic-auth.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.25,
+    "lexical+graph": 0.25,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "24f5adac3a",
+   "title": "24f5adac3a",
+   "commit": "24f5adac3a4713e8898839f68b0ac88e3d450f3e",
+   "parent": "e86bdaf4c98035b6a0fa8b76e84061e518813ce1",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/jsx/context.ts",
+    "src/jsx/index.test.tsx"
+   ],
+   "top": {
+    "vector": [
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/index.test.tsx",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/context.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/dom/server.test.tsx",
+     "adapters/aws-lambda/src/types.ts",
+     "src/adapter/aws-lambda/types.ts"
+    ],
+    "vector+graph": [
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/index.test.tsx",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/context.ts",
+     "adapters/aws-lambda/src/types.ts",
+     "src/jsx/streaming.test.tsx",
+     "adapters/aws-lambda/test/index.test.ts",
+     "src/adapter/aws-lambda/types.ts"
+    ],
+    "lexical": [
+     "src/jsx/index.test.tsx",
+     "src/jsx/context.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/dom/context.test.tsx",
+     "src/jsx/streaming.test.tsx",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "src/jsx/dom/context.ts",
+     "benchmarks/fetch/summarize.mts"
+    ],
+    "lexical+graph": [
+     "src/jsx/index.test.tsx",
+     "src/jsx/context.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/dom/context.test.tsx",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/dom/context.ts",
+     "src/jsx/index.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/base.ts"
+    ],
+    "hybrid": [
+     "src/jsx/index.test.tsx",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/context.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/jsx/streaming.test.tsx",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/dom/server.test.tsx",
+     "src/client/client.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/index.test.tsx",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/context.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/base.ts",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "src/jsx/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "e86bdaf4c9",
+   "title": "e86bdaf4c9",
+   "commit": "e86bdaf4c98035b6a0fa8b76e84061e518813ce1",
+   "parent": "75ff8e3ea18485589816881c6278bc9783e56602",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/jsx/dom/hooks/index.test.tsx",
+    "src/jsx/dom/hooks/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/dom/hooks/index.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "vite.config.ts",
+     "src/jsx/hooks/index.ts",
+     ".vscode/settings.json",
+     "docs/MIGRATION.md",
+     "src/jsx/base.ts",
+     ".github/workflows/autofix.yml",
+     "src/helper/dev/index.test.ts",
+     "docs/MAINTAINING.md"
+    ],
+    "vector+graph": [
+     "src/jsx/dom/hooks/index.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/jsx/hooks/index.ts",
+     "vite.config.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     ".vscode/settings.json",
+     "src/jsx/constants.ts",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "docs/MIGRATION.md",
+     "src/jsx/base.ts"
+    ],
+    "lexical": [
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/jsx/index.ts",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     ".github/workflows/autofix.yml",
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/index.ts",
+     "src/jsx/hooks/index.ts",
+     "benchmarks/routers-deno/.vscode/settings.json"
+    ],
+    "lexical+graph": [
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/jsx/index.ts",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/dom/index.ts",
+     "src/jsx/constants.ts",
+     "src/jsx/index.test.tsx",
+     ".github/workflows/autofix.yml"
+    ],
+    "hybrid": [
+     "src/jsx/dom/hooks/index.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/jsx/hooks/index.ts",
+     ".github/workflows/autofix.yml",
+     ".vscode/settings.json",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "src/jsx/dom/index.ts",
+     "src/jsx/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/index.test.tsx"
+    ],
+    "hybrid+graph": [
+     "src/jsx/dom/hooks/index.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     ".github/workflows/autofix.yml",
+     "src/jsx/dom/index.ts",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/index.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/jsx/constants.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "75ff8e3ea1",
+   "title": "75ff8e3ea1",
+   "commit": "75ff8e3ea18485589816881c6278bc9783e56602",
+   "parent": "a8ae5b1d6e8502ce61cd9e7b853d8107e377fc7b",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/utils/types.test.ts",
+    "src/utils/types.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/types.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/utils/types.test.ts",
+     "src/client/utils.test.ts",
+     "src/middleware/pretty-json/index.ts",
+     "package.json",
+     "src/helper/accepts/accepts.test.ts",
+     "src/context.ts",
+     "src/jsx/utils.test.ts"
+    ],
+    "vector+graph": [
+     "src/utils/types.ts",
+     "docs/MIGRATION.md",
+     "src/utils/types.test.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/middleware/pretty-json/index.ts",
+     "src/context.ts",
+     "src/client/utils.test.ts",
+     "package.json",
+     "src/helper/accepts/accepts.test.ts",
+     "src/jsx/utils.test.ts"
+    ],
+    "lexical": [
+     "src/utils/types.test.ts",
+     "src/utils/types.ts",
+     "src/context.ts",
+     "src/request.test.ts",
+     "src/utils/body.test.ts",
+     "src/utils/accept.test.ts",
+     "package.json",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "runtime-tests/deno/.vscode/settings.json",
+     "docs/MIGRATION.md"
+    ],
+    "lexical+graph": [
+     "src/utils/types.test.ts",
+     "src/utils/types.ts",
+     "src/context.ts",
+     "src/request.test.ts",
+     "src/utils/body.test.ts",
+     "src/utils/accept.test.ts",
+     "package.json",
+     "src/request.ts",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "runtime-tests/deno/.vscode/settings.json"
+    ],
+    "hybrid": [
+     "src/utils/types.ts",
+     "src/utils/types.test.ts",
+     "docs/MIGRATION.md",
+     "src/context.ts",
+     "package.json",
+     "src/client/utils.test.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/utils/accept.test.ts",
+     "benchmarks/routers-deno/.vscode/settings.json"
+    ],
+    "hybrid+graph": [
+     "src/utils/types.ts",
+     "src/utils/types.test.ts",
+     "src/context.ts",
+     "docs/MIGRATION.md",
+     "package.json",
+     "src/client/utils.test.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/utils/accept.test.ts",
+     "src/types.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "fd7a3305af",
+   "title": "fd7a3305af",
+   "commit": "fd7a3305afcc26cc180c4e0417e1bcf4df3125b0",
+   "parent": "95431d13f868cfd40ad49475d8c1999ca132ff84",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/utils/cookie.test.ts",
+    "src/utils/cookie.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/cookie.ts",
+     "src/utils/cookie.test.ts",
+     "src/helper/cookie/index.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/helper/cookie/index.ts",
+     "src/middleware/language/language.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/jwk/index.test.ts",
+     "adapters/aws-lambda/src/handler.test.ts"
+    ],
+    "vector+graph": [
+     "src/utils/cookie.ts",
+     "src/utils/cookie.test.ts",
+     "src/helper/cookie/index.ts",
+     "src/helper/cookie/index.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/middleware/language/language.ts",
+     "src/utils/url.ts",
+     "src/middleware/jwk/index.test.ts",
+     "docs/MIGRATION.md"
+    ],
+    "lexical": [
+     "src/utils/cookie.ts",
+     "src/utils/accept.ts",
+     "src/jsx/utils.test.ts",
+     "src/helper/css/common.ts",
+     "src/jsx/index.test.tsx",
+     "src/utils/accept.test.ts",
+     "src/middleware/timing/timing.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/timing/index.test.ts",
+     "src/jsx/utils.ts"
+    ],
+    "lexical+graph": [
+     "src/utils/cookie.ts",
+     "src/utils/accept.ts",
+     "src/jsx/utils.test.ts",
+     "src/utils/cookie.test.ts",
+     "src/utils/accept.test.ts",
+     "src/helper/cookie/index.ts",
+     "src/helper/css/common.ts",
+     "src/middleware/language/language.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/utils.ts"
+    ],
+    "hybrid": [
+     "src/utils/cookie.ts",
+     "src/utils/cookie.test.ts",
+     "src/utils/accept.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/language/language.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/middleware/timing/timing.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/jsx/utils.ts",
+     "src/helper/cookie/index.ts"
+    ],
+    "hybrid+graph": [
+     "src/utils/cookie.ts",
+     "src/utils/cookie.test.ts",
+     "src/utils/accept.ts",
+     "src/helper/cookie/index.ts",
+     "src/middleware/language/language.ts",
+     "src/middleware/jwk/index.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/utils/url.ts",
+     "src/middleware/timing/timing.ts",
+     "src/adapter/aws-lambda/handler.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "95431d13f8",
+   "title": "95431d13f8",
+   "commit": "95431d13f868cfd40ad49475d8c1999ca132ff84",
+   "parent": "a46d6025e4f59218ced85331029ba3be9ad487f0",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/middleware/compress/index.test.ts",
+    "src/middleware/compress/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/helper/proxy/index.ts",
+     "src/utils/headers.ts",
+     "src/middleware/compress/index.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/middleware/compress/index.test.ts",
+     "adapters/lambda-edge/src/handler.ts",
+     "src/adapter/lambda-edge/handler.ts",
+     "src/utils/accept.ts",
+     "src/request.ts",
+     "src/utils/mount.test.ts"
+    ],
+    "vector+graph": [
+     "src/helper/proxy/index.ts",
+     "src/utils/headers.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/middleware/compress/index.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/request.ts",
+     "src/utils/accept.ts",
+     "src/context.ts",
+     "adapters/lambda-edge/src/handler.ts"
+    ],
+    "lexical": [
+     "src/middleware/compress/index.test.ts",
+     "src/middleware/compress/index.ts",
+     "src/helper/websocket/index.ts",
+     "src/hono.test.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/middleware/serve-static/index.ts",
+     "src/middleware/serve-static/index.test.ts",
+     "src/context.test.ts",
+     "adapters/cloudflare-workers/src/websocket.test.ts",
+     "src/adapter/cloudflare-workers/websocket.test.ts"
+    ],
+    "lexical+graph": [
+     "src/middleware/compress/index.test.ts",
+     "src/middleware/compress/index.ts",
+     "src/helper/websocket/index.ts",
+     "src/hono.test.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/middleware/serve-static/index.ts",
+     "src/hono-base.ts",
+     "src/utils/compress.ts",
+     "src/middleware/serve-static/index.test.ts",
+     "adapters/deno/src/websocket.ts"
+    ],
+    "hybrid": [
+     "src/middleware/compress/index.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/helper/proxy/index.ts",
+     "src/middleware/serve-static/index.ts",
+     "src/middleware/serve-static/index.test.ts",
+     "src/context.test.ts",
+     "src/middleware/cors/index.test.ts",
+     "src/hono.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/middleware/compress/index.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/helper/accepts/accepts.test.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/helper/proxy/index.ts",
+     "src/utils/compress.ts",
+     "src/utils/accept.ts",
+     "runtime-tests/node/index.test.ts",
+     "src/middleware/serve-static/index.ts",
+     "src/middleware/serve-static/index.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "a46d6025e4",
+   "title": "a46d6025e4",
+   "commit": "a46d6025e4f59218ced85331029ba3be9ad487f0",
+   "parent": "676c8f80fcafc49e6e74c847a8f0d9c44cc7faee",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/client/client.test.ts",
+    "src/client/utils.test.ts",
+    "src/client/utils.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/context.ts",
+     "src/jsx/utils.test.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "build/dts-plugins.ts",
+     "src/middleware/cache/index.test.ts",
+     "src/utils/jwt/types.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/base.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/middleware/context-storage/index.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/context.ts",
+     "src/jsx/utils.test.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "build/dts-plugins.ts",
+     "src/jsx/dom/render.ts",
+     "src/middleware/cache/index.test.ts",
+     "src/jsx/utils.ts",
+     "src/jsx/base.ts",
+     "src/utils/jwt/types.ts",
+     "src/jsx/dom/context.ts"
+    ],
+    "lexical": [
+     "src/hono.ts",
+     "src/helper/websocket/index.test.ts",
+     "src/context.ts",
+     "src/helper/factory/index.ts",
+     "src/helper/websocket/index.ts",
+     "src/adapter/cloudflare-pages/handler.ts",
+     "src/client/client.ts",
+     "src/request.ts",
+     "src/hono-base.ts",
+     "src/http-exception.ts"
+    ],
+    "lexical+graph": [
+     "src/hono.ts",
+     "src/helper/websocket/index.test.ts",
+     "src/context.ts",
+     "src/helper/websocket/index.ts",
+     "src/helper/factory/index.ts",
+     "src/hono-base.ts",
+     "src/types.ts",
+     "src/adapter/cloudflare-pages/handler.ts",
+     "src/router/smart-router/router.ts",
+     "src/client/client.ts"
+    ],
+    "hybrid": [
+     "src/helper/factory/index.ts",
+     "src/utils/jwt/types.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/adapter/cloudflare-pages/handler.ts",
+     ".vscode/settings.json",
+     "src/client/types.ts",
+     "src/client/client.ts",
+     "src/helper/css/index.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/hooks/index.ts"
+    ],
+    "hybrid+graph": [
+     "src/helper/factory/index.ts",
+     "src/utils/jwt/types.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "build/fixtures/declaration-emit/index.ts",
+     "src/adapter/cloudflare-pages/handler.ts",
+     "src/client/types.ts",
+     ".vscode/settings.json",
+     "src/client/client.ts",
+     "src/hono-base.ts",
+     "src/types.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "9995a384d9",
+   "title": "9995a384d9",
+   "commit": "9995a384d90bc5aa42b70d7a761469e278ee5076",
+   "parent": "0e24cf650659915629e8b3c401a4799dc89604b3",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/middleware/jwt/index.test.ts",
+    "src/utils/jwt/jwt.test.ts",
+    "src/utils/jwt/jwt.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/middleware/secure-headers/permissions-policy.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/utils/cookie.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/middleware/bearer-auth/index.ts",
+     "src/utils/headers.ts"
+    ],
+    "vector+graph": [
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/utils/jwt/jws.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/utils/jwt/index.ts",
+     "src/middleware/bearer-auth/index.ts",
+     "src/utils/jwt/types.ts",
+     "src/middleware/secure-headers/permissions-policy.ts"
+    ],
+    "lexical": [
+     "src/utils/jwt/jwt.test.ts",
+     "src/middleware/bearer-auth/index.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/basic-auth/index.ts",
+     "src/middleware/jwt/index.test.ts",
+     "src/middleware/timing/timing.ts"
+    ],
+    "lexical+graph": [
+     "src/utils/jwt/jwt.test.ts",
+     "src/middleware/bearer-auth/index.ts",
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/utils/jwt/types.ts",
+     "src/utils/jwt/jwa.ts",
+     "src/utils/jwt/jws.ts"
+    ],
+    "hybrid": [
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/bearer-auth/index.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/middleware/jwt/index.test.ts",
+     "src/helper/proxy/index.ts",
+     "src/client/client.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/utils/jwt/jwt.ts",
+     "src/middleware/bearer-auth/index.test.ts",
+     "src/middleware/jwk/index.test.ts",
+     "src/middleware/bearer-auth/index.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/utils/jwt/jwt.test.ts",
+     "src/middleware/jwk/jwk.ts",
+     "src/utils/jwt/index.ts",
+     "src/utils/jwt/types.ts",
+     "src/utils/jwt/jws.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.3333333333333333,
+    "vector+graph": 0.3333333333333333,
+    "lexical": 1.0,
+    "lexical+graph": 0.6666666666666666,
+    "hybrid": 1.0,
+    "hybrid+graph": 0.6666666666666666
+   }
+  },
+  {
+   "id": "ab74a8dd94",
+   "title": "ab74a8dd94",
+   "commit": "ab74a8dd94e35784a2a456a47f35e8bbd61f9ab9",
+   "parent": "399e7c92071b4f717f532087ff67cd2843ffd01b",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/utils/types.test.ts",
+    "src/utils/types.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/utils/types.ts",
+     "src/context.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "docs/MIGRATION.md",
+     "src/client/fetch-result-please.ts",
+     "jsr.json",
+     "src/middleware/pretty-json/index.ts",
+     "src/utils/types.test.ts",
+     "src/client/utils.test.ts",
+     "src/request.ts"
+    ],
+    "vector+graph": [
+     "src/utils/types.ts",
+     "src/context.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/utils/types.test.ts",
+     "src/middleware/pretty-json/index.ts",
+     "docs/MIGRATION.md",
+     "src/client/fetch-result-please.ts",
+     "jsr.json",
+     "src/request.ts",
+     "src/client/utils.test.ts"
+    ],
+    "lexical": [
+     "src/utils/types.test.ts",
+     "src/utils/types.ts",
+     "src/context.ts",
+     "src/utils/body.test.ts",
+     "src/request.test.ts",
+     "package.json",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "runtime-tests/deno/.vscode/settings.json",
+     "docs/MIGRATION.md",
+     "benchmarks/http-server/benchmark.ts"
+    ],
+    "lexical+graph": [
+     "src/utils/types.test.ts",
+     "src/utils/types.ts",
+     "src/context.ts",
+     "src/utils/body.test.ts",
+     "src/request.test.ts",
+     "package.json",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "src/request.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/types.ts"
+    ],
+    "hybrid": [
+     "src/utils/types.ts",
+     "src/context.ts",
+     "src/utils/types.test.ts",
+     "docs/MIGRATION.md",
+     "src/client/utils.test.ts",
+     "src/request.ts",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/helper/ssg/ssg.ts",
+     ".vscode/settings.json"
+    ],
+    "hybrid+graph": [
+     "src/utils/types.ts",
+     "src/context.ts",
+     "src/utils/types.test.ts",
+     "docs/MIGRATION.md",
+     "src/request.ts",
+     "src/client/utils.test.ts",
+     "src/utils/crypto.ts",
+     "src/types.ts",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "src/client/client.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "2198388011",
+   "title": "2198388011",
+   "commit": "2198388011e5ea75bebba2843b4cb81ea060b7ac",
+   "parent": "265f36be629379967d90ccd6f6d5f121a3c6901c",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/helper/accepts/accepts.ts",
+    "src/middleware/basic-auth/index.ts",
+    "src/middleware/request-id/request-id.ts",
+    "src/utils/body.ts"
+   ],
+   "top": {
+    "vector": [
+     "docs/MIGRATION.md",
+     ".github/pull_request_template.md",
+     ".vscode/settings.json",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "runtime-tests/deno/.vscode/settings.json",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "src/jsx/dom/index.ts",
+     "src/middleware/secure-headers/permissions-policy.ts",
+     "package.json",
+     "src/adapter/service-worker/handler.ts"
+    ],
+    "vector+graph": [
+     "docs/MIGRATION.md",
+     ".github/pull_request_template.md",
+     ".vscode/settings.json",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml",
+     "runtime-tests/deno/.vscode/settings.json",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "src/jsx/dom/index.ts",
+     "src/middleware/secure-headers/permissions-policy.ts",
+     "package.json",
+     "src/adapter/service-worker/handler.ts"
+    ],
+    "lexical": [
+     ".github/pull_request_template.md",
+     "package.json",
+     "docs/MAINTAINING.md",
+     "src/router/common.case.test.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/jsx-renderer/index.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/helper/proxy/index.ts",
+     "src/request.ts"
+    ],
+    "lexical+graph": [
+     ".github/pull_request_template.md",
+     "package.json",
+     "docs/MAINTAINING.md",
+     "src/router/common.case.test.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/jsx-renderer/index.ts",
+     "vite.config.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/helper/proxy/index.ts"
+    ],
+    "hybrid": [
+     ".github/pull_request_template.md",
+     "docs/MIGRATION.md",
+     "package.json",
+     "docs/MAINTAINING.md",
+     "adapters/aws-lambda/src/types.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/helper/cookie/index.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/middleware/method-not-allowed/index.test.ts",
+     "src/helper/adapter/index.ts"
+    ],
+    "hybrid+graph": [
+     ".github/pull_request_template.md",
+     "docs/MIGRATION.md",
+     "package.json",
+     "docs/MAINTAINING.md",
+     "adapters/aws-lambda/src/handler.ts",
+     "adapters/aws-lambda/src/types.ts",
+     "src/helper/cookie/index.ts",
+     "src/middleware/jwt/jwt.ts",
+     "src/middleware/method-not-allowed/index.test.ts",
+     "src/helper/adapter/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "265f36be62",
+   "title": "265f36be62",
+   "commit": "265f36be629379967d90ccd6f6d5f121a3c6901c",
+   "parent": "6dc11ed09e253f8b38374f21b60837803d66c756",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/middleware/combine/index.test.ts",
+    "src/middleware/combine/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/middleware/combine/index.test.ts",
+     "src/middleware/combine/index.ts",
+     "src/types.test.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/compose.test.ts",
+     "src/client/utils.test.ts",
+     "src/jsx/jsx-runtime.test.tsx",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/adapter/service-worker/handler.test.ts",
+     "src/middleware/mount/index.test.ts"
+    ],
+    "vector+graph": [
+     "src/middleware/combine/index.test.ts",
+     "src/middleware/combine/index.ts",
+     "src/types.test.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/compose.test.ts",
+     "src/client/utils.test.ts",
+     "src/jsx/jsx-runtime.test.tsx",
+     "src/compose.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/adapter/service-worker/handler.test.ts"
+    ],
+    "lexical": [
+     "src/middleware/combine/index.ts",
+     "src/hono-base.ts",
+     "src/compose.test.ts",
+     "src/compose.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/adapter/service-worker/handler.test.ts",
+     ".github/pull_request_template.md",
+     "src/middleware/trailing-slash/index.ts"
+    ],
+    "lexical+graph": [
+     "src/middleware/combine/index.ts",
+     "src/hono-base.ts",
+     "src/compose.ts",
+     "src/compose.test.ts",
+     "src/middleware/combine/index.test.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/types.ts",
+     "src/helper/ssg/ssg.test.tsx",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/adapter/service-worker/handler.test.ts"
+    ],
+    "hybrid": [
+     "src/middleware/combine/index.ts",
+     "src/compose.test.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/middleware/combine/index.test.ts",
+     "src/adapter/service-worker/handler.test.ts",
+     "src/adapter/cloudflare-pages/handler.test.ts",
+     "src/types.test.ts",
+     "src/client/utils.test.ts",
+     "src/middleware/mount/index.test.ts",
+     "src/jsx/jsx-runtime.test.tsx"
+    ],
+    "hybrid+graph": [
+     "src/middleware/combine/index.ts",
+     "src/middleware/combine/index.test.ts",
+     "src/compose.test.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "src/compose.ts",
+     "src/adapter/service-worker/handler.test.ts",
+     "src/adapter/cloudflare-pages/handler.test.ts",
+     "src/types.test.ts",
+     "src/client/utils.test.ts",
+     "src/types.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "6dc11ed09e",
+   "title": "6dc11ed09e",
+   "commit": "6dc11ed09e253f8b38374f21b60837803d66c756",
+   "parent": "64a1d5a9e53bf244ab13caff7b7d64dcbfb803de",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/jsx/dom/components.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/dom/components.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/components.ts",
+     "src/jsx/base.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/intrinsic-element/components.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/dom/hooks/index.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/dom/components.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/components.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/base.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/constants.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/intrinsic-element/components.ts"
+    ],
+    "lexical": [
+     "src/jsx/index.ts",
+     "src/jsx/dom/index.ts",
+     "src/jsx/base.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/context.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/index.test.tsx"
+    ],
+    "lexical+graph": [
+     "src/jsx/index.ts",
+     "src/jsx/dom/index.ts",
+     "src/jsx/base.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/context.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/index.test.tsx"
+    ],
+    "hybrid": [
+     "src/jsx/dom/components.ts",
+     "src/jsx/base.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/context.ts",
+     "src/middleware/jsx-renderer/index.test.tsx",
+     "src/jsx/hooks/dom.test.tsx"
+    ],
+    "hybrid+graph": [
+     "src/jsx/dom/components.ts",
+     "src/jsx/base.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/streaming.test.tsx",
+     "src/jsx/components.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/context.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/dom/index.ts",
+     "src/jsx/constants.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "64a1d5a9e5",
+   "title": "64a1d5a9e5",
+   "commit": "64a1d5a9e53bf244ab13caff7b7d64dcbfb803de",
+   "parent": "69b898ebb717f2e40cf69edbca1ea266f1238c03",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/middleware/method-override/index.test.ts",
+    "src/middleware/method-override/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/middleware/method-override/index.test.ts",
+     "src/middleware/body-limit/index.test.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/method-override/index.ts",
+     "src/client/utils.test.ts",
+     "src/context.ts",
+     "src/middleware/body-limit/index.ts",
+     "src/middleware/pretty-json/index.test.ts",
+     "src/adapter/lambda-edge/handler.test.ts",
+     "src/jsx/intrinsic-element/components.test.tsx"
+    ],
+    "vector+graph": [
+     "src/middleware/method-override/index.test.ts",
+     "src/middleware/method-override/index.ts",
+     "src/middleware/body-limit/index.test.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/body-limit/index.ts",
+     "src/client/utils.test.ts",
+     "src/context.ts",
+     "src/utils/body.ts",
+     "src/adapter/lambda-edge/handler.test.ts",
+     "src/middleware/pretty-json/index.test.ts"
+    ],
+    "lexical": [
+     "src/jsx/index.test.tsx",
+     "src/middleware/method-override/index.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/middleware/method-override/index.test.ts",
+     "src/context.test.ts",
+     "src/validator/validator.ts",
+     "src/jsx/jsx-runtime.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "benchmarks/fetch/summarize.mts",
+     "src/hono.test.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/index.test.tsx",
+     "src/middleware/method-override/index.ts",
+     "src/middleware/method-override/index.test.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/context.test.ts",
+     "src/validator/validator.ts",
+     "src/jsx/jsx-runtime.test.tsx",
+     "src/jsx/index.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "benchmarks/fetch/summarize.mts"
+    ],
+    "hybrid": [
+     "src/middleware/method-override/index.test.ts",
+     "src/middleware/method-override/index.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/context.test.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/jsx-renderer/index.test.tsx",
+     "src/adapter/lambda-edge/handler.test.ts",
+     "src/validator/validator.ts",
+     "adapters/lambda-edge/src/handler.test.ts",
+     "adapters/lambda-edge/src/handler.ts"
+    ],
+    "hybrid+graph": [
+     "src/middleware/method-override/index.test.ts",
+     "src/middleware/method-override/index.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/context.test.ts",
+     "docs/MIGRATION.md",
+     "src/middleware/jsx-renderer/index.test.tsx",
+     "src/utils/body.ts",
+     "src/adapter/lambda-edge/handler.test.ts",
+     "src/validator/validator.ts",
+     "adapters/lambda-edge/src/handler.test.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "69b898ebb7",
+   "title": "69b898ebb7",
+   "commit": "69b898ebb717f2e40cf69edbca1ea266f1238c03",
+   "parent": "fb48e2b295dd434a67a050c453f4d5d815b2972c",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/helper/proxy/index.test.ts",
+    "src/helper/proxy/index.ts"
+   ],
+   "top": {
+    "vector": [
+     "build/dts-plugins.ts",
+     "src/utils/headers.ts",
+     "src/middleware/etag/index.ts",
+     "src/helper/proxy/index.ts",
+     "adapters/cloudflare-workers/README.md",
+     "src/middleware/compress/index.ts",
+     "src/middleware/language/language.ts",
+     "src/utils/html.ts",
+     "src/utils/mount.test.ts",
+     "src/client/types.ts"
+    ],
+    "vector+graph": [
+     "build/dts-plugins.ts",
+     "src/utils/headers.ts",
+     "src/helper/proxy/index.ts",
+     "src/middleware/etag/index.ts",
+     "src/helper/accepts/accepts.ts",
+     "vite.config.ts",
+     "adapters/cloudflare-workers/README.md",
+     "src/middleware/etag/index.test.ts",
+     "src/middleware/compress/index.ts",
+     "adapters/aws-lambda/vite.config.ts"
+    ],
+    "lexical": [
+     "src/helper/proxy/index.test.ts",
+     "src/helper/proxy/index.ts",
+     "src/helper/streaming/sse.ts",
+     "src/middleware/body-limit/index.ts",
+     "src/jsx/index.test.tsx",
+     "src/helper/streaming/text.ts",
+     "src/middleware/jsx-renderer/index.ts",
+     "src/middleware/compress/index.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/middleware/body-limit/index.test.ts"
+    ],
+    "lexical+graph": [
+     "src/helper/proxy/index.test.ts",
+     "src/helper/proxy/index.ts",
+     "src/helper/streaming/sse.ts",
+     "src/middleware/body-limit/index.ts",
+     "src/jsx/index.test.tsx",
+     "src/utils/headers.ts",
+     "src/helper/streaming/text.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/helper/streaming/index.ts",
+     "src/middleware/compress/index.ts"
+    ],
+    "hybrid": [
+     "src/helper/proxy/index.ts",
+     "src/middleware/compress/index.ts",
+     "src/utils/headers.ts",
+     "src/helper/streaming/sse.ts",
+     "src/helper/streaming/text.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/helper/streaming/text.test.ts",
+     "src/helper/accepts/accepts.ts"
+    ],
+    "hybrid+graph": [
+     "src/helper/proxy/index.ts",
+     "src/utils/headers.ts",
+     "src/middleware/compress/index.ts",
+     "src/helper/proxy/index.test.ts",
+     "src/helper/streaming/sse.ts",
+     "src/middleware/compress/index.test.ts",
+     "src/helper/streaming/text.ts",
+     "src/helper/accepts/accepts.ts",
+     "src/helper/streaming/text.test.ts",
+     "adapters/aws-lambda/src/handler.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "fb48e2b295",
+   "title": "fb48e2b295",
+   "commit": "fb48e2b295dd434a67a050c453f4d5d815b2972c",
+   "parent": "bfdc9723c347d938be1e5ccdcf80e68388acd1b8",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "adapters/bun/src/websocket.test.ts",
+    "adapters/bun/src/websocket.ts",
+    "src/adapter/bun/websocket.test.ts",
+    "src/adapter/bun/websocket.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/validator/validator.test.ts",
+     "src/adapter/service-worker/handler.test.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "adapters/cloudflare-workers/src/websocket.test.ts",
+     "src/adapter/cloudflare-workers/websocket.test.ts",
+     "src/hono-base.ts",
+     "adapters/aws-lambda/test/stream-mock.ts",
+     "src/client/utils.test.ts",
+     "adapters/cloudflare-workers/test/websocket.test.ts",
+     "adapters/aws-lambda/test/mock.ts"
+    ],
+    "vector+graph": [
+     "src/validator/validator.test.ts",
+     "src/adapter/service-worker/handler.test.ts",
+     "adapters/service-worker/src/handler.test.ts",
+     "adapters/cloudflare-workers/src/websocket.test.ts",
+     "src/hono-base.ts",
+     "src/types.ts",
+     "src/adapter/cloudflare-workers/websocket.test.ts",
+     "adapters/aws-lambda/test/stream-mock.ts",
+     "src/client/utils.test.ts",
+     "src/validator/validator.ts"
+    ],
+    "lexical": [
+     "adapters/cloudflare-workers/src/websocket.test.ts",
+     "src/adapter/cloudflare-workers/websocket.test.ts",
+     "adapters/cloudflare-workers/src/websocket.ts",
+     "src/adapter/cloudflare-workers/websocket.ts",
+     "src/client/client.test.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "adapters/deno/src/websocket.ts",
+     "src/adapter/deno/websocket.ts",
+     "adapters/deno/src/websocket.test.ts",
+     "src/adapter/deno/websocket.test.ts"
+    ],
+    "lexical+graph": [
+     "adapters/cloudflare-workers/src/websocket.test.ts",
+     "src/adapter/cloudflare-workers/websocket.test.ts",
+     "adapters/cloudflare-workers/src/websocket.ts",
+     "adapters/cloudflare-workers/src/index.ts",
+     "src/adapter/cloudflare-workers/websocket.ts",
+     "src/helper/websocket/index.ts",
+     "src/adapter/cloudflare-workers/index.ts",
+     "src/client/client.test.ts",
+     "adapters/deno/src/websocket.ts",
+     "adapters/bun/src/websocket.test.ts"
+    ],
+    "hybrid": [
+     "adapters/cloudflare-workers/src/websocket.test.ts",
+     "src/adapter/cloudflare-workers/websocket.test.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "src/client/client.test.ts",
+     "adapters/deno/src/websocket.test.ts",
+     "adapters/cloudflare-workers/test/websocket.test.ts",
+     "src/hono-base.ts",
+     "src/adapter/deno/websocket.test.ts",
+     "src/adapter/service-worker/handler.test.ts",
+     "adapters/service-worker/src/handler.test.ts"
+    ],
+    "hybrid+graph": [
+     "adapters/cloudflare-workers/src/websocket.test.ts",
+     "src/adapter/cloudflare-workers/websocket.test.ts",
+     "adapters/bun/src/websocket.test.ts",
+     "src/client/client.test.ts",
+     "adapters/cloudflare-workers/src/index.ts",
+     "adapters/cloudflare-workers/src/websocket.ts",
+     "src/hono-base.ts",
+     "adapters/deno/src/websocket.test.ts",
+     "adapters/cloudflare-workers/test/websocket.test.ts",
+     "src/adapter/cloudflare-workers/websocket.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.25,
+    "lexical+graph": 0.25,
+    "hybrid": 0.25,
+    "hybrid+graph": 0.25
+   }
+  },
+  {
+   "id": "bfdc9723c3",
+   "title": "bfdc9723c3",
+   "commit": "bfdc9723c347d938be1e5ccdcf80e68388acd1b8",
+   "parent": "c49a32dd97bd6e297036190541e38d902cf81225",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/jsx/dom/index.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/helper/ssg/plugins.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/intrinsic-element/components.ts",
+     "src/jsx/context.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/components.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/adapter/cloudflare-workers/utils.test.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/helper/ssg/plugins.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/intrinsic-element/components.ts",
+     "src/jsx/context.ts",
+     "src/jsx/dom/hooks/index.ts",
+     "src/helper/ssg/plugins.test.tsx",
+     "src/middleware/etag/index.test.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/render.ts"
+    ],
+    "lexical": [
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "benchmarks/jsx-dom/benchmark.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/middleware/language/language.ts",
+     "src/jsx/jsx-runtime.test.tsx",
+     "src/utils/headers.ts",
+     "perf-measures/.octocov.consolidated.perf-measures.yml",
+     "benchmarks/routers-deno/.vscode/settings.json"
+    ],
+    "lexical+graph": [
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "benchmarks/jsx-dom/benchmark.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "src/jsx/base.ts",
+     "src/middleware/language/language.ts",
+     "src/jsx/jsx-runtime.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/index.ts"
+    ],
+    "hybrid": [
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/index.test.tsx",
+     "src/jsx/intrinsic-element/components.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/jsx/dom/render.ts",
+     "benchmarks/routers-deno/.vscode/settings.json",
+     "src/middleware/serve-static/index.ts",
+     "src/jsx/base.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/index.test.tsx",
+     "src/jsx/intrinsic-element/components.ts",
+     "src/jsx/base.ts",
+     "adapters/aws-lambda/src/handler.ts",
+     "src/jsx/dom/render.ts",
+     "src/adapter/aws-lambda/handler.ts",
+     "runtime-tests/deno/.vscode/settings.json",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/dom/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "c49a32dd97",
+   "title": "c49a32dd97",
+   "commit": "c49a32dd97bd6e297036190541e38d902cf81225",
+   "parent": "354836132e32d87637b30e8c3a60fd2d997ba2a8",
+   "kind_of_change": null,
+   "localized": false,
+   "expected": [
+    "src/jsx/dom/components.test.tsx",
+    "src/jsx/dom/render.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/components.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/context.ts",
+     "src/jsx/context-isolation.test.ts",
+     "build/dts-plugins.ts",
+     "src/jsx/utils.test.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/streaming.ts",
+     ".github/ISSUE_TEMPLATE/1-bug-report.yml"
+    ],
+    "vector+graph": [
+     "src/jsx/components.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/context.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/base.ts",
+     "build/dts-plugins.ts",
+     "src/jsx/dom/components.test.tsx"
+    ],
+    "lexical": [
+     "src/jsx/index.test.tsx",
+     "src/jsx/components.test.tsx",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/dom/components.ts",
+     "src/jsx/components.ts",
+     "src/jsx/dom/index.ts",
+     "src/jsx/index.ts",
+     "src/helper/streaming/sse.test.tsx",
+     "benchmarks/jsx-dom/benchmark.ts"
+    ],
+    "lexical+graph": [
+     "src/jsx/index.test.tsx",
+     "src/jsx/components.test.tsx",
+     "src/jsx/components.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/index.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/streaming.ts",
+     "src/jsx/dom/index.ts",
+     "src/jsx/base.ts"
+    ],
+    "hybrid": [
+     "src/jsx/components.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/context.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/utils.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/components.ts",
+     "src/jsx/dom/components.ts",
+     "src/jsx/context-isolation.test.ts",
+     "src/jsx/components.test.tsx",
+     "src/jsx/streaming.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/base.ts",
+     "src/jsx/dom/components.test.tsx",
+     "src/jsx/context.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "354836132e",
+   "title": "354836132e",
+   "commit": "354836132e32d87637b30e8c3a60fd2d997ba2a8",
+   "parent": "0d43a7472ae406b0e8e6a0d9d4095c7476d9b406",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/jsx/dom/hooks/index.test.tsx",
+    "src/jsx/dom/hooks/index.ts",
+    "src/jsx/dom/intrinsic-element/components.ts"
+   ],
+   "top": {
+    "vector": [
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/middleware/etag/index.test.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/middleware/method-override/index.test.ts",
+     "src/jsx/hooks/index.ts",
+     ".github/workflows/no-response.yml",
+     "src/middleware/jwk/index.test.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/utils.test.ts"
+    ],
+    "vector+graph": [
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/hooks/index.ts",
+     "src/middleware/etag/index.test.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/middleware/method-override/index.test.ts",
+     "src/jsx/dom/index.ts",
+     "src/jsx/dom/render.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/context.ts"
+    ],
+    "lexical": [
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/intrinsic-elements.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "runtime-tests/deno-jsx/jsx.test.tsx",
+     ".github/workflows/autofix.yml"
+    ],
+    "lexical+graph": [
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/index.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/intrinsic-elements.ts",
+     "src/jsx/dom/render.ts"
+    ],
+    "hybrid": [
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/utils.test.ts",
+     "src/jsx/index.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/utils/body.test.ts"
+    ],
+    "hybrid+graph": [
+     "src/jsx/dom/hooks/index.ts",
+     "src/jsx/dom/hooks/index.test.tsx",
+     "src/jsx/hooks/index.ts",
+     "src/jsx/hooks/dom.test.tsx",
+     "src/jsx/dom/intrinsic-element/components.ts",
+     "src/jsx/dom/intrinsic-element/components.test.tsx",
+     "src/jsx/dom/render.ts",
+     "src/jsx/dom/index.ts",
+     "src/jsx/dom/index.test.tsx",
+     "src/jsx/intrinsic-element/components.test.tsx"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.6666666666666666,
+    "vector+graph": 0.6666666666666666,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  }
+ ],
+ "statement": [
+  "Following the code graph after the text search moved recall at 10 from 0.632 to 0.668. If a coin decided for every case whether the graph helps or hurts, a difference this large would come up 6.2% of the time, so these cases do not show that the graph helps, or that it hurts.",
+  "With 60 cases, a difference below about 0.037 would probably go unnoticed.",
+  "An edited file or something defined in one is named in 25 of 60 tickets. For the rest, recall at 10 goes from 0.538 to 0.592 with the graph: no detectable difference.",
+  "In 56 cases more than one file was edited. From the one with the most changes, the graph leads to 77% of the others, among 15 files on average. As many files with the most similar code contain 58% of them.",
+  "This is the first time that these cases have been scored."
+ ]
+}

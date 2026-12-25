@@ -1,0 +1,1342 @@
+{
+ "id": "flask",
+ "created_at": "2026-12-25T22:33:36.476181Z",
+ "dataset": {
+  "name": "flask",
+  "title": "Flask",
+  "origin": "public",
+  "ticket_source": "GitHub issues, collected by SWE-bench",
+  "split": "all",
+  "cases": 11,
+  "corpus_files_mean": 230.72727272727272,
+  "expected_files_mean": 2.727272727272727,
+  "not_indexed": 0,
+  "localized_cases": 11,
+  "sites_resolved_share": 0.6718972014579601,
+  "excluded": {},
+  "sha256": "0c596f8f14348c6d271aefa6ecdace5f07f087a65c7cf78c0ed41d2f7f7bc5d6"
+ },
+ "code_commit": "1e97780765a18aeb60d63ceae7f84d7e7efed0a5",
+ "code_dirty": false,
+ "config_hash": "065b1965c990",
+ "embedding_model": "nomic-embed-text",
+ "embedding_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+ "scored_before": 0,
+ "parameters_changed": false,
+ "cuts": [
+  {
+   "name": "all",
+   "cases": 11,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.8333333333333333,
+     "recall_at_5": 0.6075757575757575,
+     "hit_at_1": 0.5454545454545454,
+     "mrr": 0.7000000000000001,
+     "ndcg_at_10": 0.642784265017729
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.8181818181818182,
+     "recall_at_5": 0.6833333333333333,
+     "hit_at_1": 0.5454545454545454,
+     "mrr": 0.7023809523809524,
+     "ndcg_at_10": 0.6731587232545003
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.6242424242424242,
+     "recall_at_5": 0.48787878787878786,
+     "hit_at_1": 0.8181818181818182,
+     "mrr": 0.8381618381618381,
+     "ndcg_at_10": 0.6025998053284103
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.706060606060606,
+     "recall_at_5": 0.6242424242424242,
+     "hit_at_1": 0.8181818181818182,
+     "mrr": 0.837809917355372,
+     "ndcg_at_10": 0.6664285838167253
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.7287878787878787,
+     "recall_at_5": 0.6196969696969696,
+     "hit_at_1": 0.6363636363636364,
+     "mrr": 0.7681818181818181,
+     "ndcg_at_10": 0.6319185316848871
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.7696969696969697,
+     "recall_at_5": 0.6878787878787879,
+     "hit_at_1": 0.6363636363636364,
+     "mrr": 0.7651515151515151,
+     "ndcg_at_10": 0.6799959905689292
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.053030303030303025,
+     "recall_at_5": 0.0,
+     "hit_at_1": 0.0,
+     "mrr": 0.07148086755950288,
+     "ndcg_at_10": 0.026050265939844185
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.04337689070386204,
+     "recall_at_5": 0.02168844535193102,
+     "hit_at_1": 0.011873203707019027,
+     "mrr": 0.04879462547586928,
+     "ndcg_at_10": 0.02656803576973652
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": 0.04090909090909091,
+     "ci_low": 0.0,
+     "ci_high": 0.1,
+     "p_value": 0.5,
+     "wins": 2,
+     "ties": 9,
+     "losses": 0,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.01515151515151515,
+     "ci_low": -0.13636363636363635,
+     "ci_high": 0.09090909090909091,
+     "p_value": 1.0,
+     "wins": 1,
+     "ties": 9,
+     "losses": 1,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": 0.08181818181818182,
+     "ci_low": 0.0,
+     "ci_high": 0.2,
+     "p_value": 0.5,
+     "wins": 2,
+     "ties": 9,
+     "losses": 0,
+     "verdict": "no detectable difference"
+    }
+   ]
+  },
+  {
+   "name": "code_only",
+   "cases": 11,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.9090909090909091,
+     "recall_at_5": 0.8151515151515152,
+     "hit_at_1": 0.6363636363636364,
+     "mrr": 0.7803030303030304,
+     "ndcg_at_10": 0.7591145772931536
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.8636363636363636,
+     "recall_at_5": 0.7515151515151515,
+     "hit_at_1": 0.6363636363636364,
+     "mrr": 0.7681818181818181,
+     "ndcg_at_10": 0.7451438368555785
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.8196969696969696,
+     "recall_at_5": 0.6242424242424242,
+     "hit_at_1": 0.8181818181818182,
+     "mrr": 0.8712121212121212,
+     "ndcg_at_10": 0.7474868697474188
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.7696969696969697,
+     "recall_at_5": 0.6878787878787879,
+     "hit_at_1": 0.8181818181818182,
+     "mrr": 0.8515151515151516,
+     "ndcg_at_10": 0.7237743231309568
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.8727272727272727,
+     "recall_at_5": 0.7515151515151515,
+     "hit_at_1": 0.7272727272727273,
+     "mrr": 0.8636363636363636,
+     "ndcg_at_10": 0.7777807966323834
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.7696969696969697,
+     "recall_at_5": 0.7287878787878787,
+     "hit_at_1": 0.7272727272727273,
+     "mrr": 0.8409090909090909,
+     "ndcg_at_10": 0.7461650950309633
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.546969696969697,
+     "recall_at_5": 0.21212121212121213,
+     "hit_at_1": 0.0,
+     "mrr": 0.19009975531714662,
+     "ndcg_at_10": 0.2689408878325366
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.13013203712283114,
+     "recall_at_5": 0.06506601856141557,
+     "hit_at_1": 0.03566040978584131,
+     "mrr": 0.12536092243040833,
+     "ndcg_at_10": 0.07973620760283967
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": -0.10303030303030303,
+     "ci_low": -0.2424242424242424,
+     "ci_high": 0.01818181818181818,
+     "p_value": 0.25,
+     "wins": 1,
+     "ties": 7,
+     "losses": 3,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.045454545454545456,
+     "ci_low": -0.13636363636363635,
+     "ci_high": 0.0,
+     "p_value": 1.0,
+     "wins": 0,
+     "ties": 10,
+     "losses": 1,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.05,
+     "ci_low": -0.1590909090909091,
+     "ci_high": 0.03636363636363636,
+     "p_value": 0.5,
+     "wins": 1,
+     "ties": 8,
+     "losses": 2,
+     "verdict": "no detectable difference"
+    }
+   ]
+  }
+ ],
+ "diagnostics": {
+  "entry_points": {
+   "vector": 1.0,
+   "lexical": 0.9090909090909091,
+   "hybrid": 1.0
+  },
+  "reach_cases": 11,
+  "reach": [
+   {
+    "way": "dependents",
+    "found": 0.36363636363636365,
+    "files": 13.818181818181818
+   },
+   {
+    "way": "dependencies",
+    "found": 0.6515151515151515,
+    "files": 16.545454545454547
+   },
+   {
+    "way": "either",
+    "found": 0.9545454545454546,
+    "files": 26.09090909090909
+   },
+   {
+    "way": "similar",
+    "found": 0.9772727272727273,
+    "files": 26.09090909090909
+   },
+   {
+    "way": "same_folder",
+    "found": 0.16666666666666666,
+    "files": 18.636363636363637
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "flask-4045",
+   "title": "flask-4045",
+   "commit": null,
+   "parent": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/blueprints.py",
+    "tests/test_basic.py",
+    "tests/test_blueprints.py"
+   ],
+   "top": {
+    "vector": [
+     "src/flask/blueprints.py",
+     "docs/blueprints.rst",
+     "docs/errorhandling.rst",
+     "src/flask/wrappers.py",
+     "src/flask/app.py",
+     "tests/test_blueprints.py",
+     "docs/patterns/urlprocessors.rst",
+     "src/flask/debughelpers.py",
+     "docs/tutorial/templates.rst",
+     "src/flask/typing.py"
+    ],
+    "vector+graph": [
+     "src/flask/blueprints.py",
+     "docs/blueprints.rst",
+     "tests/test_blueprints.py",
+     "src/flask/app.py",
+     "src/flask/debughelpers.py",
+     "src/flask/wrappers.py",
+     "docs/errorhandling.rst",
+     "src/flask/scaffold.py",
+     "src/flask/typing.py",
+     "tests/test_basic.py"
+    ],
+    "lexical": [
+     "src/flask/blueprints.py",
+     "tests/test_blueprints.py",
+     "src/flask/helpers.py",
+     "docs/blueprints.rst",
+     "tests/test_cli.py",
+     "docs/tutorial/views.rst",
+     "CHANGES.rst",
+     "src/flask/scaffold.py",
+     "docs/cli.rst",
+     "tests/test_async.py"
+    ],
+    "lexical+graph": [
+     "src/flask/blueprints.py",
+     "tests/test_blueprints.py",
+     "src/flask/helpers.py",
+     "src/flask/app.py",
+     "src/flask/scaffold.py",
+     "tests/test_cli.py",
+     "examples/tutorial/flaskr/auth.py",
+     "src/flask/wrappers.py",
+     "docs/blueprints.rst",
+     "src/flask/debughelpers.py"
+    ],
+    "hybrid": [
+     "src/flask/blueprints.py",
+     "docs/blueprints.rst",
+     "tests/test_blueprints.py",
+     "src/flask/wrappers.py",
+     "CHANGES.rst",
+     "src/flask/app.py",
+     "docs/errorhandling.rst",
+     "docs/tutorial/views.rst",
+     "tests/test_cli.py",
+     "docs/patterns/urlprocessors.rst"
+    ],
+    "hybrid+graph": [
+     "src/flask/blueprints.py",
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "src/flask/app.py",
+     "src/flask/debughelpers.py",
+     "src/flask/scaffold.py",
+     "src/flask/wrappers.py",
+     "src/flask/typing.py",
+     "examples/tutorial/flaskr/auth.py",
+     "tests/test_cli.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.6666666666666666,
+    "vector+graph": 1.0,
+    "lexical": 0.6666666666666666,
+    "lexical+graph": 0.6666666666666666,
+    "hybrid": 0.6666666666666666,
+    "hybrid+graph": 0.6666666666666666
+   }
+  },
+  {
+   "id": "flask-4074",
+   "title": "flask-4074",
+   "commit": null,
+   "parent": "a541c2ac8b05c2b23e11bd8540088fce1abc2373",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/app.py",
+    "src/flask/blueprints.py",
+    "src/flask/helpers.py",
+    "src/flask/wrappers.py",
+    "tests/test_blueprints.py"
+   ],
+   "top": {
+    "vector": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "src/flask/blueprints.py",
+     "src/flask/app.py",
+     "docs/tutorial/views.rst",
+     "docs/patterns/urlprocessors.rst",
+     "src/flask/wrappers.py",
+     "docs/tutorial/blog.rst",
+     "tests/test_basic.py",
+     "src/flask/helpers.py"
+    ],
+    "vector+graph": [
+     "tests/test_blueprints.py",
+     "src/flask/blueprints.py",
+     "docs/blueprints.rst",
+     "src/flask/scaffold.py",
+     "src/flask/app.py",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "src/flask/helpers.py",
+     "docs/tutorial/views.rst",
+     "src/flask/wrappers.py",
+     "src/flask/debughelpers.py"
+    ],
+    "lexical": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "docs/tutorial/views.rst",
+     "tests/test_user_error_handler.py",
+     "docs/tutorial/blog.rst",
+     "tests/test_basic.py",
+     "examples/tutorial/flaskr/__init__.py",
+     "tests/test_testing.py",
+     "tests/test_async.py",
+     "docs/quickstart.rst"
+    ],
+    "lexical+graph": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "src/flask/scaffold.py",
+     "docs/tutorial/views.rst",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "tests/test_user_error_handler.py",
+     "docs/tutorial/blog.rst",
+     "src/flask/wrappers.py",
+     "tests/test_basic.py",
+     "src/flask/blueprints.py"
+    ],
+    "hybrid": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "docs/tutorial/views.rst",
+     "docs/tutorial/blog.rst",
+     "src/flask/blueprints.py",
+     "tests/test_basic.py",
+     "src/flask/app.py",
+     "tests/test_testing.py",
+     "docs/quickstart.rst",
+     "docs/patterns/urlprocessors.rst"
+    ],
+    "hybrid+graph": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "src/flask/blueprints.py",
+     "src/flask/scaffold.py",
+     "docs/tutorial/views.rst",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "docs/tutorial/blog.rst",
+     "src/flask/app.py",
+     "src/flask/wrappers.py",
+     "tests/test_basic.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.2,
+    "lexical+graph": 0.6,
+    "hybrid": 0.6,
+    "hybrid+graph": 0.8
+   }
+  },
+  {
+   "id": "flask-4160",
+   "title": "flask-4160",
+   "commit": null,
+   "parent": "06cf349bb8b69d9946c3a6a64d32eb552cc7c28b",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/json/__init__.py",
+    "tests/test_json.py"
+   ],
+   "top": {
+    "vector": [
+     "CHANGES.rst",
+     "src/flask/json/__init__.py",
+     "tests/test_json.py",
+     "src/flask/testing.py",
+     "src/flask/json/tag.py",
+     "tests/test_basic.py",
+     "docs/quickstart.rst",
+     "src/flask/app.py",
+     "tests/test_templating.py",
+     "tests/test_json_tag.py"
+    ],
+    "vector+graph": [
+     "CHANGES.rst",
+     "src/flask/json/__init__.py",
+     "tests/test_json.py",
+     "src/flask/json/tag.py",
+     "src/flask/testing.py",
+     "tests/test_basic.py",
+     "src/flask/app.py",
+     "src/flask/templating.py",
+     "tests/test_json_tag.py",
+     "src/flask/wrappers.py"
+    ],
+    "lexical": [
+     "src/flask/json/__init__.py",
+     "CHANGES.rst",
+     "tests/test_json.py",
+     "docs/api.rst",
+     "src/flask/json/tag.py",
+     "README.rst",
+     "setup.cfg",
+     "docs/errorhandling.rst",
+     "src/flask/app.py",
+     "examples/tutorial/README.rst"
+    ],
+    "lexical+graph": [
+     "src/flask/json/__init__.py",
+     "tests/test_json.py",
+     "CHANGES.rst",
+     "src/flask/json/tag.py",
+     "docs/api.rst",
+     "src/flask/config.py",
+     "src/flask/app.py",
+     "tests/test_basic.py",
+     "src/flask/testing.py",
+     "README.rst"
+    ],
+    "hybrid": [
+     "CHANGES.rst",
+     "src/flask/json/__init__.py",
+     "tests/test_json.py",
+     "src/flask/json/tag.py",
+     "docs/api.rst",
+     "tests/test_basic.py",
+     "src/flask/app.py",
+     "docs/quickstart.rst",
+     "tests/test_json_tag.py",
+     "tests/test_templating.py"
+    ],
+    "hybrid+graph": [
+     "CHANGES.rst",
+     "src/flask/json/__init__.py",
+     "tests/test_json.py",
+     "src/flask/json/tag.py",
+     "tests/test_basic.py",
+     "src/flask/app.py",
+     "docs/api.rst",
+     "tests/test_json_tag.py",
+     "src/flask/templating.py",
+     "src/flask/config.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "flask-4169",
+   "title": "flask-4169",
+   "commit": null,
+   "parent": "66d9d4fa8d07dd50e4cb3036a9ae5f92c4693b84",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/cli.py",
+    "tests/test_cli.py"
+   ],
+   "top": {
+    "vector": [
+     "tests/test_basic.py",
+     "src/flask/app.py",
+     "docs/errorhandling.rst",
+     "docs/api.rst",
+     "src/flask/cli.py",
+     "src/flask/scaffold.py",
+     "tests/test_user_error_handler.py",
+     "docs/reqcontext.rst",
+     "CHANGES.rst",
+     "src/flask/wrappers.py"
+    ],
+    "vector+graph": [
+     "tests/test_basic.py",
+     "src/flask/app.py",
+     "docs/errorhandling.rst",
+     "src/flask/debughelpers.py",
+     "src/flask/scaffold.py",
+     "docs/api.rst",
+     "src/flask/cli.py",
+     "src/flask/helpers.py",
+     "tests/test_user_error_handler.py",
+     "src/flask/wrappers.py"
+    ],
+    "lexical": [
+     "src/flask/cli.py",
+     "setup.cfg",
+     "src/flask/app.py",
+     "docs/server.rst",
+     "docs/cli.rst",
+     "docs/installation.rst",
+     "tests/test_basic.py",
+     "CHANGES.rst",
+     "CONTRIBUTING.rst",
+     "examples/tutorial/README.rst"
+    ],
+    "lexical+graph": [
+     "src/flask/cli.py",
+     "setup.cfg",
+     "src/flask/app.py",
+     "docs/server.rst",
+     "src/flask/helpers.py",
+     "src/flask/ctx.py",
+     "docs/cli.rst",
+     "tests/test_basic.py",
+     "src/flask/templating.py",
+     "docs/installation.rst"
+    ],
+    "hybrid": [
+     "src/flask/app.py",
+     "src/flask/cli.py",
+     "tests/test_basic.py",
+     "docs/errorhandling.rst",
+     "CHANGES.rst",
+     "docs/cli.rst",
+     "setup.cfg",
+     "docs/server.rst",
+     "src/flask/scaffold.py",
+     "docs/config.rst"
+    ],
+    "hybrid+graph": [
+     "src/flask/app.py",
+     "src/flask/cli.py",
+     "src/flask/templating.py",
+     "src/flask/ctx.py",
+     "tests/test_basic.py",
+     "src/flask/scaffold.py",
+     "src/flask/debughelpers.py",
+     "src/flask/helpers.py",
+     "src/flask/testing.py",
+     "src/flask/logging.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "flask-4544",
+   "title": "flask-4544",
+   "commit": null,
+   "parent": "dba2be9311d2abfd1b973c6bb578f416ee771fda",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/cli.py",
+    "tests/test_cli.py"
+   ],
+   "top": {
+    "vector": [
+     "src/flask/cli.py",
+     "CHANGES.rst",
+     "tests/test_cli.py",
+     "src/flask/app.py",
+     "docs/config.rst",
+     "docs/quickstart.rst",
+     "docs/cli.rst",
+     "docs/tutorial/tests.rst",
+     "src/flask/wrappers.py",
+     "examples/tutorial/flaskr/auth.py"
+    ],
+    "vector+graph": [
+     "src/flask/cli.py",
+     "CHANGES.rst",
+     "tests/test_cli.py",
+     "src/flask/app.py",
+     "src/flask/helpers.py",
+     "docs/config.rst",
+     "docs/quickstart.rst",
+     "src/flask/debughelpers.py",
+     "src/flask/wrappers.py",
+     "src/flask/testing.py"
+    ],
+    "lexical": [
+     "src/flask/cli.py",
+     "README.rst",
+     "setup.cfg",
+     "CONTRIBUTING.rst",
+     "CHANGES.rst",
+     "docs/installation.rst",
+     "requirements/tests-pallets-dev.txt",
+     "docs/cli.rst",
+     "docs/errorhandling.rst",
+     "tests/test_cli.py"
+    ],
+    "lexical+graph": [
+     "src/flask/cli.py",
+     "README.rst",
+     "setup.cfg",
+     "CONTRIBUTING.rst",
+     "tests/test_cli.py",
+     "CHANGES.rst",
+     "docs/installation.rst",
+     "requirements/tests-pallets-dev.txt",
+     "docs/cli.rst",
+     "docs/errorhandling.rst"
+    ],
+    "hybrid": [
+     "src/flask/cli.py",
+     "CHANGES.rst",
+     "tests/test_cli.py",
+     "docs/cli.rst",
+     "docs/quickstart.rst",
+     "docs/errorhandling.rst",
+     "docs/config.rst",
+     "src/flask/app.py",
+     "setup.cfg",
+     "docs/installation.rst"
+    ],
+    "hybrid+graph": [
+     "src/flask/cli.py",
+     "CHANGES.rst",
+     "tests/test_cli.py",
+     "docs/cli.rst",
+     "docs/quickstart.rst",
+     "src/flask/app.py",
+     "docs/errorhandling.rst",
+     "src/flask/helpers.py",
+     "docs/config.rst",
+     "setup.cfg"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "flask-4575",
+   "title": "flask-4575",
+   "commit": null,
+   "parent": "bd56d19b167822a9a23e2e9e2a07ccccc36baa8d",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/__init__.py",
+    "src/flask/app.py",
+    "src/flask/helpers.py",
+    "tests/test_helpers.py"
+   ],
+   "top": {
+    "vector": [
+     "tests/test_testing.py",
+     "docs/appcontext.rst",
+     "src/flask/app.py",
+     "src/flask/json/__init__.py",
+     "src/flask/ctx.py",
+     "examples/tutorial/flaskr/db.py",
+     "src/flask/cli.py",
+     "src/flask/views.py",
+     "docs/extensiondev.rst",
+     "tests/test_appctx.py"
+    ],
+    "vector+graph": [
+     "tests/test_testing.py",
+     "docs/appcontext.rst",
+     "src/flask/app.py",
+     "src/flask/json/__init__.py",
+     "src/flask/ctx.py",
+     "src/flask/cli.py",
+     "src/flask/testing.py",
+     "src/flask/globals.py",
+     "src/flask/signals.py",
+     "examples/tutorial/flaskr/db.py"
+    ],
+    "lexical": [
+     "src/flask/json/__init__.py",
+     "CHANGES.rst",
+     "docs/reqcontext.rst",
+     "docs/api.rst",
+     "docs/appcontext.rst",
+     "docs/patterns/methodoverrides.rst",
+     "tests/test_json.py",
+     "docs/async-await.rst",
+     "docs/tutorial/database.rst",
+     "docs/quickstart.rst"
+    ],
+    "lexical+graph": [
+     "src/flask/json/__init__.py",
+     "CHANGES.rst",
+     "src/flask/wrappers.py",
+     "docs/reqcontext.rst",
+     "tests/test_json.py",
+     "docs/api.rst",
+     "src/flask/json/tag.py",
+     "docs/appcontext.rst",
+     "docs/patterns/methodoverrides.rst",
+     "tests/test_appctx.py"
+    ],
+    "hybrid": [
+     "src/flask/json/__init__.py",
+     "docs/appcontext.rst",
+     "CHANGES.rst",
+     "docs/reqcontext.rst",
+     "src/flask/app.py",
+     "tests/test_json.py",
+     "docs/api.rst",
+     "docs/tutorial/database.rst",
+     "docs/extensiondev.rst",
+     "docs/patterns/deferredcallbacks.rst"
+    ],
+    "hybrid+graph": [
+     "src/flask/json/__init__.py",
+     "tests/test_json.py",
+     "docs/appcontext.rst",
+     "src/flask/wrappers.py",
+     "CHANGES.rst",
+     "src/flask/app.py",
+     "docs/reqcontext.rst",
+     "tests/test_testing.py",
+     "src/flask/testing.py",
+     "src/flask/ctx.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.25,
+    "vector+graph": 0.25,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.25,
+    "hybrid+graph": 0.25
+   }
+  },
+  {
+   "id": "flask-4642",
+   "title": "flask-4642",
+   "commit": null,
+   "parent": "97298e06fe19298c3ff9d2e0ed9ba70bb3fda2c8",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/app.py",
+    "src/flask/cli.py",
+    "src/flask/debughelpers.py",
+    "tests/test_cli.py"
+   ],
+   "top": {
+    "vector": [
+     "src/flask/cli.py",
+     "docs/cli.rst",
+     "tests/test_cli.py",
+     "docs/tutorial/factory.rst",
+     "docs/patterns/appfactories.rst",
+     "docs/appcontext.rst",
+     "docs/tutorial/database.rst",
+     "src/flask/app.py",
+     "src/flask/globals.py",
+     "src/flask/testing.py"
+    ],
+    "vector+graph": [
+     "src/flask/cli.py",
+     "tests/test_cli.py",
+     "docs/cli.rst",
+     "src/flask/helpers.py",
+     "docs/tutorial/factory.rst",
+     "src/flask/app.py",
+     "src/flask/globals.py",
+     "docs/patterns/appfactories.rst",
+     "src/flask/__main__.py",
+     "docs/appcontext.rst"
+    ],
+    "lexical": [
+     "src/flask/cli.py",
+     "docs/cli.rst",
+     "tests/test_cli.py",
+     "CHANGES.rst",
+     "docs/deploying/mod_wsgi.rst",
+     "docs/patterns/appfactories.rst",
+     "docs/installation.rst",
+     "docs/server.rst",
+     "docs/quickstart.rst",
+     "docs/shell.rst"
+    ],
+    "lexical+graph": [
+     "src/flask/cli.py",
+     "tests/test_cli.py",
+     "docs/cli.rst",
+     "CHANGES.rst",
+     "src/flask/helpers.py",
+     "tests/test_testing.py",
+     "docs/deploying/mod_wsgi.rst",
+     "src/flask/__main__.py",
+     "docs/patterns/appfactories.rst",
+     "src/flask/testing.py"
+    ],
+    "hybrid": [
+     "src/flask/cli.py",
+     "docs/cli.rst",
+     "tests/test_cli.py",
+     "docs/patterns/appfactories.rst",
+     "docs/tutorial/database.rst",
+     "docs/quickstart.rst",
+     "docs/tutorial/factory.rst",
+     "CHANGES.rst",
+     "docs/appcontext.rst",
+     "src/flask/testing.py"
+    ],
+    "hybrid+graph": [
+     "src/flask/cli.py",
+     "tests/test_cli.py",
+     "docs/cli.rst",
+     "docs/patterns/appfactories.rst",
+     "src/flask/helpers.py",
+     "tests/test_testing.py",
+     "src/flask/testing.py",
+     "docs/tutorial/database.rst",
+     "src/flask/app.py",
+     "src/flask/__main__.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.75,
+    "vector+graph": 0.75,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.75
+   }
+  },
+  {
+   "id": "flask-4935",
+   "title": "flask-4935",
+   "commit": null,
+   "parent": "fa1ee7066807c21256e90089731c548b313394d2",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/blueprints.py",
+    "tests/test_blueprints.py"
+   ],
+   "top": {
+    "vector": [
+     "tests/test_blueprints.py",
+     "tests/test_testing.py",
+     "docs/blueprints.rst",
+     "src/flask/app.py",
+     "docs/errorhandling.rst",
+     "src/flask/blueprints.py",
+     "docs/tutorial/blog.rst",
+     "docs/tutorial/views.rst",
+     "src/flask/wrappers.py",
+     "CHANGES.rst"
+    ],
+    "vector+graph": [
+     "tests/test_blueprints.py",
+     "tests/test_testing.py",
+     "src/flask/blueprints.py",
+     "docs/blueprints.rst",
+     "src/flask/app.py",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "src/flask/helpers.py",
+     "src/flask/scaffold.py",
+     "docs/errorhandling.rst",
+     "src/flask/wrappers.py"
+    ],
+    "lexical": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "tests/test_testing.py",
+     "tests/test_basic.py",
+     "tests/test_reqctx.py",
+     "docs/index.rst",
+     "docs/tutorial/blog.rst",
+     "src/flask/app.py",
+     "CHANGES.rst",
+     "docs/patterns/appdispatch.rst"
+    ],
+    "lexical+graph": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "tests/test_testing.py",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "src/flask/blueprints.py",
+     "tests/test_basic.py",
+     "tests/test_reqctx.py",
+     "src/flask/app.py",
+     "docs/index.rst",
+     "src/flask/scaffold.py"
+    ],
+    "hybrid": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "tests/test_testing.py",
+     "src/flask/app.py",
+     "docs/tutorial/blog.rst",
+     "src/flask/blueprints.py",
+     "tests/test_basic.py",
+     "CHANGES.rst",
+     "docs/errorhandling.rst",
+     "docs/tutorial/views.rst"
+    ],
+    "hybrid+graph": [
+     "tests/test_blueprints.py",
+     "docs/blueprints.rst",
+     "src/flask/blueprints.py",
+     "tests/test_testing.py",
+     "src/flask/app.py",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "src/flask/scaffold.py",
+     "docs/tutorial/blog.rst",
+     "src/flask/helpers.py",
+     "src/flask/ctx.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 0.5,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "flask-4992",
+   "title": "flask-4992",
+   "commit": null,
+   "parent": "4c288bc97ea371817199908d0d9b12de9dae327e",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/config.py",
+    "tests/test_config.py"
+   ],
+   "top": {
+    "vector": [
+     "src/flask/config.py",
+     "docs/config.rst",
+     "src/flask/scaffold.py",
+     "tests/test_config.py",
+     "src/flask/helpers.py",
+     "src/flask/json/__init__.py",
+     "docs/cli.rst",
+     "src/flask/cli.py",
+     "docs/patterns/packages.rst",
+     "docs/patterns/celery.rst"
+    ],
+    "vector+graph": [
+     "src/flask/config.py",
+     "tests/test_config.py",
+     "docs/config.rst",
+     "src/flask/scaffold.py",
+     "src/flask/app.py",
+     "src/flask/helpers.py",
+     "tests/test_helpers.py",
+     "src/flask/json/__init__.py",
+     "src/flask/__init__.py",
+     "src/flask/cli.py"
+    ],
+    "lexical": [
+     "src/flask/config.py",
+     "src/flask/scaffold.py",
+     "CHANGES.rst",
+     "src/flask/app.py",
+     "docs/config.rst",
+     "src/flask/json/__init__.py",
+     "src/flask/helpers.py",
+     "docs/tutorial/factory.rst",
+     "tests/test_config.py",
+     "docs/testing.rst"
+    ],
+    "lexical+graph": [
+     "src/flask/config.py",
+     "src/flask/scaffold.py",
+     "src/flask/app.py",
+     "tests/test_config.py",
+     "CHANGES.rst",
+     "src/flask/helpers.py",
+     "src/flask/templating.py",
+     "tests/test_helpers.py",
+     "src/flask/blueprints.py",
+     "tests/typing/typing_app_decorators.py"
+    ],
+    "hybrid": [
+     "src/flask/config.py",
+     "src/flask/scaffold.py",
+     "docs/config.rst",
+     "src/flask/helpers.py",
+     "src/flask/json/__init__.py",
+     "tests/test_config.py",
+     "CHANGES.rst",
+     "src/flask/app.py",
+     "docs/cli.rst",
+     "docs/tutorial/factory.rst"
+    ],
+    "hybrid+graph": [
+     "src/flask/config.py",
+     "src/flask/scaffold.py",
+     "tests/test_config.py",
+     "src/flask/app.py",
+     "src/flask/helpers.py",
+     "docs/config.rst",
+     "tests/test_helpers.py",
+     "src/flask/json/__init__.py",
+     "src/flask/templating.py",
+     "src/flask/__init__.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "flask-5014",
+   "title": "flask-5014",
+   "commit": null,
+   "parent": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/blueprints.py",
+    "tests/test_blueprints.py"
+   ],
+   "top": {
+    "vector": [
+     "src/flask/wrappers.py",
+     "tests/test_blueprints.py",
+     "src/flask/blueprints.py",
+     "src/flask/app.py",
+     "tests/test_cli.py",
+     "docs/blueprints.rst",
+     "docs/errorhandling.rst",
+     "src/flask/helpers.py",
+     "src/flask/scaffold.py",
+     "CHANGES.rst"
+    ],
+    "vector+graph": [
+     "src/flask/wrappers.py",
+     "tests/test_blueprints.py",
+     "src/flask/blueprints.py",
+     "src/flask/app.py",
+     "src/flask/helpers.py",
+     "src/flask/debughelpers.py",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "tests/test_basic.py",
+     "src/flask/scaffold.py",
+     "tests/test_cli.py"
+    ],
+    "lexical": [
+     "tests/test_blueprints.py",
+     "src/flask/blueprints.py",
+     "tests/test_cli.py",
+     "src/flask/app.py",
+     "src/flask/wrappers.py",
+     "CHANGES.rst",
+     "tests/test_helpers.py",
+     "tests/test_async.py",
+     "tests/test_appctx.py",
+     "docs/blueprints.rst"
+    ],
+    "lexical+graph": [
+     "tests/test_blueprints.py",
+     "src/flask/blueprints.py",
+     "src/flask/app.py",
+     "tests/test_cli.py",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "src/flask/scaffold.py",
+     "src/flask/wrappers.py",
+     "src/flask/helpers.py",
+     "src/flask/debughelpers.py",
+     "src/flask/cli.py"
+    ],
+    "hybrid": [
+     "tests/test_blueprints.py",
+     "src/flask/blueprints.py",
+     "src/flask/wrappers.py",
+     "tests/test_cli.py",
+     "src/flask/app.py",
+     "CHANGES.rst",
+     "docs/blueprints.rst",
+     "src/flask/scaffold.py",
+     "docs/errorhandling.rst",
+     "tests/test_async.py"
+    ],
+    "hybrid+graph": [
+     "tests/test_blueprints.py",
+     "src/flask/blueprints.py",
+     "src/flask/app.py",
+     "src/flask/wrappers.py",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "src/flask/scaffold.py",
+     "src/flask/debughelpers.py",
+     "src/flask/helpers.py",
+     "tests/test_cli.py",
+     "CHANGES.rst"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 1.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "flask-5063",
+   "title": "flask-5063",
+   "commit": null,
+   "parent": "182ce3dd15dfa3537391c3efaf9c3ff407d134d4",
+   "kind_of_change": null,
+   "localized": true,
+   "expected": [
+    "src/flask/cli.py",
+    "tests/test_cli.py"
+   ],
+   "top": {
+    "vector": [
+     "tests/test_testing.py",
+     "tests/test_basic.py",
+     "tests/test_blueprints.py",
+     "docs/api.rst",
+     "docs/quickstart.rst",
+     "src/flask/cli.py",
+     "CHANGES.rst",
+     "tests/test_cli.py",
+     "src/flask/app.py",
+     "src/flask/scaffold.py"
+    ],
+    "vector+graph": [
+     "tests/test_testing.py",
+     "tests/test_basic.py",
+     "tests/test_blueprints.py",
+     "src/flask/cli.py",
+     "src/flask/app.py",
+     "docs/api.rst",
+     "src/flask/testing.py",
+     "docs/quickstart.rst",
+     "src/flask/wrappers.py",
+     "src/flask/scaffold.py"
+    ],
+    "lexical": [
+     "docs/blueprints.rst",
+     "CHANGES.rst",
+     "src/flask/blueprints.py",
+     "docs/deploying/nginx.rst",
+     "tests/test_blueprints.py",
+     "src/flask/app.py",
+     "src/flask/cli.py",
+     "docs/deploying/apache-httpd.rst",
+     "docs/api.rst",
+     "tests/test_async.py"
+    ],
+    "lexical+graph": [
+     "docs/blueprints.rst",
+     "CHANGES.rst",
+     "src/flask/blueprints.py",
+     "tests/test_blueprints.py",
+     "src/flask/app.py",
+     "src/flask/scaffold.py",
+     "docs/deploying/nginx.rst",
+     "src/flask/cli.py",
+     "src/flask/helpers.py",
+     "docs/deploying/apache-httpd.rst"
+    ],
+    "hybrid": [
+     "tests/test_blueprints.py",
+     "CHANGES.rst",
+     "docs/api.rst",
+     "src/flask/cli.py",
+     "src/flask/app.py",
+     "docs/quickstart.rst",
+     "tests/test_basic.py",
+     "tests/test_testing.py",
+     "src/flask/scaffold.py",
+     "docs/tutorial/blog.rst"
+    ],
+    "hybrid+graph": [
+     "tests/test_blueprints.py",
+     "CHANGES.rst",
+     "docs/api.rst",
+     "src/flask/cli.py",
+     "src/flask/scaffold.py",
+     "tests/test_apps/blueprintapp/__init__.py",
+     "src/flask/app.py",
+     "src/flask/blueprints.py",
+     "src/flask/helpers.py",
+     "src/flask/wrappers.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  }
+ ],
+ "statement": [
+  "Following the code graph after the text search moved recall at 10 from 0.729 to 0.770. The 95% interval of the difference, 0 to +0.100, contains zero, so these cases do not show that the graph helps, or that it hurts.",
+  "With 11 cases, a difference below about 0.05 would probably go unnoticed.",
+  "Every ticket names an edited file or something defined in one, so these cases say nothing about tickets that do not.",
+  "In 11 cases more than one file was edited. From the one with the most changes, the graph leads to 95% of the others, among 26 files on average. As many files with the most similar code contain 98% of them.",
+  "This is the first time that these cases have been scored."
+ ]
+}

@@ -1,0 +1,2338 @@
+{
+ "id": "ledger",
+ "created_at": "2026-12-25T22:33:36.093192Z",
+ "dataset": {
+  "name": "ledger",
+  "title": "Larkspur Ledger, tickets as somebody would report them",
+  "origin": "demo",
+  "ticket_source": "written before the change, by this project",
+  "split": "held-out",
+  "cases": 20,
+  "corpus_files_mean": 121.9,
+  "expected_files_mean": 4.2,
+  "not_indexed": 0,
+  "localized_cases": 9,
+  "sites_resolved_share": 0.9523626243486499,
+  "excluded": {},
+  "sha256": "e5ce17d14a7c3a1e37ac53fbeaac8c900f8906022cba4ec9f3f05528af8873f7"
+ },
+ "code_commit": "1e97780765a18aeb60d63ceae7f84d7e7efed0a5",
+ "code_dirty": false,
+ "config_hash": "065b1965c990",
+ "embedding_model": "nomic-embed-text",
+ "embedding_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+ "scored_before": 0,
+ "parameters_changed": false,
+ "cuts": [
+  {
+   "name": "all",
+   "cases": 20,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.4125,
+     "recall_at_5": 0.2875,
+     "hit_at_1": 0.3,
+     "mrr": 0.44808386711327886,
+     "ndcg_at_10": 0.33565992376668147
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.35055555555555556,
+     "recall_at_5": 0.29,
+     "hit_at_1": 0.3,
+     "mrr": 0.4470574874686717,
+     "ndcg_at_10": 0.3207114106735004
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.6083333333333333,
+     "recall_at_5": 0.45999999999999996,
+     "hit_at_1": 0.4,
+     "mrr": 0.5744966583124478,
+     "ndcg_at_10": 0.4664316096518104
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.5805555555555555,
+     "recall_at_5": 0.485,
+     "hit_at_1": 0.4,
+     "mrr": 0.5703363940863941,
+     "ndcg_at_10": 0.45650007417821714
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.6675,
+     "recall_at_5": 0.3675,
+     "hit_at_1": 0.4,
+     "mrr": 0.5423809523809524,
+     "ndcg_at_10": 0.45282236222597894
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.6138888888888888,
+     "recall_at_5": 0.3675,
+     "hit_at_1": 0.4,
+     "mrr": 0.5340425139994106,
+     "ndcg_at_10": 0.43356819779789546
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.18527777777777776,
+     "recall_at_5": 0.165,
+     "hit_at_1": 0.15,
+     "mrr": 0.27092038214004843,
+     "ndcg_at_10": 0.16601124444805812
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.08203883735761894,
+     "recall_at_5": 0.0483731438554055,
+     "hit_at_1": 0.03440067912229048,
+     "mrr": 0.11338263872258547,
+     "ndcg_at_10": 0.05631494645977443
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": -0.05361111111111111,
+     "ci_low": -0.1716527777777778,
+     "ci_high": 0.025548611111111116,
+     "p_value": 0.4375,
+     "wins": 2,
+     "ties": 14,
+     "losses": 4,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.06194444444444444,
+     "ci_low": -0.20500000000000002,
+     "ci_high": 0.05361111111111111,
+     "p_value": 0.421875,
+     "wins": 3,
+     "ties": 13,
+     "losses": 4,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.027777777777777776,
+     "ci_low": -0.09444444444444444,
+     "ci_high": 0.025,
+     "p_value": 0.5,
+     "wins": 2,
+     "ties": 16,
+     "losses": 2,
+     "verdict": "no detectable difference"
+    }
+   ]
+  },
+  {
+   "name": "not_localized",
+   "cases": 11,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.255050505050505,
+     "recall_at_5": 0.14545454545454548,
+     "hit_at_1": 0.18181818181818182,
+     "mrr": 0.28136460687262826,
+     "ndcg_at_10": 0.19324213422387018
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.2323232323232323,
+     "recall_at_5": 0.16818181818181818,
+     "hit_at_1": 0.18181818181818182,
+     "mrr": 0.274953007518797,
+     "ndcg_at_10": 0.20194093751535017
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.6186868686868686,
+     "recall_at_5": 0.509090909090909,
+     "hit_at_1": 0.2727272727272727,
+     "mrr": 0.4860978203083466,
+     "ndcg_at_10": 0.43239330769500894
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.5984848484848485,
+     "recall_at_5": 0.509090909090909,
+     "hit_at_1": 0.2727272727272727,
+     "mrr": 0.4783894033894034,
+     "ndcg_at_10": 0.4303354110953872
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.6742424242424243,
+     "recall_at_5": 0.21818181818181817,
+     "hit_at_1": 0.18181818181818182,
+     "mrr": 0.34675324675324676,
+     "ndcg_at_10": 0.34174408134573436
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.6060606060606061,
+     "recall_at_5": 0.2545454545454545,
+     "hit_at_1": 0.18181818181818182,
+     "mrr": 0.33159244969589796,
+     "ndcg_at_10": 0.32470099658460927
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.045454545454545456,
+     "recall_at_5": 0.03636363636363637,
+     "hit_at_1": 0.0,
+     "mrr": 0.10232277272216606,
+     "ndcg_at_10": 0.03984523626899339
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.08215601813369318,
+     "recall_at_5": 0.04480379148115359,
+     "hit_at_1": 0.022386094397702977,
+     "mrr": 0.0795398461346008,
+     "ndcg_at_10": 0.048078331304406016
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": -0.06818181818181818,
+     "ci_low": -0.2727272727272727,
+     "ci_high": 0.06818181818181818,
+     "p_value": 1.0,
+     "wins": 1,
+     "ties": 9,
+     "losses": 1,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.022727272727272728,
+     "ci_low": -0.25,
+     "ci_high": 0.1590909090909091,
+     "p_value": 1.0,
+     "wins": 2,
+     "ties": 8,
+     "losses": 1,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.0202020202020202,
+     "ci_low": -0.12626262626262627,
+     "ci_high": 0.05555555555555555,
+     "p_value": 1.0,
+     "wins": 2,
+     "ties": 8,
+     "losses": 1,
+     "verdict": "no detectable difference"
+    }
+   ]
+  },
+  {
+   "name": "code_only",
+   "cases": 19,
+   "rows": [
+    {
+     "ranker": "vector",
+     "recall_at_10": 0.5538011695906433,
+     "recall_at_5": 0.3587719298245614,
+     "hit_at_1": 0.3157894736842105,
+     "mrr": 0.5202485380116959,
+     "ndcg_at_10": 0.42901387113395223
+    },
+    {
+     "ranker": "vector+graph",
+     "recall_at_10": 0.5216374269005848,
+     "recall_at_5": 0.36578947368421055,
+     "hit_at_1": 0.3157894736842105,
+     "mrr": 0.523541429330903,
+     "ndcg_at_10": 0.43085008945359465
+    },
+    {
+     "ranker": "lexical",
+     "recall_at_10": 0.7508771929824561,
+     "recall_at_5": 0.5429824561403509,
+     "hit_at_1": 0.42105263157894735,
+     "mrr": 0.6382205513784461,
+     "ndcg_at_10": 0.568771490659547
+    },
+    {
+     "ranker": "lexical+graph",
+     "recall_at_10": 0.7228070175438596,
+     "recall_at_5": 0.5640350877192982,
+     "hit_at_1": 0.42105263157894735,
+     "mrr": 0.61234335839599,
+     "ndcg_at_10": 0.5519151140346423
+    },
+    {
+     "ranker": "hybrid",
+     "recall_at_10": 0.8038011695906433,
+     "recall_at_5": 0.5271929824561403,
+     "hit_at_1": 0.42105263157894735,
+     "mrr": 0.6201754385964913,
+     "ndcg_at_10": 0.569904259705901
+    },
+    {
+     "ranker": "hybrid+graph",
+     "recall_at_10": 0.7289473684210526,
+     "recall_at_5": 0.46578947368421053,
+     "hit_at_1": 0.42105263157894735,
+     "mrr": 0.6047846889952153,
+     "ndcg_at_10": 0.5305604304698466
+    },
+    {
+     "ranker": "churn",
+     "recall_at_10": 0.2760233918128655,
+     "recall_at_5": 0.15087719298245614,
+     "hit_at_1": 0.2631578947368421,
+     "mrr": 0.336736415122638,
+     "ndcg_at_10": 0.2192874822171829
+    },
+    {
+     "ranker": "random",
+     "recall_at_10": 0.10215154971375419,
+     "recall_at_5": 0.05376105949704896,
+     "hit_at_1": 0.03170296876211146,
+     "mrr": 0.10981818551728244,
+     "ndcg_at_10": 0.06405598337640461
+    }
+   ],
+   "contrasts": [
+    {
+     "baseline": "hybrid",
+     "treatment": "hybrid+graph",
+     "metric": "recall_at_10",
+     "primary": true,
+     "mean_difference": -0.07485380116959064,
+     "ci_low": -0.20906432748538012,
+     "ci_high": 0.03940789473684211,
+     "p_value": 0.375,
+     "wins": 1,
+     "ties": 13,
+     "losses": 5,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "vector",
+     "treatment": "vector+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.03216374269005848,
+     "ci_low": -0.16812865497076027,
+     "ci_high": 0.07309941520467836,
+     "p_value": 0.734375,
+     "wins": 3,
+     "ties": 12,
+     "losses": 4,
+     "verdict": "no detectable difference"
+    },
+    {
+     "baseline": "lexical",
+     "treatment": "lexical+graph",
+     "metric": "recall_at_10",
+     "primary": false,
+     "mean_difference": -0.028070175438596495,
+     "ci_low": -0.07543859649122807,
+     "ci_high": 0.013157894736842105,
+     "p_value": 0.25,
+     "wins": 1,
+     "ties": 15,
+     "losses": 3,
+     "verdict": "no detectable difference"
+    }
+   ]
+  }
+ ],
+ "diagnostics": {
+  "entry_points": {
+   "vector": 0.7,
+   "lexical": 0.95,
+   "hybrid": 0.95
+  },
+  "reach_cases": 15,
+  "reach": [
+   {
+    "way": "dependents",
+    "found": 0.13333333333333333,
+    "files": 4.2
+   },
+   {
+    "way": "dependencies",
+    "found": 0.34907407407407404,
+    "files": 19.733333333333334
+   },
+   {
+    "way": "either",
+    "found": 0.4824074074074074,
+    "files": 23.933333333333334
+   },
+   {
+    "way": "similar",
+    "found": 0.3788888888888889,
+    "files": 23.933333333333334
+   },
+   {
+    "way": "same_folder",
+    "found": 0.030000000000000002,
+    "files": 10.266666666666667
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "T04",
+   "title": "Pressing Enter does nothing in the activity log",
+   "commit": "e1f631bc75cc490fd6dd246ddbbafa26fffafe1d",
+   "parent": "327d654edff8acf46c6a476b3d800dfecc9bd44e",
+   "kind_of_change": "one-file",
+   "localized": false,
+   "expected": [
+    "console/src/pages/ActivityPage.tsx"
+   ],
+   "top": {
+    "vector": [
+     "server/larkspur/store/accounts.py",
+     "console/src/pages/AccountsPage.tsx",
+     "server/larkspur/store/webhooks.py",
+     "server/larkspur/store/users.py",
+     "server/tests/test_ledger.py",
+     "docs/architecture.md",
+     "README.md",
+     "docs/api.md",
+     "server/larkspur/store/payouts.py",
+     "console/src/pages/ActivityPage.tsx"
+    ],
+    "vector+graph": [
+     "server/larkspur/store/accounts.py",
+     "console/src/pages/AccountsPage.tsx",
+     "server/larkspur/store/webhooks.py",
+     "server/larkspur/db.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/store/users.py",
+     "server/larkspur/handlers/accounts.py",
+     "server/larkspur/services/webhooks.py",
+     "docs/architecture.md",
+     "server/tests/helpers.py"
+    ],
+    "lexical": [
+     "console/src/pages/AccountsPage.tsx",
+     "console/src/pages/ActivityPage.tsx",
+     "server/tests/test_jobs.py",
+     "server/migrations/004_users.sql",
+     "console/src/pages/WebhooksPage.tsx",
+     "console/src/pages/UsersPage.tsx",
+     "console/src/pages/TransfersPage.tsx",
+     "server/larkspur/validate.py",
+     "console/src/components/DataTable.tsx",
+     "console/src/pages/FeesPage.tsx"
+    ],
+    "lexical+graph": [
+     "console/src/pages/AccountsPage.tsx",
+     "console/src/pages/ActivityPage.tsx",
+     "server/tests/test_jobs.py",
+     "console/src/App.tsx",
+     "server/migrations/004_users.sql",
+     "console/src/pages/WebhooksPage.tsx",
+     "console/src/components/DataTable.tsx",
+     "console/src/api/reports.ts",
+     "console/src/pages/UsersPage.tsx",
+     "console/src/api/accounts.ts"
+    ],
+    "hybrid": [
+     "console/src/pages/AccountsPage.tsx",
+     "console/src/pages/ActivityPage.tsx",
+     "server/tests/test_jobs.py",
+     "console/src/api/reports.ts",
+     "console/src/pages/WebhooksPage.tsx",
+     "README.md",
+     "server/larkspur/handlers/activity.py",
+     "server/migrations/004_users.sql",
+     "server/larkspur/services/activity.py",
+     "server/larkspur/validate.py"
+    ],
+    "hybrid+graph": [
+     "console/src/pages/AccountsPage.tsx",
+     "console/src/pages/ActivityPage.tsx",
+     "server/tests/test_jobs.py",
+     "console/src/api/reports.ts",
+     "console/src/App.tsx",
+     "console/src/pages/WebhooksPage.tsx",
+     "README.md",
+     "server/larkspur/handlers/activity.py",
+     "console/src/api/accounts.ts",
+     "console/src/api/types.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "T05",
+   "title": "Bank refuses the payout file because of some names",
+   "commit": "8baefc5c223b81e9c515b81174ed6e57ff94675a",
+   "parent": "e1f631bc75cc490fd6dd246ddbbafa26fffafe1d",
+   "kind_of_change": "indirect",
+   "localized": false,
+   "expected": [
+    "server/larkspur/util.py",
+    "server/tests/test_payouts.py"
+   ],
+   "top": {
+    "vector": [
+     "console/src/i18n/cs.json",
+     "server/larkspur/money.py",
+     "docs/architecture.md",
+     "config/base.yaml",
+     "docs/payout-runbook.md",
+     "console/src/format/money.ts",
+     "console/src/i18n/en.json",
+     "console/src/components/PayoutForm.tsx",
+     "config/production.yaml",
+     "server/larkspur/services/fx.py"
+    ],
+    "vector+graph": [
+     "console/src/i18n/cs.json",
+     "server/larkspur/money.py",
+     "console/src/i18n/index.tsx",
+     "docs/architecture.md",
+     "config/base.yaml",
+     "docs/payout-runbook.md",
+     "console/src/format/money.ts",
+     "server/larkspur/services/fx.py",
+     "server/tests/test_money.py",
+     "console/src/components/PayoutForm.tsx"
+    ],
+    "lexical": [
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "docs/architecture.md",
+     "server/tests/test_statements.py",
+     "README.md",
+     "console/src/pages/ReconciliationPage.tsx",
+     "docs/api.md",
+     "console/src/pages/StatementsPage.tsx",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/notify.py"
+    ],
+    "lexical+graph": [
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "docs/architecture.md",
+     "server/tests/test_statements.py",
+     "README.md",
+     "console/src/pages/ReconciliationPage.tsx",
+     "console/src/i18n/index.tsx",
+     "server/larkspur/services/payouts.py",
+     "docs/api.md",
+     "server/larkspur/services/recon.py"
+    ],
+    "hybrid": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_statements.py",
+     "console/src/components/PayoutForm.tsx",
+     "server/larkspur/services/notify.py",
+     "console/src/i18n/cs.json",
+     "server/tests/test_payouts.py",
+     "docs/api.md",
+     "config/base.yaml"
+    ],
+    "hybrid+graph": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_statements.py",
+     "console/src/components/PayoutForm.tsx",
+     "server/larkspur/services/notify.py",
+     "console/src/i18n/cs.json",
+     "console/src/i18n/index.tsx",
+     "server/larkspur/services/recon.py",
+     "server/tests/test_payouts.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.5,
+    "lexical+graph": 0.0,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "T07",
+   "title": "Payouts of some sellers show a code instead of the name",
+   "commit": "6a5ad7d08510851303034b57b0c7151408377405",
+   "parent": "54c427fd290200efc18e49652b176b9643ce78ae",
+   "kind_of_change": "contract",
+   "localized": true,
+   "expected": [
+    "console/src/api/types.ts",
+    "console/src/pages/PayoutsPage.tsx",
+    "server/larkspur/store/payouts.py",
+    "server/tests/test_payouts.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/handlers/payouts.py",
+     "server/larkspur/store/payouts.py",
+     "server/tests/test_payouts.py",
+     "config/staging.yaml",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/recon.py",
+     "server/tests/test_ledger.py"
+    ],
+    "vector+graph": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/store/payouts.py",
+     "server/larkspur/handlers/payouts.py",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/recon.py",
+     "config/staging.yaml",
+     "server/larkspur/services/accounts.py",
+     "server/larkspur/services/batches.py"
+    ],
+    "lexical": [
+     "docs/api.md",
+     "server/tests/test_ledger.py",
+     "server/larkspur/services/statements.py",
+     "docs/payout-runbook.md",
+     "server/tests/test_webhooks.py",
+     "server/larkspur/services/journal.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "console/src/i18n/en.json",
+     "server/tests/test_web.py",
+     "server/tests/test_transfers.py"
+    ],
+    "lexical+graph": [
+     "docs/api.md",
+     "server/tests/test_ledger.py",
+     "server/larkspur/services/statements.py",
+     "docs/payout-runbook.md",
+     "server/tests/helpers.py",
+     "server/larkspur/services/journal.py",
+     "server/tests/test_webhooks.py",
+     "server/tests/test_statements.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "server/larkspur/services/accounts.py"
+    ],
+    "hybrid": [
+     "docs/payout-runbook.md",
+     "server/tests/test_ledger.py",
+     "docs/api.md",
+     "console/src/i18n/en.json",
+     "console/src/pages/PayoutsPage.tsx",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "config/staging.yaml",
+     "server/larkspur/services/journal.py",
+     "server/larkspur/services/accounts.py"
+    ],
+    "hybrid+graph": [
+     "docs/payout-runbook.md",
+     "server/tests/test_ledger.py",
+     "docs/api.md",
+     "console/src/i18n/en.json",
+     "console/src/pages/PayoutsPage.tsx",
+     "docs/architecture.md",
+     "server/larkspur/services/journal.py",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/accounts.py",
+     "server/tests/helpers.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.25,
+    "lexical+graph": 0.25,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "T08",
+   "title": "Account search does not find names typed without accents",
+   "commit": "515e8877d39aab4470f5f86e4ad3763fe8c818dc",
+   "parent": "6a5ad7d08510851303034b57b0c7151408377405",
+   "kind_of_change": "one-file",
+   "localized": false,
+   "expected": [
+    "server/larkspur/store/accounts.py",
+    "server/tests/test_ledger.py"
+   ],
+   "top": {
+    "vector": [
+     "server/larkspur/util.py",
+     "server/larkspur/web/router.py",
+     "server/tests/test_util.py",
+     "console/src/format/money.ts",
+     "docs/api.md",
+     "server/tests/test_transfers.py",
+     "docs/architecture.md",
+     "server/larkspur/store/users.py",
+     "console/src/i18n/cs.json",
+     "server/larkspur/web/http.py"
+    ],
+    "vector+graph": [
+     "server/larkspur/util.py",
+     "server/tests/test_util.py",
+     "server/larkspur/web/router.py",
+     "console/src/format/money.ts",
+     "server/larkspur/services/recon.py",
+     "docs/api.md",
+     "server/larkspur/store/users.py",
+     "server/tests/test_transfers.py",
+     "docs/architecture.md",
+     "server/larkspur/store/accounts.py"
+    ],
+    "lexical": [
+     "server/tests/test_statements.py",
+     "server/tests/test_ledger.py",
+     "server/tests/test_util.py",
+     "docs/payout-runbook.md",
+     "README.md",
+     "server/tests/test_payouts.py",
+     "server/tests/test_transfers.py",
+     "console/src/api/client.ts",
+     "console/src/pages/StatementsPage.tsx",
+     "console/src/pages/PayoutsPage.tsx"
+    ],
+    "lexical+graph": [
+     "server/tests/test_statements.py",
+     "server/tests/test_ledger.py",
+     "server/tests/test_util.py",
+     "docs/payout-runbook.md",
+     "server/tests/helpers.py",
+     "README.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/util.py",
+     "server/tests/test_transfers.py"
+    ],
+    "hybrid": [
+     "server/tests/test_util.py",
+     "server/tests/test_statements.py",
+     "server/tests/test_transfers.py",
+     "server/tests/test_ledger.py",
+     "server/tests/test_payouts.py",
+     "docs/payout-runbook.md",
+     "server/larkspur/util.py",
+     "docs/architecture.md",
+     "server/larkspur/store/payouts.py",
+     "server/larkspur/store/accounts.py"
+    ],
+    "hybrid+graph": [
+     "server/tests/test_util.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/util.py",
+     "server/tests/test_transfers.py",
+     "server/tests/test_ledger.py",
+     "server/tests/test_payouts.py",
+     "server/tests/helpers.py",
+     "docs/payout-runbook.md",
+     "server/larkspur/store/accounts.py",
+     "server/larkspur/store/payouts.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "T09",
+   "title": "Uploading the same bank file twice makes a mess",
+   "commit": "8e750a6436e8e48082361b12d89c668d43775d5e",
+   "parent": "515e8877d39aab4470f5f86e4ad3763fe8c818dc",
+   "kind_of_change": "cross-cutting",
+   "localized": true,
+   "expected": [
+    "console/src/i18n/cs.json",
+    "console/src/i18n/en.json",
+    "docs/api.md",
+    "server/larkspur/services/recon.py",
+    "server/tests/test_statements.py"
+   ],
+   "top": {
+    "vector": [
+     "server/larkspur/services/recon.py",
+     "console/src/api/types.ts",
+     "server/tests/test_statements.py",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/services/batches.py",
+     "server/larkspur/services/fx.py",
+     "console/src/i18n/en.json",
+     "console/src/i18n/cs.json"
+    ],
+    "vector+graph": [
+     "server/larkspur/services/recon.py",
+     "server/tests/test_statements.py",
+     "console/src/api/types.ts",
+     "server/larkspur/services/batches.py",
+     "docs/payout-runbook.md",
+     "server/larkspur/handlers/recon.py",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/services/fx.py",
+     "console/src/api/reports.ts"
+    ],
+    "lexical": [
+     "console/src/pages/ReconciliationPage.tsx",
+     "docs/payout-runbook.md",
+     "server/larkspur/services/recon.py",
+     "console/src/i18n/en.json",
+     "console/src/api/types.ts",
+     "server/larkspur/app.py",
+     "server/larkspur/cli.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/handlers/recon.py",
+     "console/src/api/reports.ts"
+    ],
+    "lexical+graph": [
+     "console/src/pages/ReconciliationPage.tsx",
+     "docs/payout-runbook.md",
+     "server/larkspur/services/recon.py",
+     "console/src/api/types.ts",
+     "console/src/i18n/en.json",
+     "console/src/api/reports.ts",
+     "server/larkspur/app.py",
+     "server/larkspur/handlers/recon.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/cli.py"
+    ],
+    "hybrid": [
+     "server/larkspur/services/recon.py",
+     "docs/payout-runbook.md",
+     "console/src/api/types.ts",
+     "server/tests/test_statements.py",
+     "console/src/i18n/en.json",
+     "console/src/api/reports.ts",
+     "server/larkspur/handlers/recon.py",
+     "console/src/pages/ReconciliationPage.tsx",
+     "server/larkspur/cli.py",
+     "server/larkspur/services/batches.py"
+    ],
+    "hybrid+graph": [
+     "server/larkspur/services/recon.py",
+     "docs/payout-runbook.md",
+     "server/tests/test_statements.py",
+     "console/src/api/types.ts",
+     "server/larkspur/handlers/recon.py",
+     "console/src/api/reports.ts",
+     "server/larkspur/services/batches.py",
+     "console/src/i18n/en.json",
+     "console/src/pages/ReconciliationPage.tsx",
+     "server/larkspur/db.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.8,
+    "vector+graph": 0.4,
+    "lexical": 0.6,
+    "lexical+graph": 0.6,
+    "hybrid": 0.6,
+    "hybrid+graph": 0.6
+   }
+  },
+  {
+   "id": "T11",
+   "title": "The reason from the last failed payout is still in the box",
+   "commit": "7cf2e2b9abd7ce5def12ab4f9fa094e821f7da65",
+   "parent": "75f995eda82ff55b8516b3fa92b487a45009e19f",
+   "kind_of_change": "one-file",
+   "localized": false,
+   "expected": [
+    "console/src/pages/PayoutsPage.tsx"
+   ],
+   "top": {
+    "vector": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/journal.py",
+     "server/larkspur/services/payouts.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/services/webhooks.py",
+     "server/larkspur/handlers/payouts.py",
+     "server/tests/test_jobs.py"
+    ],
+    "vector+graph": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/services/journal.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/services/webhooks.py",
+     "server/larkspur/handlers/payouts.py",
+     "server/larkspur/store/payouts.py"
+    ],
+    "lexical": [
+     "console/src/i18n/en.json",
+     "console/src/pages/PayoutsPage.tsx",
+     "console/src/pages/ReconciliationPage.tsx",
+     "server/tests/test_payouts.py",
+     "docs/payout-runbook.md",
+     "server/larkspur/services/statements.py",
+     "console/src/pages/AccountDetailPage.tsx",
+     "console/src/components/Dialog.tsx",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/services/journal.py"
+    ],
+    "lexical+graph": [
+     "console/src/i18n/en.json",
+     "console/src/pages/PayoutsPage.tsx",
+     "console/src/pages/ReconciliationPage.tsx",
+     "console/src/i18n/index.tsx",
+     "server/tests/test_payouts.py",
+     "docs/payout-runbook.md",
+     "console/src/components/Dialog.tsx",
+     "server/larkspur/services/statements.py",
+     "console/src/pages/AccountDetailPage.tsx",
+     "server/larkspur/services/payouts.py"
+    ],
+    "hybrid": [
+     "console/src/i18n/en.json",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/journal.py",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/services/statements.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "server/larkspur/handlers/payouts.py",
+     "server/larkspur/services/notify.py",
+     "console/src/api/types.ts"
+    ],
+    "hybrid+graph": [
+     "console/src/i18n/en.json",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/index.tsx",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/services/journal.py",
+     "server/larkspur/services/statements.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "server/larkspur/handlers/payouts.py",
+     "server/larkspur/services/notify.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "T12",
+   "title": "Matching a bank line asks for an id I cannot find anywhere",
+   "commit": "c6e898ae9bc2d9c22b6ae5b34ed7ffb1f640de83",
+   "parent": "7cf2e2b9abd7ce5def12ab4f9fa094e821f7da65",
+   "kind_of_change": "contract",
+   "localized": true,
+   "expected": [
+    "console/src/api/reports.ts",
+    "console/src/api/types.ts",
+    "console/src/i18n/cs.json",
+    "console/src/i18n/en.json",
+    "console/src/pages/ReconciliationPage.tsx",
+    "docs/payout-runbook.md",
+    "server/larkspur/handlers/recon.py",
+    "server/larkspur/services/recon.py",
+    "server/tests/test_statements.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/payout-runbook.md",
+     "server/larkspur/services/recon.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/payouts.py",
+     "docs/architecture.md",
+     "server/larkspur/services/notify.py",
+     "server/tests/test_payouts.py",
+     "server/larkspur/store/payouts.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/webhooks.py"
+    ],
+    "vector+graph": [
+     "docs/payout-runbook.md",
+     "server/larkspur/services/recon.py",
+     "server/larkspur/services/payouts.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/store/payouts.py",
+     "server/larkspur/services/notify.py",
+     "server/tests/test_statements.py",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/handlers/recon.py"
+    ],
+    "lexical": [
+     "docs/payout-runbook.md",
+     "console/src/api/types.ts",
+     "server/larkspur/services/recon.py",
+     "server/migrations/005_integrations.sql",
+     "server/tests/test_statements.py",
+     "console/src/pages/ReconciliationPage.tsx",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/notify.py",
+     "console/src/api/reports.ts",
+     "docs/architecture.md"
+    ],
+    "lexical+graph": [
+     "docs/payout-runbook.md",
+     "console/src/api/types.ts",
+     "server/larkspur/services/recon.py",
+     "server/tests/test_statements.py",
+     "server/migrations/005_integrations.sql",
+     "console/src/api/reports.ts",
+     "console/src/pages/ReconciliationPage.tsx",
+     "server/larkspur/services/notify.py",
+     "console/src/i18n/en.json",
+     "console/src/api/accounts.ts"
+    ],
+    "hybrid": [
+     "docs/payout-runbook.md",
+     "server/larkspur/services/recon.py",
+     "console/src/i18n/en.json",
+     "console/src/api/types.ts",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/notify.py",
+     "docs/architecture.md",
+     "server/larkspur/services/payouts.py",
+     "console/src/api/reports.ts",
+     "server/migrations/005_integrations.sql"
+    ],
+    "hybrid+graph": [
+     "docs/payout-runbook.md",
+     "server/larkspur/services/recon.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_statements.py",
+     "console/src/api/types.ts",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/handlers/recon.py",
+     "server/larkspur/store/payouts.py",
+     "console/src/api/reports.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.4444444444444444,
+    "vector+graph": 0.5555555555555556,
+    "lexical": 0.7777777777777778,
+    "lexical+graph": 0.7777777777777778,
+    "hybrid": 0.6666666666666666,
+    "hybrid+graph": 0.7777777777777778
+   }
+  },
+  {
+   "id": "T15",
+   "title": "Printed statements include the menu and the buttons",
+   "commit": "594cab090183359253d8dd60f96924c59532b6d1",
+   "parent": "810d10e0ed829a421d9b4bc065c122179bfb7355",
+   "kind_of_change": "one-file",
+   "localized": false,
+   "expected": [
+    "console/src/styles/base.css"
+   ],
+   "top": {
+    "vector": [
+     "server/larkspur/store/journal.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/statements.py",
+     "console/src/styles/tables.css",
+     "docs/architecture.md",
+     "console/src/components/DataTable.tsx",
+     "server/larkspur/db.py",
+     "console/src/pages/StatementsPage.tsx",
+     "server/larkspur/services/journal.py",
+     "server/larkspur/jobs/nightly.py"
+    ],
+    "vector+graph": [
+     "server/larkspur/store/journal.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/db.py",
+     "console/src/styles/tables.css",
+     "server/larkspur/util.py",
+     "server/larkspur/services/journal.py",
+     "docs/architecture.md",
+     "server/larkspur/jobs/nightly.py",
+     "server/tests/test_ledger.py"
+    ],
+    "lexical": [
+     "console/src/pages/StatementsPage.tsx",
+     "server/tests/test_statements.py",
+     "console/src/components/DataTable.tsx",
+     "docs/payout-runbook.md",
+     "console/src/pages/PayoutsPage.tsx",
+     "console/src/pages/ReconciliationPage.tsx",
+     "console/src/pages/AccountDetailPage.tsx",
+     "console/src/pages/WebhooksPage.tsx",
+     "console/index.html",
+     "console/src/styles/tables.css"
+    ],
+    "lexical+graph": [
+     "console/src/pages/StatementsPage.tsx",
+     "server/tests/test_statements.py",
+     "console/src/components/DataTable.tsx",
+     "docs/payout-runbook.md",
+     "console/src/App.tsx",
+     "server/larkspur/services/statements.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "console/src/api/types.ts",
+     "console/src/api/reports.ts",
+     "console/src/format/dates.ts"
+    ],
+    "hybrid": [
+     "server/tests/test_statements.py",
+     "console/src/pages/StatementsPage.tsx",
+     "console/src/components/DataTable.tsx",
+     "console/src/styles/tables.css",
+     "server/larkspur/services/statements.py",
+     "docs/payout-runbook.md",
+     "console/src/pages/AccountDetailPage.tsx",
+     "console/src/pages/PayoutsPage.tsx",
+     "docs/architecture.md",
+     "console/index.html"
+    ],
+    "hybrid+graph": [
+     "server/tests/test_statements.py",
+     "console/src/pages/StatementsPage.tsx",
+     "server/larkspur/services/statements.py",
+     "console/src/components/DataTable.tsx",
+     "console/src/styles/tables.css",
+     "docs/payout-runbook.md",
+     "console/src/pages/AccountDetailPage.tsx",
+     "server/larkspur/util.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "console/src/components/index.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 0.0,
+    "lexical+graph": 0.0,
+    "hybrid": 0.0,
+    "hybrid+graph": 0.0
+   }
+  },
+  {
+   "id": "T17",
+   "title": "A frozen seller was paid out anyway",
+   "commit": "ed31d760609de1334e9fe76b46d50b534305ad59",
+   "parent": "f16879957cb3048504099ffb0cdf698c4c4e7986",
+   "kind_of_change": "one-file",
+   "localized": true,
+   "expected": [
+    "server/larkspur/store/payouts.py",
+    "server/tests/test_payouts.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_ledger.py",
+     "server/migrations/003_payouts.sql",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/services/journal.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/store/payouts.py"
+    ],
+    "vector+graph": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_ledger.py",
+     "server/migrations/003_payouts.sql",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/services/journal.py",
+     "server/larkspur/services/payouts.py",
+     "server/tests/test_statements.py"
+    ],
+    "lexical": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "server/larkspur/services/batches.py",
+     "docs/api.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "server/tests/test_ledger.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/store/payouts.py"
+    ],
+    "lexical+graph": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "server/larkspur/services/batches.py",
+     "docs/api.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/store/payouts.py",
+     "server/tests/test_statements.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/services/notify.py"
+    ],
+    "hybrid": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_ledger.py",
+     "server/larkspur/services/notify.py",
+     "server/tests/test_statements.py",
+     "docs/api.md",
+     "server/larkspur/services/batches.py",
+     "server/larkspur/store/payouts.py"
+    ],
+    "hybrid+graph": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_ledger.py",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/services/batches.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/store/payouts.py",
+     "server/larkspur/services/payouts.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 1.0,
+    "vector+graph": 0.5,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "T18",
+   "title": "Nobody is told when a nightly job fails",
+   "commit": "1db2d0f060ce27febbb1e52d18b710ba89f7baa4",
+   "parent": "e59a3eb2afd597766a057ba41f00bbce4e7157e5",
+   "kind_of_change": "indirect",
+   "localized": false,
+   "expected": [
+    "docs/architecture.md",
+    "server/larkspur/jobs/registry.py",
+    "server/larkspur/services/notify.py",
+    "server/tests/test_jobs.py"
+   ],
+   "top": {
+    "vector": [
+     "server/tests/test_jobs.py",
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/jobs/nightly.py",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/store/payouts.py",
+     "docs/api.md",
+     "server/larkspur/handlers/payouts.py"
+    ],
+    "vector+graph": [
+     "server/tests/test_jobs.py",
+     "docs/architecture.md",
+     "server/larkspur/jobs/registry.py",
+     "docs/payout-runbook.md",
+     "server/larkspur/jobs/nightly.py",
+     "server/larkspur/services/notify.py",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/cli.py",
+     "server/larkspur/store/payouts.py"
+    ],
+    "lexical": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/jobs/registry.py",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/services/webhooks.py",
+     "server/tests/test_jobs.py",
+     "docs/api.md",
+     "README.md",
+     "console/src/i18n/en.json"
+    ],
+    "lexical+graph": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/jobs/registry.py",
+     "server/larkspur/services/webhooks.py",
+     "server/tests/test_jobs.py",
+     "server/larkspur/cli.py",
+     "docs/api.md",
+     "README.md"
+    ],
+    "hybrid": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "server/tests/test_jobs.py",
+     "docs/api.md",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/services/notify.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/services/webhooks.py"
+    ],
+    "hybrid+graph": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "server/tests/test_jobs.py",
+     "server/larkspur/services/payouts.py",
+     "docs/api.md",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/jobs/registry.py",
+     "server/larkspur/services/webhooks.py",
+     "server/larkspur/jobs/nightly.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.75,
+    "vector+graph": 1.0,
+    "lexical": 0.75,
+    "lexical+graph": 0.75,
+    "hybrid": 0.75,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "T19",
+   "title": "Amounts in the downloaded statement are not numbers in Excel",
+   "commit": "938fd904ca4d8c5546750a7f3deacddb446ecde1",
+   "parent": "1db2d0f060ce27febbb1e52d18b710ba89f7baa4",
+   "kind_of_change": "contract",
+   "localized": false,
+   "expected": [
+    "config/base.yaml",
+    "docs/účetní-závěrka.md",
+    "server/larkspur/handlers/statements.py",
+    "server/larkspur/services/batches.py",
+    "server/larkspur/services/statements.py",
+    "server/tests/test_statements.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/architecture.md",
+     "console/src/format/money.ts",
+     "server/tests/test_statements.py",
+     "server/larkspur/money.py",
+     "server/larkspur/services/statements.py",
+     "console/src/i18n/cs.json",
+     "server/larkspur/services/journal.py",
+     "server/migrations/003_payouts.sql",
+     "console/src/components/Amount.tsx",
+     "docs/payout-runbook.md"
+    ],
+    "vector+graph": [
+     "docs/architecture.md",
+     "console/src/format/money.ts",
+     "server/tests/test_statements.py",
+     "server/larkspur/money.py",
+     "server/larkspur/services/statements.py",
+     "console/src/components/Amount.tsx",
+     "console/src/i18n/cs.json",
+     "server/larkspur/services/journal.py",
+     "server/migrations/003_payouts.sql",
+     "server/larkspur/services/fx.py"
+    ],
+    "lexical": [
+     "console/src/i18n/en.json",
+     "console/src/format/money.ts",
+     "docs/architecture.md",
+     "server/tests/test_statements.py",
+     "server/larkspur/money.py",
+     "server/migrations/006_bank_file_hash.sql",
+     "server/larkspur/handlers/statements.py",
+     "console/src/api/reports.ts",
+     "docs/payout-runbook.md",
+     "console/src/pages/StatementsPage.tsx"
+    ],
+    "lexical+graph": [
+     "console/src/i18n/en.json",
+     "console/src/format/money.ts",
+     "docs/architecture.md",
+     "console/src/i18n/index.tsx",
+     "server/tests/test_statements.py",
+     "server/larkspur/money.py",
+     "server/larkspur/services/statements.py",
+     "console/src/components/Amount.tsx",
+     "server/migrations/006_bank_file_hash.sql",
+     "server/larkspur/handlers/statements.py"
+    ],
+    "hybrid": [
+     "docs/architecture.md",
+     "console/src/format/money.ts",
+     "server/tests/test_statements.py",
+     "server/larkspur/money.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/services/journal.py",
+     "docs/payout-runbook.md",
+     "console/src/pages/StatementsPage.tsx",
+     "server/migrations/003_payouts.sql"
+    ],
+    "hybrid+graph": [
+     "docs/architecture.md",
+     "console/src/format/money.ts",
+     "server/tests/test_statements.py",
+     "server/larkspur/money.py",
+     "server/larkspur/services/statements.py",
+     "console/src/i18n/en.json",
+     "console/src/components/Amount.tsx",
+     "server/larkspur/services/journal.py",
+     "docs/payout-runbook.md",
+     "console/src/api/types.ts"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.3333333333333333,
+    "vector+graph": 0.3333333333333333,
+    "lexical": 0.3333333333333333,
+    "lexical+graph": 0.5,
+    "hybrid": 0.3333333333333333,
+    "hybrid+graph": 0.3333333333333333
+   }
+  },
+  {
+   "id": "T20",
+   "title": "The limit for a second approval makes no sense in korunas",
+   "commit": "cf6fa996635fa02860442e80a679a234f3982058",
+   "parent": "938fd904ca4d8c5546750a7f3deacddb446ecde1",
+   "kind_of_change": "cross-cutting",
+   "localized": true,
+   "expected": [
+    "config/base.yaml",
+    "config/staging.yaml",
+    "docs/payout-runbook.md",
+    "server/larkspur/services/payouts.py",
+    "server/tests/test_payouts.py",
+    "server/tests/test_web.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/architecture.md",
+     "server/larkspur/money.py",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "console/src/format/money.ts",
+     "docs/api.md",
+     "console/src/i18n/en.json",
+     "config/base.yaml",
+     "server/tests/test_statements.py",
+     "server/migrations/003_payouts.sql"
+    ],
+    "vector+graph": [
+     "docs/architecture.md",
+     "server/larkspur/money.py",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/fx.py",
+     "server/tests/test_money.py",
+     "console/src/format/money.ts",
+     "server/larkspur/services/statements.py",
+     "docs/api.md",
+     "server/larkspur/services/payouts.py"
+    ],
+    "lexical": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/payouts.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_statements.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "docs/api.md",
+     "server/larkspur/handlers/payouts.py",
+     "README.md"
+    ],
+    "lexical+graph": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/payouts.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_statements.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "server/larkspur/handlers/payouts.py",
+     "docs/api.md",
+     "server/larkspur/services/recon.py"
+    ],
+    "hybrid": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "docs/api.md",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/payouts.py",
+     "config/base.yaml",
+     "server/larkspur/money.py",
+     "console/src/i18n/cs.json"
+    ],
+    "hybrid+graph": [
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/payouts.py",
+     "docs/api.md",
+     "server/tests/test_statements.py",
+     "server/larkspur/money.py",
+     "server/larkspur/services/fx.py",
+     "config/base.yaml"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.6666666666666666,
+    "hybrid+graph": 0.6666666666666666
+   }
+  },
+  {
+   "id": "T21",
+   "title": "A line ignored by mistake cannot be matched any more",
+   "commit": "708765bf4214e19dc4390830125b1ee14ab07aa4",
+   "parent": "cf6fa996635fa02860442e80a679a234f3982058",
+   "kind_of_change": "one-file",
+   "localized": false,
+   "expected": [
+    "console/src/pages/ReconciliationPage.tsx"
+   ],
+   "top": {
+    "vector": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "console/src/api/reports.ts",
+     "server/larkspur/services/recon.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/notify.py",
+     "console/src/api/types.ts",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/handlers/payouts.py"
+    ],
+    "vector+graph": [
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "console/src/api/reports.ts",
+     "server/larkspur/services/recon.py",
+     "console/src/i18n/en.json",
+     "console/src/api/types.ts",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/store/payouts.py"
+    ],
+    "lexical": [
+     "console/src/pages/ReconciliationPage.tsx",
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "console/src/api/types.ts",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/recon.py",
+     "console/src/api/reports.ts",
+     "server/larkspur/app.py",
+     "docs/architecture.md",
+     "server/migrations/005_integrations.sql"
+    ],
+    "lexical+graph": [
+     "console/src/pages/ReconciliationPage.tsx",
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "console/src/api/types.ts",
+     "console/src/api/reports.ts",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/recon.py",
+     "server/larkspur/handlers/recon.py",
+     "console/src/i18n/index.tsx",
+     "console/src/App.tsx"
+    ],
+    "hybrid": [
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "console/src/api/reports.ts",
+     "server/larkspur/services/recon.py",
+     "docs/architecture.md",
+     "console/src/api/types.ts",
+     "server/tests/test_statements.py",
+     "console/src/i18n/cs.json",
+     "server/tests/test_payouts.py",
+     "console/src/pages/ReconciliationPage.tsx"
+    ],
+    "hybrid+graph": [
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "console/src/api/reports.ts",
+     "server/larkspur/services/recon.py",
+     "console/src/api/types.ts",
+     "docs/architecture.md",
+     "server/tests/test_statements.py",
+     "console/src/i18n/index.tsx",
+     "console/src/pages/ReconciliationPage.tsx",
+     "server/larkspur/services/payouts.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 1.0
+   }
+  },
+  {
+   "id": "T22",
+   "title": "Czech notifications write amounts the English way",
+   "commit": "82fa50b90592360d85c41bdf01b174f44a4e066f",
+   "parent": "708765bf4214e19dc4390830125b1ee14ab07aa4",
+   "kind_of_change": "contract",
+   "localized": false,
+   "expected": [
+    "server/larkspur/jobs/nightly.py",
+    "server/larkspur/money.py",
+    "server/larkspur/services/batches.py",
+    "server/larkspur/services/notify.py",
+    "server/larkspur/services/payouts.py",
+    "server/tests/test_jobs.py",
+    "server/tests/test_money.py",
+    "server/tests/test_payouts.py",
+    "server/tests/test_webhooks.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/architecture.md",
+     "console/src/format/money.ts",
+     "server/larkspur/money.py",
+     "config/base.yaml",
+     "console/src/i18n/cs.json",
+     "docs/payout-runbook.md",
+     "docs/api.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "console/src/components/Amount.tsx"
+    ],
+    "vector+graph": [
+     "docs/architecture.md",
+     "console/src/format/money.ts",
+     "server/larkspur/money.py",
+     "config/base.yaml",
+     "console/src/components/Amount.tsx",
+     "console/src/i18n/cs.json",
+     "docs/payout-runbook.md",
+     "server/tests/test_money.py",
+     "docs/api.md",
+     "console/src/i18n/en.json"
+    ],
+    "lexical": [
+     "server/larkspur/money.py",
+     "console/src/format/money.ts",
+     "config/base.yaml",
+     "console/src/api/admin.ts",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/handlers/users.py",
+     "console/src/components/Layout.tsx",
+     "docs/payout-runbook.md",
+     "console/src/api/types.ts",
+     "console/src/i18n/en.json"
+    ],
+    "lexical+graph": [
+     "server/larkspur/money.py",
+     "console/src/format/money.ts",
+     "config/base.yaml",
+     "server/tests/test_money.py",
+     "console/src/api/admin.ts",
+     "console/src/api/types.ts",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/handlers/users.py",
+     "console/src/components/Layout.tsx",
+     "console/src/components/Amount.tsx"
+    ],
+    "hybrid": [
+     "server/larkspur/money.py",
+     "console/src/format/money.ts",
+     "config/base.yaml",
+     "docs/architecture.md",
+     "docs/payout-runbook.md",
+     "server/larkspur/services/notify.py",
+     "console/src/i18n/en.json",
+     "docs/api.md",
+     "server/tests/test_money.py",
+     "server/larkspur/services/statements.py"
+    ],
+    "hybrid+graph": [
+     "server/larkspur/money.py",
+     "console/src/format/money.ts",
+     "server/tests/test_money.py",
+     "config/base.yaml",
+     "docs/architecture.md",
+     "console/src/components/Amount.tsx",
+     "docs/payout-runbook.md",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/services/fx.py",
+     "server/larkspur/services/statements.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.2222222222222222,
+    "vector+graph": 0.2222222222222222,
+    "lexical": 0.2222222222222222,
+    "lexical+graph": 0.3333333333333333,
+    "hybrid": 0.3333333333333333,
+    "hybrid+graph": 0.3333333333333333
+   }
+  },
+  {
+   "id": "T23",
+   "title": "Show when each user last signed in",
+   "commit": "d11c11375daf0e8c7925cb3abb640b20fcb37a5f",
+   "parent": "4bbb7dd247b821f3dae931992a1646a3358dfe2f",
+   "kind_of_change": "cross-cutting",
+   "localized": true,
+   "expected": [
+    "console/src/api/types.ts",
+    "console/src/i18n/cs.json",
+    "console/src/i18n/en.json",
+    "console/src/pages/UsersPage.tsx",
+    "server/larkspur/handlers/users.py",
+    "server/tests/test_webhooks.py"
+   ],
+   "top": {
+    "vector": [
+     "server/tests/test_payouts.py",
+     "server/larkspur/handlers/users.py",
+     "server/larkspur/store/transfers.py",
+     "docs/api.md",
+     "console/src/api/accounts.ts",
+     "server/larkspur/store/users.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/store/journal.py",
+     "server/tests/test_jobs.py",
+     "server/larkspur/services/statements.py"
+    ],
+    "vector+graph": [
+     "server/tests/test_payouts.py",
+     "server/larkspur/handlers/users.py",
+     "server/larkspur/store/transfers.py",
+     "server/larkspur/store/users.py",
+     "server/larkspur/services/accounts.py",
+     "docs/api.md",
+     "console/src/api/accounts.ts",
+     "server/larkspur/web/auth.py",
+     "server/larkspur/errors.py",
+     "server/larkspur/services/notify.py"
+    ],
+    "lexical": [
+     "console/src/format/dates.ts",
+     "console/src/i18n/en.json",
+     "server/larkspur/store/journal.py",
+     "console/src/pages/TransfersPage.tsx",
+     "console/src/pages/ActivityPage.tsx",
+     "server/larkspur/handlers/users.py",
+     "console/src/hooks/useSession.tsx",
+     "server/tests/test_webhooks.py",
+     "console/src/pages/UsersPage.tsx",
+     "server/larkspur/money.py"
+    ],
+    "lexical+graph": [
+     "console/src/format/dates.ts",
+     "console/src/i18n/en.json",
+     "server/larkspur/store/journal.py",
+     "console/src/pages/TransfersPage.tsx",
+     "console/src/pages/ActivityPage.tsx",
+     "console/src/pages/StatementsPage.tsx",
+     "console/src/api/types.ts",
+     "console/src/App.tsx",
+     "console/src/i18n/index.tsx",
+     "console/src/hooks/useSession.tsx"
+    ],
+    "hybrid": [
+     "server/larkspur/handlers/users.py",
+     "server/larkspur/store/journal.py",
+     "docs/api.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "server/tests/helpers.py",
+     "server/larkspur/services/statements.py",
+     "docs/architecture.md",
+     "server/tests/test_webhooks.py",
+     "server/larkspur/jobs/registry.py"
+    ],
+    "hybrid+graph": [
+     "server/larkspur/handlers/users.py",
+     "server/larkspur/store/journal.py",
+     "server/larkspur/store/users.py",
+     "docs/api.md",
+     "server/larkspur/web/auth.py",
+     "console/src/i18n/en.json",
+     "server/tests/helpers.py",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/statements.py",
+     "server/larkspur/services/notify.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.16666666666666666,
+    "vector+graph": 0.16666666666666666,
+    "lexical": 0.6666666666666666,
+    "lexical+graph": 0.3333333333333333,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.3333333333333333
+   }
+  },
+  {
+   "id": "T24",
+   "title": "The same mail arrives every ten minutes",
+   "commit": "772a6f9a16ea50afd5aa79a7b2aa5d05f5e7236d",
+   "parent": "d11c11375daf0e8c7925cb3abb640b20fcb37a5f",
+   "kind_of_change": "one-file",
+   "localized": false,
+   "expected": [
+    "server/larkspur/jobs/delivery.py",
+    "server/tests/test_jobs.py"
+   ],
+   "top": {
+    "vector": [
+     "server/tests/test_jobs.py",
+     "server/larkspur/services/holds.py",
+     "server/larkspur/jobs/nightly.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_transfers.py",
+     "docs/api.md",
+     "server/tests/test_ledger.py",
+     "server/larkspur/services/notify.py",
+     "console/src/api/accounts.ts",
+     "server/tests/test_payouts.py"
+    ],
+    "vector+graph": [
+     "server/tests/test_jobs.py",
+     "server/larkspur/services/holds.py",
+     "server/larkspur/jobs/nightly.py",
+     "server/larkspur/store/transfers.py",
+     "server/tests/test_transfers.py",
+     "server/larkspur/services/notify.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/jobs/registry.py",
+     "server/larkspur/util.py",
+     "server/larkspur/cli.py"
+    ],
+    "lexical": [
+     "docs/architecture.md",
+     "console/src/i18n/en.json",
+     "config/base.yaml",
+     "server/larkspur/services/notify.py",
+     "console/src/api/admin.ts",
+     "server/larkspur/handlers/users.py",
+     "server/larkspur/jobs/nightly.py",
+     "server/larkspur/services/holds.py",
+     "server/larkspur/jobs/registry.py",
+     "server/larkspur/jobs/delivery.py"
+    ],
+    "lexical+graph": [
+     "docs/architecture.md",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/notify.py",
+     "config/base.yaml",
+     "server/larkspur/handlers/users.py",
+     "server/larkspur/jobs/nightly.py",
+     "console/src/api/admin.ts",
+     "server/larkspur/jobs/delivery.py",
+     "server/larkspur/jobs/registry.py",
+     "server/larkspur/services/holds.py"
+    ],
+    "hybrid": [
+     "console/src/i18n/en.json",
+     "server/larkspur/services/holds.py",
+     "server/larkspur/jobs/nightly.py",
+     "server/larkspur/services/notify.py",
+     "docs/architecture.md",
+     "server/tests/test_jobs.py",
+     "config/base.yaml",
+     "server/tests/test_webhooks.py",
+     "server/tests/test_transfers.py",
+     "config/production.yaml"
+    ],
+    "hybrid+graph": [
+     "console/src/i18n/en.json",
+     "server/larkspur/services/holds.py",
+     "server/larkspur/jobs/nightly.py",
+     "server/larkspur/services/notify.py",
+     "console/src/i18n/index.tsx",
+     "server/tests/test_jobs.py",
+     "server/larkspur/store/transfers.py",
+     "server/tests/test_transfers.py",
+     "server/larkspur/util.py",
+     "docs/architecture.md"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.5
+   }
+  },
+  {
+   "id": "T25",
+   "title": "No payout batches on Saturdays and Sundays",
+   "commit": "7a3e7679cf819fdbabc30dc7adf6abc3bb55acea",
+   "parent": "772a6f9a16ea50afd5aa79a7b2aa5d05f5e7236d",
+   "kind_of_change": "indirect",
+   "localized": true,
+   "expected": [
+    "config/base.yaml",
+    "docs/architecture.md",
+    "docs/payout-runbook.md",
+    "server/larkspur/jobs/nightly.py",
+    "server/larkspur/util.py",
+    "server/tests/test_payouts.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/payout-runbook.md",
+     "config/base.yaml",
+     "server/larkspur/jobs/nightly.py",
+     "server/larkspur/handlers/payouts.py",
+     "server/larkspur/services/batches.py",
+     "config/production.yaml",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "console/src/api/payouts.ts",
+     "docs/architecture.md"
+    ],
+    "vector+graph": [
+     "docs/payout-runbook.md",
+     "config/base.yaml",
+     "server/larkspur/jobs/nightly.py",
+     "server/larkspur/services/batches.py",
+     "server/larkspur/handlers/payouts.py",
+     "server/larkspur/util.py",
+     "server/larkspur/store/payouts.py",
+     "server/tests/test_payouts.py",
+     "config/production.yaml",
+     "server/larkspur/services/statements.py"
+    ],
+    "lexical": [
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "config/base.yaml",
+     "server/tests/test_statements.py",
+     "docs/architecture.md",
+     "console/src/api/client.ts",
+     "console/src/pages/PayoutBatchesPage.tsx",
+     "console/src/i18n/cs.json",
+     "console/src/api/reports.ts"
+    ],
+    "lexical+graph": [
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "config/base.yaml",
+     "server/tests/test_statements.py",
+     "console/src/i18n/index.tsx",
+     "docs/architecture.md",
+     "console/src/api/client.ts",
+     "server/larkspur/services/batches.py",
+     "console/src/api/reports.ts"
+    ],
+    "hybrid": [
+     "docs/payout-runbook.md",
+     "config/base.yaml",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/batches.py",
+     "docs/architecture.md",
+     "console/src/i18n/cs.json",
+     "console/src/api/payouts.ts",
+     "server/larkspur/handlers/payouts.py",
+     "console/src/pages/PayoutBatchesPage.tsx"
+    ],
+    "hybrid+graph": [
+     "docs/payout-runbook.md",
+     "config/base.yaml",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/batches.py",
+     "docs/architecture.md",
+     "console/src/i18n/cs.json",
+     "console/src/i18n/index.tsx",
+     "console/src/api/payouts.ts",
+     "server/larkspur/handlers/payouts.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.8333333333333334,
+    "vector+graph": 0.8333333333333334,
+    "lexical": 0.6666666666666666,
+    "lexical+graph": 0.6666666666666666,
+    "hybrid": 0.6666666666666666,
+    "hybrid+graph": 0.6666666666666666
+   }
+  },
+  {
+   "id": "T26",
+   "title": "Reversed entries still offer the Reverse button",
+   "commit": "25c8ed2354559755cb026e7a390156e12aa98bc5",
+   "parent": "7a3e7679cf819fdbabc30dc7adf6abc3bb55acea",
+   "kind_of_change": "contract",
+   "localized": true,
+   "expected": [
+    "console/src/api/types.ts",
+    "console/src/i18n/cs.json",
+    "console/src/i18n/en.json",
+    "console/src/pages/JournalPage.tsx",
+    "server/larkspur/store/journal.py",
+    "server/tests/test_ledger.py"
+   ],
+   "top": {
+    "vector": [
+     "server/larkspur/services/journal.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/store/journal.py",
+     "server/larkspur/handlers/journal.py",
+     "console/src/i18n/en.json",
+     "docs/payout-runbook.md",
+     "server/larkspur/services/transfers.py",
+     "server/migrations/001_ledger.sql",
+     "server/tests/test_transfers.py",
+     "docs/architecture.md"
+    ],
+    "vector+graph": [
+     "server/larkspur/services/journal.py",
+     "server/larkspur/store/journal.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/handlers/journal.py",
+     "server/larkspur/services/transfers.py",
+     "console/src/i18n/en.json",
+     "server/tests/test_transfers.py",
+     "server/larkspur/services/accounts.py",
+     "docs/payout-runbook.md",
+     "server/tests/helpers.py"
+    ],
+    "lexical": [
+     "console/src/pages/JournalPage.tsx",
+     "console/src/pages/TransfersPage.tsx",
+     "console/src/hooks/useApi.ts",
+     "console/src/i18n/en.json",
+     "console/src/pages/AccountDetailPage.tsx",
+     "console/src/pages/ReconciliationPage.tsx",
+     "console/src/pages/UsersPage.tsx",
+     "server/migrations/001_ledger.sql",
+     "console/src/pages/WebhooksPage.tsx",
+     "console/src/api/types.ts"
+    ],
+    "lexical+graph": [
+     "console/src/pages/JournalPage.tsx",
+     "console/src/pages/TransfersPage.tsx",
+     "console/src/hooks/useApi.ts",
+     "console/src/App.tsx",
+     "console/src/i18n/en.json",
+     "console/src/api/accounts.ts",
+     "console/src/pages/AccountDetailPage.tsx",
+     "console/src/api/types.ts",
+     "console/src/pages/ReconciliationPage.tsx",
+     "console/src/pages/UsersPage.tsx"
+    ],
+    "hybrid": [
+     "console/src/i18n/en.json",
+     "console/src/pages/TransfersPage.tsx",
+     "server/tests/test_ledger.py",
+     "console/src/pages/JournalPage.tsx",
+     "server/larkspur/services/journal.py",
+     "server/migrations/001_ledger.sql",
+     "server/larkspur/handlers/journal.py",
+     "server/larkspur/store/journal.py",
+     "console/src/pages/ReconciliationPage.tsx",
+     "console/src/api/types.ts"
+    ],
+    "hybrid+graph": [
+     "console/src/i18n/en.json",
+     "console/src/pages/TransfersPage.tsx",
+     "server/tests/test_ledger.py",
+     "console/src/i18n/index.tsx",
+     "server/larkspur/services/journal.py",
+     "console/src/pages/JournalPage.tsx",
+     "server/larkspur/store/journal.py",
+     "console/src/api/accounts.ts",
+     "server/larkspur/handlers/journal.py",
+     "server/migrations/001_ledger.sql"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.5,
+    "vector+graph": 0.5,
+    "lexical": 0.5,
+    "lexical+graph": 0.5,
+    "hybrid": 0.8333333333333334,
+    "hybrid+graph": 0.6666666666666666
+   }
+  },
+  {
+   "id": "T27",
+   "title": "Make payouts that are stuck at the bank stand out",
+   "commit": "960797241fa76d551e6c090483f2cb4c77444f92",
+   "parent": "25c8ed2354559755cb026e7a390156e12aa98bc5",
+   "kind_of_change": "cross-cutting",
+   "localized": true,
+   "expected": [
+    "config/base.yaml",
+    "console/src/api/types.ts",
+    "console/src/i18n/cs.json",
+    "console/src/i18n/en.json",
+    "console/src/pages/PayoutsPage.tsx",
+    "console/src/styles/tables.css",
+    "docs/payout-runbook.md",
+    "server/larkspur/handlers/payouts.py",
+    "server/larkspur/services/payouts.py",
+    "server/tests/test_payouts.py"
+   ],
+   "top": {
+    "vector": [
+     "docs/payout-runbook.md",
+     "server/larkspur/store/payouts.py",
+     "docs/architecture.md",
+     "console/src/i18n/en.json",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/notify.py",
+     "console/src/i18n/cs.json",
+     "server/larkspur/services/payouts.py",
+     "console/src/api/types.ts",
+     "server/larkspur/handlers/payouts.py"
+    ],
+    "vector+graph": [
+     "docs/payout-runbook.md",
+     "server/larkspur/store/payouts.py",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/recon.py",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/services/batches.py",
+     "server/larkspur/handlers/payouts.py"
+    ],
+    "lexical": [
+     "console/src/i18n/en.json",
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/batches.py",
+     "server/larkspur/services/notify.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/recon.py",
+     "server/tests/test_jobs.py",
+     "server/larkspur/services/payouts.py"
+    ],
+    "lexical+graph": [
+     "console/src/i18n/en.json",
+     "docs/payout-runbook.md",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "console/src/i18n/index.tsx",
+     "server/larkspur/services/batches.py",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/services/payouts.py",
+     "server/tests/test_statements.py",
+     "server/larkspur/services/recon.py"
+    ],
+    "hybrid": [
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/store/payouts.py",
+     "server/larkspur/services/payouts.py",
+     "server/tests/test_statements.py",
+     "server/tests/test_jobs.py",
+     "console/src/i18n/cs.json"
+    ],
+    "hybrid+graph": [
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "docs/architecture.md",
+     "server/tests/test_payouts.py",
+     "server/larkspur/services/notify.py",
+     "server/larkspur/services/payouts.py",
+     "server/larkspur/store/payouts.py",
+     "console/src/i18n/index.tsx",
+     "server/larkspur/services/recon.py",
+     "server/larkspur/services/batches.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.7,
+    "vector+graph": 0.5,
+    "lexical": 0.4,
+    "lexical+graph": 0.4,
+    "hybrid": 0.5,
+    "hybrid+graph": 0.4
+   }
+  },
+  {
+   "id": "T28",
+   "title": "Show only the frozen accounts",
+   "commit": "5d9a44726632d1578f9da3204df9b4110138c715",
+   "parent": "ff89cea408879a03b17598ab9031bad0ab8665ae",
+   "kind_of_change": "one-file",
+   "localized": false,
+   "expected": [
+    "console/src/pages/AccountsPage.tsx"
+   ],
+   "top": {
+    "vector": [
+     "server/tests/test_payouts.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/store/payouts.py",
+     "console/src/i18n/en.json",
+     "docs/payout-runbook.md",
+     "server/larkspur/store/transfers.py",
+     "server/larkspur/services/journal.py",
+     "docs/architecture.md",
+     "server/tests/test_jobs.py",
+     "server/larkspur/handlers/accounts.py"
+    ],
+    "vector+graph": [
+     "server/tests/test_payouts.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/store/payouts.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/accounts.py",
+     "docs/payout-runbook.md",
+     "server/larkspur/services/journal.py",
+     "server/larkspur/services/holds.py",
+     "server/larkspur/store/transfers.py",
+     "server/larkspur/store/accounts.py"
+    ],
+    "lexical": [
+     "console/src/pages/PayoutsPage.tsx",
+     "server/tests/test_payouts.py",
+     "console/src/pages/AccountsPage.tsx",
+     "docs/payout-runbook.md",
+     "server/larkspur/store/payouts.py",
+     "server/tests/test_ledger.py",
+     "console/src/pages/AccountDetailPage.tsx",
+     "console/src/i18n/en.json",
+     "console/src/pages/TransfersPage.tsx",
+     "server/larkspur/services/journal.py"
+    ],
+    "lexical+graph": [
+     "console/src/pages/PayoutsPage.tsx",
+     "server/tests/test_payouts.py",
+     "console/src/pages/AccountsPage.tsx",
+     "docs/payout-runbook.md",
+     "server/larkspur/store/payouts.py",
+     "console/src/api/payouts.ts",
+     "console/src/App.tsx",
+     "server/tests/test_ledger.py",
+     "console/src/api/accounts.ts",
+     "server/larkspur/services/payouts.py"
+    ],
+    "hybrid": [
+     "server/tests/test_payouts.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/store/payouts.py",
+     "docs/payout-runbook.md",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/journal.py",
+     "console/src/pages/PayoutsPage.tsx",
+     "console/src/pages/AccountsPage.tsx",
+     "docs/api.md",
+     "console/src/api/accounts.ts"
+    ],
+    "hybrid+graph": [
+     "server/tests/test_payouts.py",
+     "server/tests/test_ledger.py",
+     "server/larkspur/store/payouts.py",
+     "server/larkspur/services/payouts.py",
+     "docs/payout-runbook.md",
+     "server/larkspur/services/accounts.py",
+     "server/larkspur/services/journal.py",
+     "console/src/i18n/en.json",
+     "server/larkspur/services/batches.py",
+     "server/larkspur/store/accounts.py"
+    ]
+   },
+   "recall_at_10": {
+    "vector": 0.0,
+    "vector+graph": 0.0,
+    "lexical": 1.0,
+    "lexical+graph": 1.0,
+    "hybrid": 1.0,
+    "hybrid+graph": 0.0
+   }
+  }
+ ],
+ "statement": [
+  "Following the code graph after the text search moved recall at 10 from 0.667 to 0.614. The 95% interval of the difference, −0.172 to +0.026, contains zero, so these cases do not show that the graph helps, or that it hurts.",
+  "With 20 cases, a difference below about 0.099 would probably go unnoticed.",
+  "An edited file or something defined in one is named in 9 of 20 tickets. For the rest, recall at 10 goes from 0.674 to 0.606 with the graph: no detectable difference.",
+  "In 15 cases more than one file was edited. From the one with the most changes, the graph leads to 48% of the others, among 24 files on average. As many files with the most similar code contain 38% of them.",
+  "This is the first time that these cases have been scored."
+ ]
+}

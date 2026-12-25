@@ -4,6 +4,9 @@ Paste a ticket and point it at a git repository. Blast Radius answers with a bri
 depends on it, what could go wrong, and a plan that a person approves or sends back. Every statement points to a line of
 code. Everything runs on your own computer, the language model included.
 
+**[Watch a recorded run in the browser](https://danielhurnik.github.io/blast-radius/)**. It is the real page, playing back
+what the real program said. To use it on your own tickets, [run it](#run-it).
+
 ![A ticket is analysed: the search finds five files, the code graph adds what depends on them, a small model judges each piece, a check finds a wrong file name, and a person decides](docs/media/demo.png)
 
 *Recorded from a real run with `npm run demo:capture`: TODO(run). Waiting times are cut; the page shows the measured
@@ -18,6 +21,11 @@ and the question is how many of the files that the change then edited are among 
 
 | Cases from | Cases | Text search | With the graph | Difference (95% interval) | Verdict |
 |---|--:|--:|--:|--:|---|
+| Hono (commit messages, written after the change) | 60 | 0.632 | 0.668 | +0.037 (+0.002 to +0.076) | no detectable difference |
+| Requests (GitHub issues, collected by SWE-bench) | 44 | 0.832 | 0.880 | +0.048 (−0.011 to +0.107) | no detectable difference |
+| Flask (GitHub issues, collected by SWE-bench) | 11 | 0.729 | 0.770 | +0.041 (0 to +0.100) | no detectable difference |
+| Larkspur Ledger, tickets as somebody would report them (written before the change, by this project) | 20 | 0.667 | 0.614 | −0.054 (−0.172 to +0.026) | no detectable difference |
+| Larkspur Ledger, tickets as a developer would write them (written before the change, by this project) | 20 | 0.809 | 0.752 | −0.057 (−0.133 to +0.008) | no detectable difference |
 <!-- evals:end -->
 
 TODO(run): one sentence. "Files that were edited" stands in for "files that are affected", and a file that only had to
@@ -70,6 +78,7 @@ your own tickets and repositories, or double-click `Run-Demo.cmd` instead of typ
 | `npm run demo -- --scripted` | the demo without Ollama; the answers are canned, and marked as such everywhere |
 | `npm run blast index C:\path\to\repository` | index a repository of your own |
 | `npm run doctor` | check what is missing |
+| `npm run replay` | build the page that plays the recording in [`docs/replay`](docs/replay) without any server |
 | `npm run stop` | end everything that was left running |
 | `npm run reset` | delete everything that was stored |
 
