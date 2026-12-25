@@ -1,0 +1,27 @@
+# Every parameter of the retriever. Chosen before the first held-out eval run and not tuned on held-out cases.
+# The hash of this file is printed with every eval result and stored with every run (docs/evals.md).
+
+[text]
+max_terms = 64              # distinct search terms taken from a ticket
+max_query_chars = 5000      # the embedding model sees at most this much of a ticket
+
+[search]
+files = 50                  # length of each text ranking, in files
+chunks_per_file = 3         # best chunks kept per file; their symbols are where the graph walk starts
+exact_below_chunks = 20000  # up to this size every chunk is compared; above it the vector index is used
+
+[fusion]
+rrf_k = 60                  # the usual constant for reciprocal rank fusion
+
+[graph]
+seed_files = 10             # files of the text ranking the walk starts from
+hops = 2
+decay = 0.5                 # factor per hop
+beta = 0.5                  # weight of the graph in the final score, the text has the rest; 0 gives the text ranking back
+
+[evidence]
+max_items = 12
+max_chars = 700             # per snippet
+dependents = 4              # places kept for files found only by following the graph towards dependents
+tests = 6                   # tests listed beside the evidence; the model does not judge them
+ranked_files = 24           # length of the ranking returned to the UI

@@ -1,0 +1,63 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "engine",
+  "projectType": "application",
+  "sourceRoot": "services/engine/src",
+  "tags": ["lang:python", "type:service"],
+  "targets": {
+    "openapi": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../tools/uv.mjs run --locked python -X utf8 -m blast_radius.api.export openapi.json",
+        "cwd": "services/engine"
+      },
+      "cache": true,
+      "inputs": ["python"],
+      "outputs": ["{projectRoot}/openapi.json"]
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../tools/uv.mjs run --locked python -X utf8 -m pytest tests/unit tests/security",
+        "cwd": "services/engine"
+      },
+      "cache": true,
+      "inputs": ["pythonTests"]
+    },
+    "test-integration": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../tools/uv.mjs run --locked python -X utf8 -m pytest tests/integration",
+        "cwd": "services/engine"
+      },
+      "cache": true,
+      "inputs": ["pythonTests"]
+    },
+    "test-e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../tools/uv.mjs run --locked python -X utf8 -m pytest tests/e2e",
+        "cwd": "services/engine"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "node ../../tools/uv.mjs run --locked ruff check .",
+          "node ../../tools/uv.mjs run --locked ruff format --check ."
+        ],
+        "parallel": false,
+        "cwd": "services/engine"
+      },
+      "cache": true,
+      "inputs": ["pythonTests"]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "node ../../tools/uv.mjs run --locked mypy", "cwd": "services/engine" },
+      "cache": true,
+      "inputs": ["pythonTests"]
+    }
+  }
+}
