@@ -1,0 +1,63 @@
+{
+  "name": "blast-radius",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paste a ticket, get a cited brief of what the change touches. Runs entirely on your own computer.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "node tools/blast.mjs setup",
+    "start": "node tools/blast.mjs up",
+    "demo": "node tools/blast.mjs demo",
+    "demo:cli": "node tools/blast.mjs demo --no-open --exit-when-done",
+    "demo:crash": "node tools/blast.mjs demo --crash --no-open --exit-when-done",
+    "demo:capture": "node tools/capture.mjs",
+    "eval": "node tools/blast.mjs eval",
+    "eval:fetch": "node tools/fetch-datasets.mjs",
+    "blast": "node tools/blast.mjs",
+    "doctor": "node tools/blast.mjs doctor",
+    "stop": "node tools/blast.mjs stop",
+    "reset": "node tools/blast.mjs reset",
+    "dev": "node tools/nx.mjs run web:dev",
+    "build": "node tools/nx.mjs run-many -t build",
+    "test": "node tools/nx.mjs run-many -t test",
+    "test:integration": "node tools/nx.mjs run-many -t test-integration",
+    "test:e2e": "node tools/nx.mjs run engine:test-e2e",
+    "lint": "node tools/nx.mjs run-many -t lint typecheck",
+    "affected": "node tools/nx.mjs affected -t lint typecheck test"
+  },
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@nx/eslint": "24.2.1",
+    "@nx/eslint-plugin": "24.2.1",
+    "@nx/js": "24.2.1",
+    "@nx/vite": "24.2.1",
+    "@nx/vitest": "24.2.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.1",
+    "happy-dom": "21.0.4",
+    "nx": "24.2.1",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

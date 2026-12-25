@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "analytics": false,
+  "neverConnectToCloud": true,
+  "useDaemonProcess": false,
+  "tui": { "enabled": false },
+  "cacheDirectory": ".nx/cache",
+  "defaultBase": "main",
+  "parallel": 2,
+  "namedInputs": {
+    "sharedGlobals": ["{workspaceRoot}/tsconfig.base.json"],
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "production": ["default", "!{projectRoot}/**/*.test.{ts,tsx}"],
+    "python": [
+      "{projectRoot}/src/**/*",
+      "{projectRoot}/pyproject.toml",
+      "{projectRoot}/uv.lock",
+      "{workspaceRoot}/tools/uv.mjs",
+      "!{projectRoot}/**/__pycache__/**"
+    ],
+    "pythonTests": ["python", "{projectRoot}/tests/**/*.py", "{workspaceRoot}/fixtures/ledger/**/*"]
+  },
+  "plugins": [
+    { "plugin": "@nx/js/typescript", "options": { "typecheck": { "targetName": "typecheck" }, "build": false } },
+    { "plugin": "@nx/vite/plugin", "options": { "buildTargetName": "build", "devTargetName": "dev" } },
+    { "plugin": "@nx/vitest", "options": { "testTargetName": "test", "testMode": "run" } },
+    { "plugin": "@nx/eslint/plugin", "options": { "targetName": "lint" } }
+  ],
+  "targetDefaults": {
+    "build": { "dependsOn": ["^build", "^codegen"] },
+    "dev": { "dependsOn": ["^codegen"] },
+    "typecheck": { "dependsOn": ["^codegen"] },
+    "test": { "dependsOn": ["^codegen"] },
+    "lint": { "dependsOn": ["^codegen"] }
+  }
+}

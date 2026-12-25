@@ -1,0 +1,2 @@
+# The package manager for the Python side. Installed by `npm run setup` into .local/tools/uv, never globally.
+uv==0.14.0 --hash=sha256:bf2aa77b0798ddc74520593c4a89f37deca603761eec08a792587a934f42ecb3

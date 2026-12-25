@@ -1,0 +1,12 @@
+{
+  "neo4j": {
+    "version": "5.26.35",
+    "file": "neo4j-community-5.26.35-windows.zip",
+    "url": "https://dist.neo4j.org/neo4j-community-5.26.35-windows.zip",
+    "bytes": 140213903,
+    "sha256": "7ccdce8ea5ff70e424afc33f9595180d4d6853c54dd1d38ff11e4479a114d867"
+  },
+  "python": "3.12",
+  "node": "22.12.0",
+  "models": ["gemma3:4b", "nomic-embed-text"]
+}
