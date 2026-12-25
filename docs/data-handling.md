@@ -2,6 +2,10 @@
 
 Everything is in the folder `.local` of the project. Nothing is written anywhere else, and nothing is sent anywhere.
 
+There is one exception, and only the author uses it: `npm run demo:capture` writes pictures into `docs/media` and a
+recording into `docs/replay`. The published page plays that recording. It holds the demo repository, one run on it and
+the results of the evals, and it is not saved if the name of the Windows account or its folder appears in it.
+
 | File or folder in `.local` | What is in it | Deleted by |
 |---|---|---|
 | `data/blast.db` | tickets, briefs, what happened in every run | `npm run blast purge <run>` or "Delete run" on the page |
