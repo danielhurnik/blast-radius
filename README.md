@@ -28,7 +28,9 @@ and the question is how many of the files that the change then edited are among 
 | Larkspur Ledger, tickets as a developer would write them (written before the change, by this project) | 20 | 0.809 | 0.752 | −0.057 (−0.133 to +0.008) | no detectable difference |
 <!-- evals:end -->
 
-TODO(run): one sentence. "Files that were edited" stands in for "files that are affected", and a file that only had to
+**Not proven.** In the three repositories that strangers wrote, the graph finds 4 to 5 points more of the edited files,
+and in the demo repository 5 to 6 points fewer. By the rule that was fixed beforehand, none of these differences is
+larger than chance. "Files that were edited" stands in for "files that are affected", and a file that only had to
 be checked counts as a miss. [All results](evals/results/README.md) · [How they were measured](docs/evals.md), written
 before the search existed
 
