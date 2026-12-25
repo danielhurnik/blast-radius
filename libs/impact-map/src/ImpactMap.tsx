@@ -35,7 +35,7 @@ export function ImpactMap({ files, focus, onFocus, onOpen, animate = false }: Im
   const [box, size] = useSize<HTMLDivElement>({ width: 660, height: 560 });
   const marks = useRef(new Map<string, SVGGElement>());
 
-  const radius = Math.max(120, Math.min(size.width, size.height) / 2 - MARGIN);
+  const radius = Math.max(90, Math.min(size.width, size.height) / 2 - MARGIN);
   const chart = useMemo(() => layout(files, radius), [files, radius]);
   const labels = useMemo(() => new Map(placeLabels(chart.places, radius).map((label) => [label.file, label])), [chart, radius]);
 
@@ -51,7 +51,7 @@ export function ImpactMap({ files, focus, onFocus, onOpen, animate = false }: Im
   }
 
   return (
-    <div ref={box} className="relative h-full min-h-80 w-full overflow-hidden">
+    <div ref={box} className="relative h-full min-h-64 w-full overflow-hidden">
       <svg
         width={size.width}
         height={size.height}

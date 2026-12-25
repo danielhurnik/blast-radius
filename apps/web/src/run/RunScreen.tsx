@@ -76,7 +76,7 @@ export function RunView({ runId, state, events, connection, live }: RunViewProps
       <ProvenanceLine runId={runId} state={state} connection={connection}>
         <RunActions runId={runId} over={over} hasBrief={state.brief !== null} />
       </ProvenanceLine>
-      <div className="grid min-h-0 flex-1 mid:max-wide:grid-cols-[19rem_1fr] wide:grid-cols-[19rem_minmax(0,1fr)_minmax(31rem,32%)] print:block">
+      <div className="grid min-h-0 flex-1 mid:max-wide:grid-cols-[19rem_1fr] wide:grid-cols-[19rem_minmax(0,1fr)_minmax(31rem,32%)] wide:grid-rows-[minmax(0,1fr)] print:block">
         <div className="flex flex-col gap-6 px-5 py-4 wide:overflow-y-auto wide:border-r wide:border-line print:hidden">
           <section aria-label="Ticket">
             <h2 className="label-caps mb-1 text-ink-soft">Ticket</h2>

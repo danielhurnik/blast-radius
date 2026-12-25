@@ -67,7 +67,7 @@ export function MapPanel({ files, focus, onFocus, onOpen, animate, request }: Ma
           {search.error ? messageOf(search.error) : 'Preview without the switched-off search. The brief was made with all three.'}
         </p>
       )}
-      <div className={`min-h-96 flex-1 ${asTable ? 'overflow-auto px-4 py-2' : ''}`}>
+      <div className={`min-h-96 flex-1 wide:min-h-0 ${asTable ? 'overflow-auto px-4 py-2' : ''}`}>
         {asTable ? (
           <ImpactTable files={shown} focus={focus} onFocus={onFocus} onOpen={onOpen} />
         ) : (

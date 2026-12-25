@@ -35,7 +35,7 @@ export function StartScreen() {
 
   return (
     <DeskProvider value={desk}>
-      <div className="grid min-h-0 flex-1 wide:grid-cols-[27rem_minmax(0,1fr)_22rem]">
+      <div className="grid min-h-0 flex-1 wide:grid-cols-[27rem_minmax(0,1fr)_22rem] wide:grid-rows-[minmax(0,1fr)]">
         <div className="flex flex-col gap-7 px-5 py-4 wide:overflow-y-auto wide:border-r wide:border-line">
           <TicketForm
             ready={system?.ready === true && snapshot !== undefined}

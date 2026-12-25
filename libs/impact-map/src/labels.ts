@@ -23,8 +23,8 @@ const ROOMY = 200;
 
 /**
  * Puts names next to their marks so that they cover neither each other nor another mark. The most important files choose
- * first. A file that may have to change always gets a label, if need be in the least crowded place. Any other file gets
- * one only where there is room.
+ * first. A file that may have to change always gets a label, if need be in the least crowded place: across the rim
+ * rather than across other marks. Any other file gets one only where there is room.
  */
 export function placeLabels(places: readonly Place[], radius: number): Label[] {
   const names = shortNames(places.map((place) => place.file.file));
@@ -37,7 +37,7 @@ export function placeLabels(places: readonly Place[], radius: number): Label[] {
     const own = taken[places.indexOf(place)]!;
     const spots = around(place, width).map((box) => ({
       box,
-      covered: taken.reduce((sum, other) => (other === own ? sum : sum + overlap(box, other)), crossesRim(box, radius) ? width * HEIGHT : 0),
+      covered: taken.reduce((sum, other) => (other === own ? sum : sum + overlap(box, other)), crossesRim(box, radius) ? (width * HEIGHT) / 8 : 0),
     }));
     const needed = place.file.role === 'edit' || place.file.role === 'check';
     const free = needed || radius >= ROOMY ? spots.find((spot) => spot.covered === 0) : undefined;

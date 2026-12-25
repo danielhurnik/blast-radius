@@ -42,7 +42,7 @@ export function TicketForm({ ready, busy, onStart, onSearch }: TicketFormProps) 
         <label htmlFor={field} className="text-lg font-semibold">
           Ticket
         </label>
-        {written === null && example && <span className="text-[13px] text-ink-soft">From a {example.reporter}</span>}
+        {written === null && example && <span className="text-[13px] text-ink-soft">From: {example.reporter}</span>}
       </div>
       <textarea
         id={field}

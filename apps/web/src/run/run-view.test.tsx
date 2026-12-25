@@ -1,7 +1,7 @@
 import type { AgentGraph } from '@blast-radius/api-client';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeApi, problem, type Call } from '../testing/fake-api';
 import { renderPage } from '../testing/render';
 import { analysed, approved, begun, brief, decided, finding, log, planned, RUN, searched, submitted, type Payload } from '../testing/run-log';
@@ -161,6 +161,18 @@ describe('evidence', () => {
     screen.getByRole('tab', { name: 'Code' }).focus();
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('tabpanel')).toBeNull();
+  });
+
+  it('shows its first line and can be closed in a browser whose scrollIntoView returns a promise', async () => {
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => Promise.resolve() as unknown as void);
+    fakeApi({ 'GET /api/agent': graph, 'GET /api/source': { file: 'a.py', start_line: 1, end_line: 40, language: 'text', text: 'total = 1\n'.repeat(40) } });
+    show(waiting);
+    await userEvent.click(screen.getAllByRole('button', { name: 'E01' })[0]!);
+    expect(await screen.findAllByText('total = 1')).not.toHaveLength(0);
+    expect(scroll).toHaveBeenCalled();
+    screen.getByRole('tab', { name: 'Code' }).focus();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByRole('region', { name: 'Map' })).toBeVisible();
   });
 
   it('can be opened with a link', () => {

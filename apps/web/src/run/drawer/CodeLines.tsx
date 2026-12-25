@@ -28,7 +28,10 @@ export function CodeLines({ source, from, to }: CodeLinesProps) {
     };
   }, [source]);
 
-  useEffect(() => first.current?.scrollIntoView({ block: 'center' }), [source, from]);
+  useEffect(() => {
+    // `void`, because newer browsers return a promise here, and React would take it for a function that cleans up.
+    void first.current?.scrollIntoView({ block: 'center' });
+  }, [source, from]);
 
   const tokens = painted?.source === source ? painted.tokens : null;
   return (
