@@ -12,6 +12,7 @@
     "demo:cli": "node tools/blast.mjs demo --no-open --exit-when-done",
     "demo:crash": "node tools/blast.mjs demo --crash --no-open --exit-when-done",
     "demo:capture": "node tools/capture.mjs",
+    "replay": "node tools/replay.mjs",
     "eval": "node tools/blast.mjs eval",
     "eval:fetch": "node tools/fetch-datasets.mjs",
     "blast": "node tools/blast.mjs",

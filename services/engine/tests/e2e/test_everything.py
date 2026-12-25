@@ -181,7 +181,7 @@ def test_the_demo_plays_to_its_end_in_a_browser(tmp_path: Path) -> None:
             stdin=subprocess.DEVNULL,
             capture_output=True,
             encoding="utf-8",
-            timeout=240,
+            timeout=120,
             creationflags=_NO_WINDOW,
         )
     said = done.stdout + done.stderr

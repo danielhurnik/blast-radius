@@ -1,6 +1,7 @@
 import type { Connection } from '@blast-radius/api-client';
 import { count, short } from '@blast-radius/ui';
 import type { ReactNode } from 'react';
+import { RECORDED } from '../replay/recorded';
 import type { RunState } from './state';
 
 interface ProvenanceLineProps {
@@ -24,7 +25,7 @@ export function ProvenanceLine({ runId, state, connection, children }: Provenanc
       <div className="flex flex-wrap items-center gap-x-5 gap-y-0.5 border-b border-line px-5 py-1.5 font-mono text-[13px] text-ink-soft print:hidden">
         {origin && !scripted && (
           <span>
-            <strong className="font-semibold text-ink">LIVE</strong> {origin.model} {origin.model_digest && short(origin.model_digest)}
+            <strong className="font-semibold text-ink">{RECORDED ? 'RECORDED' : 'LIVE'}</strong> {origin.model} {origin.model_digest && short(origin.model_digest)}
           </span>
         )}
         {speed != null && !scripted && <span>{Math.round(speed)} tokens/s</span>}

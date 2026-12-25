@@ -12,7 +12,7 @@ import { StartScreen } from './start/StartScreen';
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<Shell />}>
             <Route index element={<StartScreen />} />

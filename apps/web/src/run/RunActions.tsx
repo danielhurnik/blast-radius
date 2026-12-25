@@ -35,7 +35,7 @@ export function RunActions({ runId, over, hasBrief }: RunActionsProps) {
       )}
       {hasBrief && (
         <>
-          <a href={`/api/runs/${encodeURIComponent(runId)}/brief.md`} download={`brief-${runId.slice(0, 8)}.md`} className={LOOK}>
+          <a href={`${import.meta.env.BASE_URL}api/runs/${encodeURIComponent(runId)}/brief.md`} download={`brief-${runId.slice(0, 8)}.md`} className={LOOK}>
             Markdown
           </a>
           <Action onClick={() => window.print()}>Print</Action>

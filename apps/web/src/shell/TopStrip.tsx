@@ -2,6 +2,8 @@ import type { SystemStatus } from '@blast-radius/api-client';
 import { Rings, Sign, type Condition } from '@blast-radius/ui';
 import { NavLink } from 'react-router';
 import { useSystem } from '../api/queries';
+import { RECORDED } from '../replay/recorded';
+import { RecordingNote } from '../replay/RecordingNote';
 
 const PAGES = [
   ['/', 'Analyse'],
@@ -10,7 +12,6 @@ const PAGES = [
 ] as const;
 
 export function TopStrip() {
-  const { data: system, error } = useSystem();
   return (
     <header className="flex flex-wrap items-center gap-x-8 gap-y-1 border-b border-ink bg-panel px-5 py-2.5 print:hidden">
       <NavLink to="/" className="flex items-center gap-2 font-semibold">
@@ -29,16 +30,23 @@ export function TopStrip() {
           </NavLink>
         ))}
       </nav>
-      <ul aria-label="System" className="ml-auto flex flex-wrap gap-x-5 text-ink-soft">
-        {marksOf(system, error !== null).map(({ name, condition, detail }) => (
-          <li key={name} title={detail} className="flex items-center gap-1.5">
-            <Sign condition={condition} />
-            {name}
-            <span className="sr-only">: {detail}</span>
-          </li>
-        ))}
-      </ul>
+      {RECORDED ? <RecordingNote /> : <SystemMarks />}
     </header>
+  );
+}
+
+function SystemMarks() {
+  const { data: system, error } = useSystem();
+  return (
+    <ul aria-label="System" className="ml-auto flex flex-wrap gap-x-5 text-ink-soft">
+      {marksOf(system, error !== null).map(({ name, condition, detail }) => (
+        <li key={name} title={detail} className="flex items-center gap-1.5">
+          <Sign condition={condition} />
+          {name}
+          <span className="sr-only">: {detail}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
