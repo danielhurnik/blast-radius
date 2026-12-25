@@ -28,7 +28,7 @@ restricted to code files is reported separately, with every ranker's list filter
 
 | Set | Who wrote the code | Who wrote the tickets | Use |
 |---|---|---|---|
-| Larkspur Ledger (`fixtures/ledger`) | this project | this project, before the change was implemented | offline regression set and demo; **not** evidence of quality |
+| Larkspur Ledger (`fixtures/ledger`) | this project | this project, before the change was made | offline regression set and demo; **not** evidence of quality |
 | Independent sets | strangers | strangers | the only basis for a comparative claim |
 
 Larkspur Ledger was written from the product brief in [`fixtures/ledger/BRIEF.md`](../fixtures/ledger/BRIEF.md).
@@ -61,7 +61,7 @@ The rule is code, not judgement. Starting from a pinned commit and walking back,
 Stripping works by pattern and never looks at the answer: path-like tokens, words ending in a known file
 extension, dotted module paths, the scope in `type(scope):`, trailers and issue numbers. Every exclusion is counted
 by reason. Commit messages are written after the fact by the person who made the change, so these cases are labelled
-"commit message (post hoc)" wherever they appear.
+"commit messages, written after the change" wherever they appear.
 
 A case is tagged **localized** when the remaining text still contains the stem of an expected file or the name of
 a symbol defined in one. Results are reported for all cases and for the non-localized ones.
@@ -79,7 +79,7 @@ a symbol defined in one. Results are reported for all cases and for the non-loca
 
 There is no graph-only ranker: a ticket is text, so something has to turn it into a starting point in the graph.
 Two floors are printed beside them: a random ranking, computed analytically, and a churn ranking that orders files
-by how often they changed before the parent commit.
+by how many commits had touched them, up to and including the parent commit.
 
 ## Metrics
 
@@ -108,6 +108,30 @@ Two diagnostics separate the causes of a miss:
   size, the share of call sites the parser could resolve, and the embedding model's digest.
 - The table is published whichever ranker comes out ahead.
 
+## Who had seen what
+
+The code, the demo repository and its tickets were written by an AI coding agent, in several separate sessions. The one
+that wrote the ranking finished it, with its parameters, on 24 December 2026 at 22:44. Nothing that decides an order has
+been changed in it since; later edits of the same files added tracing, queries for the checker, and a change to what is
+cached. The hash of the parameters, `065b1965c990`, is printed with every result.
+
+**Larkspur Ledger is not a blind test.**
+
+- The sessions that wrote the repository, its tickets and the 28 changes were told not to open any other file of this
+  project. They ran on the same computer, so this was an instruction and not a barrier.
+- Parts of the engine were written at the same time as the 28 changes.
+- The session that wrote the ranking checked the repository too. It has read 6 of the 20 held-out tickets (T11, T12,
+  T15, T17, T18 and T19), the plan for all 28 changes, and the list of files that each of them edited.
+
+**The independent sets were not chosen by hand**, but parts of them were on screen before the first run, all of it after
+the ranking was finished: the subjects of 15 of the 60 commits of Hono, the beginning of 2 of the 44 issues of Requests,
+and the lists of edited files of all 11 cases of Flask and one of Hono. A search through the records of all sessions
+found nothing else.
+
+**The parsers were tried on the source code of all four repositories** while they were written, at their newest commits:
+how many files can be read, how many calls find their target, and whether hand-picked targets are the right ones. No
+ticket, issue or commit was looked at for that, and no parameter of the search was changed because of it.
+
 ## Changes to the protocol
 
 Everything in this list was decided on 25 December 2026, before anything had been scored.
@@ -130,3 +154,13 @@ Everything in this list was decided on 25 December 2026, before anything had bee
 8. **The p-value is exact.** It goes through all ways to flip the signs, instead of drawing some of them.
 9. **In the oracle diagnostic, embedding neighbours get as many files as the graph reached** in the same case, so that
    both are judged by the same number of files.
+10. **"Better" and "worse" also need a p-value of at most 0.05**, besides an interval without zero. With few cases the
+    interval alone is too sure of itself. In 400 simulated reports about a graph that does nothing, it called at least
+    one of the five main comparisons better or worse in 143; with both conditions it was 60.
+11. **File hints are removed from the whole commit message**, not only from its subject. Squashed commits list the
+    subjects of their parts, with the scope. Names with something attached, such as `app.ts:42`, go as well. The 60
+    cases of Hono stayed the same, and 12 of their texts changed.
+12. **MRR looks at the first 50 files only**, for every ranker and for the random floor. The lists with the graph are
+    longer than those without, and a right file at place 70 would have counted for one and not for the other.
+13. **A commit is also a revert when its body says "This reverts commit"** and a commit id. The 60 cases of Hono stayed
+    the same.

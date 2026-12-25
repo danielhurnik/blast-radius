@@ -2,7 +2,7 @@
  "repository": "https://github.com/honojs/hono.git",
  "commit": "4e045df87f25992af6ec0be559f1e372ca10a382",
  "tickets": "commit messages, written after the change",
- "sha256": "898e9654cca520e8976dc2f528941aaa3d701c338e6dedd9013255b356d78af3",
+ "sha256": "7888d6ea00f082325934909be0bcc8132c125414cf4529d0d9ee143bee41804c",
  "excluded": {
   "a release or version bump": 23,
   "fewer than 5 words that say something": 18,
@@ -29,7 +29,7 @@
     "src/helper/proxy/index.test.ts",
     "src/helper/proxy/index.ts"
    ],
-   "ticket_sha256": "3e9fa4961ce2b6a40fc12823789ae62317daa590f9ff6dc83c91f327c86b4e3e"
+   "ticket_sha256": "d7faf88433f92badd67966525f3459ae3d64c8dd8c33840893dff24aa5d61a79"
   },
   {
    "id": "03dd799ff6",
@@ -72,7 +72,7 @@
     "src/jsx/streaming.test.tsx",
     "src/jsx/streaming.ts"
    ],
-   "ticket_sha256": "c8b2f10e5368c8dff926993b5e03a0a9fd5fc6eb8985feda8f4d7874925eb5bf"
+   "ticket_sha256": "fd4f2e7b5c46b4b35d6de517f965fb10e4cc94241456fdc0cbfa0057f928fe86"
   },
   {
    "id": "81909bed19",
@@ -150,7 +150,7 @@
     "src/middleware/secure-headers/index.ts",
     "src/middleware/timing/index.ts"
    ],
-   "ticket_sha256": "3337f12b4eeddc0d9a7de0716e7b7339916910baf0c2fa3cca3c9dfa6d1c4f95"
+   "ticket_sha256": "e632e5052eb6764f3cbefcb978f5afe9066270a300238d01c5d293749977639d"
   },
   {
    "id": "2b07503c88",
@@ -232,7 +232,7 @@
     "src/router/trie-router/router.ts",
     "src/router/utils.ts"
    ],
-   "ticket_sha256": "635fd31721f2b18ffe7306c125145d1149eac8afbb84577ffffd09c3bf21b912"
+   "ticket_sha256": "4faecad42977190156a0e7c97c6b47750ac5e190c4fa87b9e75f455cd1d0292c"
   },
   {
    "id": "03358245b7",
@@ -245,7 +245,7 @@
     "src/router/reg-exp-router/node.ts",
     "src/router/reg-exp-router/router.test.ts"
    ],
-   "ticket_sha256": "7ca3236f4d5131a569a20a4dae9f2cdac979e58b73d682c6362d069cb4b419fe"
+   "ticket_sha256": "a15dc78f158f95541039c6ec5109a2b7d48d8d5f5ac2320b594b495b0e02bd2e"
   },
   {
    "id": "ee08979434",
@@ -278,7 +278,7 @@
     "src/router/reg-exp-router/node.ts",
     "src/router/reg-exp-router/router.test.ts"
    ],
-   "ticket_sha256": "0c14e6f3b696c554333c828d4fa6771ff9f5c1a734464f4a88a66f5722d09e38"
+   "ticket_sha256": "64846638334ffb2bb442c46cdc642780af20553565e95732ebc50618520aabcb"
   },
   {
    "id": "408dd6b245",
@@ -321,7 +321,7 @@
     "build/dts-plugins.ts",
     "vite.config.ts"
    ],
-   "ticket_sha256": "452cc00416e28e9861989aaea29f3fca68d3a6a6092eaba531be2a7e1b7168e9"
+   "ticket_sha256": "db5a9cb425e692bb174572a27e66243ab163a56daff285fc5f8ee20278c0ffed"
   },
   {
    "id": "79bd2775db",
@@ -341,7 +341,7 @@
     "src/jsx/dom/index.test.tsx",
     "src/jsx/dom/render.ts"
    ],
-   "ticket_sha256": "3a921fbe0ac73122eab98d66dd966a72dda5304696f9e12b5461003eda0764a1"
+   "ticket_sha256": "248942afebabdc25519a7af321f8a34efc2b2fa7392b488596a4289a19e7e7cf"
   },
   {
    "id": "ef4f663760",
@@ -373,7 +373,7 @@
     "src/jsx/signal/index.test.tsx",
     "src/jsx/signal/index.ts"
    ],
-   "ticket_sha256": "e245197d34e154e3ac9b3bd5f46604b97839b90894f252a93857e728f5248e66"
+   "ticket_sha256": "3db512023ce68aaaa8269056e619baf4a8ecb93bcbe6fad81a2e168b1cd13a4f"
   },
   {
    "id": "d867b9deb6",
@@ -585,7 +585,7 @@
     "src/middleware/combine/index.test.ts",
     "src/middleware/combine/index.ts"
    ],
-   "ticket_sha256": "1577496980e8b28b602872d3ac0eaf962a06bfecbf40efbb0c9fa9e665b8f6fa"
+   "ticket_sha256": "c678e8bc3e34a518ed9c352949f1eb6b4a3ca826a48f124d50ad67fd00bde815"
   },
   {
    "id": "6dc11ed09e",
@@ -627,7 +627,7 @@
     "src/adapter/bun/websocket.test.ts",
     "src/adapter/bun/websocket.ts"
    ],
-   "ticket_sha256": "806ee5b7f266279df13b86a659b9afe5be3b7cb08b9f25a60be3e035aaa55a82"
+   "ticket_sha256": "fe533e2b8c30a2a7f11ab1469999ed1449d8873f1c31d810420b00f7d65ce923"
   },
   {
    "id": "bfdc9723c3",
@@ -637,7 +637,7 @@
     "src/jsx/dom/index.test.tsx",
     "src/jsx/dom/render.ts"
    ],
-   "ticket_sha256": "66a03cefd42e56a6a2ed8bd33009fb73e29331cfc226d46a132f08afb2206fe6"
+   "ticket_sha256": "9104af606df77af92fa1542ec5335645643adf6b653c1c5adaf6ba3d2a68d08c"
   },
   {
    "id": "c49a32dd97",
