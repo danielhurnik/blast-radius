@@ -1,0 +1,104 @@
+/*
+ * The survey sheet: ink on paper and exactly two signal colours.
+ * Hazard says "has to change" or "the check objects". Clear says "checked" or "approved".
+ * There is one light theme on purpose, so the page looks like the sheet that is signed.
+ */
+@theme {
+  --color-*: initial;
+  --color-sheet: #edf1f2;
+  --color-panel: #ffffff;
+  --color-ink: #101820;
+  --color-ink-soft: #4a5963;
+  --color-line: #c5cfd4;
+  --color-grid: #dde4e7;
+  --color-hazard: #d93a00;
+  --color-hazard-ink: #b52f00;
+  --color-hazard-wash: #fbe9e1;
+  --color-clear: #0b6e4f;
+  --color-clear-wash: #e2f1eb;
+
+  --font-*: initial;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --breakpoint-*: initial;
+  --breakpoint-mid: 760px;
+  --breakpoint-wide: 1200px;
+
+  --animate-from-centre: from-centre 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  /* A ring that has just been found grows outward to its place. The end is wherever the element is put. */
+  @keyframes from-centre {
+    from {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    background: var(--color-sheet);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media print {
+    @page {
+      margin: 15mm;
+    }
+
+    :root {
+      background: none;
+    }
+
+    h2 {
+      break-after: avoid;
+    }
+
+    li {
+      break-inside: avoid;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* For SVG shapes that show work in progress. */
+@utility turning {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: turning 1.6s linear infinite;
+}
+
+@keyframes turning {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* The small print of a technical drawing: title block, rim of the map, column heads. */
+@utility label-caps {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

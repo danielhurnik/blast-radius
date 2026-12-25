@@ -1,0 +1,33 @@
+{
+  "name": "@blast-radius/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "openapi-fetch": "0.17.0" },
+  "nx": {
+    "name": "api-client",
+    "tags": ["lang:ts", "type:contract"],
+    "implicitDependencies": ["engine"],
+    "targets": {
+      "codegen": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "openapi-typescript ../../services/engine/openapi.json -o src/generated/schema.ts --default-non-nullable false --root-types --root-types-no-schema-prefix",
+          "cwd": "libs/api-client"
+        },
+        "dependsOn": [{ "projects": ["engine"], "target": "openapi" }],
+        "cache": true,
+        "inputs": [
+          { "dependentTasksOutputFiles": "**/openapi.json" },
+          { "externalDependencies": ["openapi-typescript"] },
+          "{projectRoot}/package.json"
+        ],
+        "outputs": ["{projectRoot}/src/generated"]
+      },
+      "typecheck": { "dependsOn": ["codegen"] },
+      "test": { "dependsOn": ["codegen"] },
+      "lint": { "dependsOn": ["codegen"] }
+    }
+  }
+}

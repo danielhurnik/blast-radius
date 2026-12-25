@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import '@blast-radius/ui/theme.css';
+
+/* The libraries are linked through node_modules, which Tailwind skips unless told otherwise. */
+@source '../../../libs/ui/src';
+@source '../../../libs/impact-map/src';

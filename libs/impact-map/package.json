@@ -1,0 +1,10 @@
+{
+  "name": "@blast-radius/impact-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@blast-radius/api-client": "*", "@blast-radius/ui": "*" },
+  "peerDependencies": { "react": "19.3.1" },
+  "nx": { "name": "impact-map", "tags": ["lang:ts", "type:feature"] }
+}
