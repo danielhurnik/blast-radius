@@ -1,6 +1,6 @@
 import type { EvalCase, EvalReport } from '@blast-radius/api-client';
 import { count, Path, Sign } from '@blast-radius/ui';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Choice } from './Choice';
 import { RANKERS, type Ranker } from './rankers';
 
@@ -22,8 +22,7 @@ export function CaseTable({ report }: { report: EvalReport }) {
   const [ranker, setRanker] = useState<Ranker>(GRAPH);
 
   return (
-    <details className="mt-6">
-      <summary className="cursor-pointer font-medium">{count(report.cases.length, 'case')}, one by one</summary>
+    <Fold className="mt-6" summary={<summary className="cursor-pointer font-medium">{count(report.cases.length, 'case')}, one by one</summary>}>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
         <Choice label="Order" value={order} options={Object.entries(ORDERS).map(([key, [title]]) => [key, title])} onChange={setOrder} />
         <Choice label="First ten files of" value={ranker} options={rankers.map((name) => [name, RANKERS[name]])} onChange={setRanker} />
@@ -31,21 +30,37 @@ export function CaseTable({ report }: { report: EvalReport }) {
       <ul className="mt-3">
         {report.cases.toSorted(ORDERS[order][1]).map((item) => (
           <li key={item.id} className="border-t border-line">
-            <details>
-              <summary className="grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-1.5">
-                <span>
-                  <span className="font-mono text-[13px] text-ink-soft">{item.id}</span> {item.title !== item.id && item.title}
-                </span>
-                <span className="font-mono text-[13px]">
-                  {(item.recall_at_10[PLAIN] ?? 0).toFixed(2)} → {(item.recall_at_10[GRAPH] ?? 0).toFixed(2)}
-                </span>
-              </summary>
+            <Fold summary={<CaseSummary item={item} />}>
               <CaseFiles item={item} ranker={ranker} />
-            </details>
+            </Fold>
           </li>
         ))}
       </ul>
+    </Fold>
+  );
+}
+
+/** Builds what is inside when it is first opened. All cases with all their files would be 20,000 elements. */
+function Fold({ summary, className, children }: { summary: ReactNode; className?: string; children: ReactNode }) {
+  const [wasOpened, setWasOpened] = useState(false);
+  return (
+    <details className={className} onToggle={() => setWasOpened(true)}>
+      {summary}
+      {wasOpened && children}
     </details>
+  );
+}
+
+function CaseSummary({ item }: { item: EvalCase }) {
+  return (
+    <summary className="grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-1.5">
+      <span>
+        <span className="font-mono text-[13px] text-ink-soft">{item.id}</span> {item.title !== item.id && item.title}
+      </span>
+      <span className="font-mono text-[13px]">
+        {(item.recall_at_10[PLAIN] ?? 0).toFixed(2)} → {(item.recall_at_10[GRAPH] ?? 0).toFixed(2)}
+      </span>
+    </summary>
   );
 }
 

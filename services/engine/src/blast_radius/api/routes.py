@@ -33,6 +33,7 @@ from blast_radius.models.api import (
     DemoState,
     DemoTicket,
     DemoUpdate,
+    FolderChoice,
     Health,
     Neighbour,
     RegisterRepoRequest,
@@ -53,6 +54,7 @@ from blast_radius.models.domain import (
     SnapshotSummary,
     Span,
 )
+from blast_radius.runtime.folder_dialog import ask_for_folder
 from blast_radius.services import Services
 
 router = APIRouter(prefix="/api")
@@ -121,6 +123,12 @@ async def index_repository(app: AppOnceUp, body: RegisterRepoRequest) -> IngestR
     """Index one commit of a local repository in the background. Follow it under ``/api/ingests``."""
     is_demo = FilePath(body.path) == app.paths.demo_repo
     return await app.ingest.start(body.path, body.ref, is_demo=is_demo)
+
+
+@router.post("/folder")
+async def choose_folder(body: Confirm) -> FolderChoice:
+    """Open the window for choosing a folder on this computer, and answer when somebody has chosen one."""
+    return FolderChoice(path=await ask_for_folder())
 
 
 @router.post("/snapshots/{snapshot}/remove", status_code=204)

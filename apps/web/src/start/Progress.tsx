@@ -51,7 +51,7 @@ export function Progress({ system, hasRepository }: { system: SystemStatus | und
         )}
         {indexing && <Indexing ingest={ingest} />}
         {missing.length === 0 && !indexing && !hasRepository && (
-          <Notice title="No repository has been indexed">Open “Index another repository” on the left and enter its folder.</Notice>
+          <Notice title="No repository has been indexed">Open “Index another repository” on the left and choose its folder.</Notice>
         )}
       </div>
     </div>

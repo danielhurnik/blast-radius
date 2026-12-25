@@ -54,6 +54,10 @@ class RegisterRepoRequest(Model):
     ref: str = Field(default="HEAD", min_length=1, max_length=256)
 
 
+class FolderChoice(Model):
+    path: str | None = Field(description="Null when the window was closed without a choice.")
+
+
 class RetrieveRequest(Model):
     snapshot: str
     ticket: Ticket

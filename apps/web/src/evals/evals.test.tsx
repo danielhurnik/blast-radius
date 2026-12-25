@@ -132,13 +132,16 @@ it('scores only some of the cases when asked to', async () => {
 it('lists every case, and what was found and missed in it', async () => {
   fakeApi({ 'GET /api/evals': [report('requests', 'public')] });
   renderPage(<EvalsScreen />);
-  await userEvent.click(await screen.findByText('2 cases, one by one'));
+  const cases = await screen.findByText('2 cases, one by one');
+  expect(screen.queryByText('The earlier one', { exact: false })).not.toBeInTheDocument();
+  await userEvent.click(cases);
+  await screen.findByText('The earlier one', { exact: false });
   const titles = () => screen.getAllByText(/^The (earlier|later) one$/, { exact: false }).map((found) => found.textContent?.trim());
   expect(titles()).toEqual(['9 The earlier one', '10 The later one']);
   await userEvent.selectOptions(screen.getByLabelText('Order'), 'best');
   expect(titles()).toEqual(['10 The later one', '9 The earlier one']);
   await userEvent.click(screen.getByText('The later one', { exact: false }));
-  expect(screen.getByText('missed.py')).toBeVisible();
+  expect(await screen.findByText('missed.py')).toBeVisible();
 });
 
 it('says how to get results when there are none', async () => {

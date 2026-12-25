@@ -1,5 +1,5 @@
 import { api, ApiError, unwrap, type CreateRunRequest, type RetrieveRequest, type SignoffRequest } from '@blast-radius/api-client';
-import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { QueryClient, queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 /*
  * Everything the page asks the API, except for the event log of a run (see `run/use-run.ts`).
@@ -71,7 +71,12 @@ export const useAudit = (runId?: string) =>
 export const useAuditCheck = () =>
   useQuery({ queryKey: ['audit', 'check'], queryFn: () => unwrap(api.GET('/api/audit/check')), refetchInterval: 5 * SECOND });
 
-export const useEvals = () => useQuery({ queryKey: ['evals'], queryFn: () => unwrap(api.GET('/api/evals')) });
+const evals = queryOptions({ queryKey: ['evals'], queryFn: () => unwrap(api.GET('/api/evals')) });
+
+export const useEvals = () => useQuery(evals);
+
+/** The results are half a megabyte. Loading them when the mouse reaches the link leaves no half-empty page after the click. */
+export const loadEvals = () => void queryClient.prefetchQuery(evals);
 
 export interface Lines {
   snapshot: string;
@@ -121,6 +126,8 @@ export const usePurge = (runId: string) =>
 
 export const useIndexRepository = () =>
   useChange((body: { path: string; ref: string }) => unwrap(api.POST('/api/snapshots', { body })), [['ingest'], ['snapshots']]);
+
+export const useChooseFolder = () => useChange(() => unwrap(api.POST('/api/folder', { body: {} })), []);
 
 export const useTakeOver = () => useChange(() => unwrap(api.POST('/api/demo/take-over', { body: {} })), [['demo']]);
 

@@ -1,7 +1,7 @@
 import type { SystemStatus } from '@blast-radius/api-client';
 import { Rings, Sign, type Condition } from '@blast-radius/ui';
 import { NavLink } from 'react-router';
-import { useSystem } from '../api/queries';
+import { loadEvals, useSystem } from '../api/queries';
 import { RECORDED } from '../replay/recorded';
 import { RecordingNote } from '../replay/RecordingNote';
 
@@ -24,6 +24,7 @@ export function TopStrip() {
             key={to}
             to={to}
             end
+            onPointerEnter={to === '/evals' ? loadEvals : undefined}
             className={({ isActive }) => `border-b-2 py-0.5 ${isActive ? 'border-ink font-medium' : 'border-transparent text-ink-soft hover:text-ink'}`}
           >
             {name}
